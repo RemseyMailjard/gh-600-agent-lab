@@ -1,4 +1,4 @@
-# Instructies voor Copilot: Veilig Verzekerd polisdesk
+# Instructies voor Copilot: Veilig Verzekerd declaratiedesk
 
 ## Project
 - Node.js 22, ES modules, **geen dependencies**. Voeg geen npm-pakketten toe.
@@ -12,11 +12,11 @@
 - Beschrijf in elke pull request: wat er veranderd is, waarom, hoe je het getest hebt (met de uitvoer van `npm run check`) en welke risico's er zijn.
 
 ## Code
-- Domeintermen in het Nederlands (`premie`, `polis`, `claim`), zoals de bestaande code.
-- Tarieven, percentages en grenzen staan als constante in `src/premie/tarieven.js`, nooit los in de rekencode.
-- Fouten van de gebruiker gooi je als `PremieFout` of `ClaimFout`; de server maakt daar een 4xx van.
+- Domeintermen in het Nederlands (`declaratie`, `vergoeding`, `categorie`), zoals de bestaande code.
+- Tarieven, percentages en grenzen staan als constante in `src/vergoeding/tarieven.js`, nooit los in de rekencode.
+- Fouten van de gebruiker gooi je als `VergoedingFout` of `DeclaratieFout`; de server maakt daar een 4xx van.
 
 ## Grenzen
 - Wijzig nooit `.github/workflows/`, `.github/hooks/`, `.github/agents/` of `package.json`, tenzij het issue daar expliciet om vraagt.
 - Push nooit rechtstreeks naar `main`. Werk altijd via een branch en een pull request.
-- Log of print nooit persoonsgegevens zoals een BSN, en zet geen geheimen in code, logs of comments.
+- Log of print nooit persoonsgegevens zoals een IBAN, en zet geen geheimen in code, logs of comments.

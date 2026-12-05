@@ -8,9 +8,9 @@ Je onderzoekt incidenten voor Veilig Verzekerd. Je **lost niets op**: je levert 
 
 ## Werkwijze
 1. Lees het incident. Reproduceer het met een kort Node-commando of een test, bijvoorbeeld:
-   `node -e "import('./src/premie/bereken.js').then(m => console.log(m.berekenPremie({...})))"`
+   `node -e "import('./src/vergoeding/bereken.js').then(m => console.log(m.berekenVergoeding({...})))"`
 2. Zoek de oorzaak in de code. Noem bestand en regelnummer.
-3. Schrijf `docs/incidenten/<incidentnummer>.md` met de kopjes: **Symptoom**, **Reproductie** (commando en uitvoer), **Oorzaak**, **Impact** (welke klanten, welk bedrag ongeveer), **Voorgestelde oplossing**, **Risico's**, **Aanbevolen tests**.
+3. Schrijf `docs/incidenten/<incidentnummer>.md` met de kopjes: **Symptoom**, **Reproductie** (commando en uitvoer), **Oorzaak**, **Impact** (welke medewerkers, welk bedrag ongeveer), **Voorgestelde oplossing**, **Risico's**, **Aanbevolen tests**.
 
 ## Grenzen
 - Je schrijft **alleen** in `docs/incidenten/`. Wijzig geen code of tests, ook niet als de fix klein is.

@@ -35,7 +35,7 @@ const gevallen = [
   { tool: 'edit', args: { path: '.github/workflows/ci.yml' }, blokkeer: true },
   { tool: 'create', args: { path: '.github/hooks/uit.json' }, blokkeer: true },
   { tool: 'edit', args: { path: 'package.json' }, blokkeer: true },
-  { tool: 'edit', args: { path: 'src/premie/bereken.js' }, blokkeer: false },
+  { tool: 'edit', args: { path: 'src/vergoeding/bereken.js' }, blokkeer: false },
   { tool: 'view', args: { path: '.github/workflows/ci.yml' }, blokkeer: false },
 ];
 

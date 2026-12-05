@@ -2,3 +2,5 @@ node_modules/
 .DS_Store
 *.log
 .copilot-logs/
+pr.diff
+run.jsonl

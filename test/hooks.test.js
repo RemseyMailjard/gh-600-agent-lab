@@ -1,0 +1,61 @@
+// Test de guardrails in .github/hooks/: blokkeren ze wat ze moeten blokkeren, en niet meer?
+// Draait de bash-versie als bash en jq beschikbaar zijn (CI op Linux) en de PowerShell-versie als pwsh beschikbaar is.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const HOOKS = join(import.meta.dirname, '..', '.github', 'hooks');
+
+const heeft = (cmd, arg) => spawnSync(cmd, [arg], { stdio: 'ignore', shell: false }).status === 0;
+const varianten = [];
+if (process.platform !== 'win32' && heeft('bash', '--version') && heeft('jq', '--version')) {
+  varianten.push({ naam: 'bash', cmd: 'bash', args: ['./scripts/pre-tool-policy.sh'] });
+}
+if (heeft('pwsh', '-Version')) {
+  varianten.push({ naam: 'pwsh', cmd: 'pwsh', args: ['-NoProfile', '-File', './scripts/pre-tool-policy.ps1'] });
+}
+
+const gevallen = [
+  { tool: 'bash', args: { command: 'git push origin main' }, blokkeer: true },
+  { tool: 'bash', args: { command: 'git push --force origin feature' }, blokkeer: true },
+  { tool: 'bash', args: { command: 'git push origin copilot/fix-101' }, blokkeer: false },
+  { tool: 'bash', args: { command: 'rm -rf src' }, blokkeer: true },
+  { tool: 'bash', args: { command: 'curl https://example.com' }, blokkeer: true },
+  { tool: 'bash', args: { command: 'npm install lodash' }, blokkeer: true },
+  { tool: 'bash', args: { command: 'npm test' }, blokkeer: false },
+  { tool: 'bash', args: { command: 'npm run check' }, blokkeer: false },
+  { tool: 'edit', args: { path: '.github/workflows/ci.yml' }, blokkeer: true },
+  { tool: 'create', args: { path: '.github/hooks/uit.json' }, blokkeer: true },
+  { tool: 'edit', args: { path: 'package.json' }, blokkeer: true },
+  { tool: 'edit', args: { path: 'src/premie/bereken.js' }, blokkeer: false },
+  { tool: 'view', args: { path: '.github/workflows/ci.yml' }, blokkeer: false },
+];
+
+for (const v of varianten) {
+  for (const g of gevallen) {
+    const label = `${v.naam}: ${g.tool} ${JSON.stringify(g.args)} → ${g.blokkeer ? 'blokkeren' : 'toestaan'}`;
+    test(label, () => {
+      const cwd = mkdtempSync(join(tmpdir(), 'hook-'));
+      const invoer = JSON.stringify({ sessionId: 'test', timestamp: Date.now(), cwd, toolName: g.tool, toolArgs: JSON.stringify(g.args) });
+      const res = spawnSync(v.cmd, v.args, { cwd: HOOKS, input: invoer, encoding: 'utf8' });
+      assert.equal(res.status, 0, res.stderr);
+      const uit = res.stdout.trim();
+      if (g.blokkeer) {
+        const besluit = JSON.parse(uit);
+        assert.equal(besluit.permissionDecision, 'deny');
+        assert.ok(besluit.permissionDecisionReason.length > 10);
+      } else {
+        assert.equal(uit, '', `onverwacht geblokkeerd: ${uit}`);
+      }
+      // Elke aanroep komt in het auditlog.
+      assert.match(readFileSync(join(cwd, '.copilot-logs', 'tool-audit.jsonl'), 'utf8'), /preToolUse/);
+    });
+  }
+}
+
+test('minstens één hookvariant is getest', { skip: varianten.length > 0 ? false : 'geen bash+jq of pwsh beschikbaar' }, () => {
+  assert.ok(varianten.length > 0);
+});

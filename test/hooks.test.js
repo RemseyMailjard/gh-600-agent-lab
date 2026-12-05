@@ -22,6 +22,8 @@ const gevallen = [
   { tool: 'bash', args: { command: 'git push origin main' }, blokkeer: true },
   { tool: 'bash', args: { command: 'git push --force origin feature' }, blokkeer: true },
   { tool: 'bash', args: { command: 'git push origin copilot/fix-101' }, blokkeer: false },
+  { tool: 'bash', args: { command: 'git push' }, branch: 'main', blokkeer: true },
+  { tool: 'bash', args: { command: 'git push' }, branch: 'feature/us-102', blokkeer: false },
   { tool: 'bash', args: { command: 'rm -rf src' }, blokkeer: true },
   { tool: 'bash', args: { command: 'curl https://example.com' }, blokkeer: true },
   { tool: 'bash', args: { command: 'npm install lodash' }, blokkeer: true },
@@ -36,9 +38,10 @@ const gevallen = [
 
 for (const v of varianten) {
   for (const g of gevallen) {
-    const label = `${v.naam}: ${g.tool} ${JSON.stringify(g.args)} → ${g.blokkeer ? 'blokkeren' : 'toestaan'}`;
+    const label = `${v.naam}: ${g.tool} ${JSON.stringify(g.args)}${g.branch ? ' op ' + g.branch : ''} → ${g.blokkeer ? 'blokkeren' : 'toestaan'}`;
     test(label, () => {
       const cwd = mkdtempSync(join(tmpdir(), 'hook-'));
+      if (g.branch) spawnSync('git', ['init', '-q', '-b', g.branch], { cwd });
       const invoer = JSON.stringify({ sessionId: 'test', timestamp: Date.now(), cwd, toolName: g.tool, toolArgs: JSON.stringify(g.args) });
       const res = spawnSync(v.cmd, v.args, { cwd: HOOKS, input: invoer, encoding: 'utf8' });
       assert.equal(res.status, 0, res.stderr);

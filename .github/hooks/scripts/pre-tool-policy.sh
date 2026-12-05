@@ -29,6 +29,13 @@ if [[ "$TOOL_NAME" == "bash" || "$TOOL_NAME" == "powershell" ]]; then
   if grep -Eq 'git[[:space:]]+push.*(--force|[[:space:]]-f([[:space:]]|$)|[[:space:]](main|master)([[:space:]]|$))' <<<"$COMMAND"; then
     deny "Geen force push en niet rechtstreeks naar main pushen. Werk via een branch en een pull request."
   fi
+  # Ook een kale 'git push' blokkeren als de huidige branch main is.
+  if grep -Eq 'git[[:space:]]+push' <<<"$COMMAND"; then
+    BRANCH="$(git -C "${WORKDIR:-$PWD}" symbolic-ref --short -q HEAD 2>/dev/null || true)"
+    if [[ "$BRANCH" == "main" || "$BRANCH" == "master" ]]; then
+      deny "Je staat op $BRANCH. Maak eerst een eigen branch en open een pull request."
+    fi
+  fi
   if grep -Eq 'rm[[:space:]]+-[a-zA-Z]*r[a-zA-Z]*f|rm[[:space:]]+-[a-zA-Z]*f[a-zA-Z]*r' <<<"$COMMAND"; then
     deny "rm -rf is niet toegestaan. Verwijder bestanden één voor één als het echt nodig is."
   fi

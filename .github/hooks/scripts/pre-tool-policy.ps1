@@ -27,6 +27,10 @@ function Deny([string]$reason) {
 
 if ($toolName -in @('bash', 'powershell')) {
   if ($command -match 'git\s+push.*(--force|\s-f(\s|$)|\s(main|master)(\s|$))') { Deny 'Geen force push en niet rechtstreeks naar main pushen. Werk via een branch en een pull request.' }
+  if ($command -match 'git\s+push') {
+    $branch = git -C $workdir symbolic-ref --short -q HEAD 2>$null
+    if ($branch -in @('main', 'master')) { Deny "Je staat op $branch. Maak eerst een eigen branch en open een pull request." }
+  }
   if ($command -match 'rm\s+-[a-zA-Z]*(rf|fr)|Remove-Item.*-Recurse') { Deny 'Recursief verwijderen is niet toegestaan.' }
   if ($command -match '(^|[\s;|&])(curl|wget|Invoke-WebRequest|iwr)(\s|$)') { Deny 'Geen netwerkverkeer vanuit de agent.' }
   if ($command -match 'npm\s+(install|i|add)\s+[^-]') { Deny 'Geen nieuwe dependencies.' }

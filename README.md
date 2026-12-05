@@ -6,7 +6,7 @@ De lab-gids met alle stappen staat op **https://www.skills4-it.nl/online-leeromg
 
 ## Wat je bouwt
 
-Je begint met een kleine, werkende app van de fictieve verzekeraar *Veilig Verzekerd* (premieberekening en schademeldingen, Node.js zonder dependencies). Stap voor stap maak je de repository **agent-ready**, totdat je dit hebt:
+Je begint met een kleine, werkende declaratie-app van de fictieve verzekeraar *Veilig Verzekerd*: medewerkers declareren hun onkosten (kilometers, ov, maaltijd, hotel, opleiding). Node.js zonder dependencies. Stap voor stap maak je de repository **agent-ready**, totdat je dit hebt:
 
 ```text
 Issue (user story)
@@ -43,9 +43,9 @@ Issue (user story)
 
 | Pad | Inhoud |
 |---|---|
-| `src/premie/` | Maandpremie autoverzekering: dekking, regio, schadevrije jaren, cataloguswaarde |
-| `src/claims/` | Schademeldingen registreren |
-| `src/server.js` | Kleine HTTP-API: `GET /health`, `POST /premie`, `POST /claims` |
+| `src/vergoeding/` | Uit te keren bedrag per declaratie: kilometervergoeding, maximum per categorie, bedragen inlezen |
+| `src/declaraties/` | Declaraties indienen |
+| `src/server.js` | Kleine HTTP-API: `GET /health`, `POST /vergoeding`, `POST /declaraties` |
 | `test/` | Unit- en API-tests met `node:test` |
 | `docs/user-stories/` | De oefenissues |
 

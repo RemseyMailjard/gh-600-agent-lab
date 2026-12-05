@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
-import { berekenPremie, PremieFout } from './premie/bereken.js';
-import { registreerClaim, ClaimFout } from './claims/claim.js';
+import { berekenVergoeding, VergoedingFout } from './vergoeding/bereken.js';
+import { registreerDeclaratie, DeclaratieFout } from './declaraties/declaratie.js';
 
 const PORT = Number(process.env.PORT ?? 3000);
 
@@ -11,15 +11,15 @@ export function maakServer() {
       if (req.method === 'GET' && req.url === '/health') {
         return stuur(res, 200, { status: 'ok' });
       }
-      if (req.method === 'POST' && req.url === '/premie') {
-        return stuur(res, 200, berekenPremie(await leesJson(req)));
+      if (req.method === 'POST' && req.url === '/vergoeding') {
+        return stuur(res, 200, berekenVergoeding(await leesJson(req)));
       }
-      if (req.method === 'POST' && req.url === '/claims') {
-        return stuur(res, 201, registreerClaim(await leesJson(req)));
+      if (req.method === 'POST' && req.url === '/declaraties') {
+        return stuur(res, 201, registreerDeclaratie(await leesJson(req)));
       }
       return stuur(res, 404, { fout: 'Niet gevonden' });
     } catch (err) {
-      if (err instanceof PremieFout || err instanceof ClaimFout || err instanceof SyntaxError) {
+      if (err instanceof VergoedingFout || err instanceof DeclaratieFout || err instanceof SyntaxError) {
         return stuur(res, 400, { fout: err.message });
       }
       console.error(err);
@@ -40,5 +40,5 @@ async function leesJson(req) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  maakServer().listen(PORT, () => console.log(`Polisdesk luistert op http://localhost:${PORT}`));
+  maakServer().listen(PORT, () => console.log(`Declaratiedesk luistert op http://localhost:${PORT}`));
 }

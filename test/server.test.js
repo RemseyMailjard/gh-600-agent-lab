@@ -19,8 +19,8 @@ test('GET /health geeft status ok', async () => {
   assert.deepEqual(await res.json(), { status: 'ok' });
 });
 
-test('POST /premie met ongeldige invoer geeft 400', async () => {
-  const res = await fetch(`${basis}/premie`, { method: 'POST', body: '{"dekking":"wa"}' });
+test('POST /vergoeding met ongeldige invoer geeft 400', async () => {
+  const res = await fetch(`${basis}/vergoeding`, { method: 'POST', body: '{"categorie":"maaltijd"}' });
   assert.equal(res.status, 400);
 });
 

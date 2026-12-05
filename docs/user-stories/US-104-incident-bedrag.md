@@ -1,15 +1,17 @@
 ---
-titel: "INC-2291: premie Amsterdam soms te laag"
+titel: "INC-2291: declaratie van €1.234,50 uitbetaald als €1,23"
 labels: incident
 ---
 
-**Incident INC-2291** (prioriteit 3, gemeld door het team Online)
+**Incident INC-2291** (prioriteit 2, gemeld door Salarisadministratie)
 
-Sinds de nieuwe aanvraagstraat krijgen sommige klanten uit Amsterdam een te lage premie te zien. Het gaat om ongeveer 2% van de aanvragen uit postcodegebied 10. Een voorbeeld uit de logging van de frontend:
+Sinds de nieuwe declaratie-app krijgen sommige medewerkers een veel te laag bedrag uitbetaald. Het gaat om ongeveer 2% van de declaraties, en steeds om bedragen van duizend euro of meer. Een voorbeeld uit de logging van de frontend:
 
 ```json
-{ "dekking": "allRisk", "leeftijd": 35, "schadevrijeJaren": 6, "postcode": " 1017CE", "cataloguswaarde": 32000 }
+{ "categorie": "opleiding", "bedrag": "1.234,50" }
 ```
+
+De app rekende hier een uit te keren bedrag van €1,23.
 
 ## Gevraagd
 Laat een agent het incident **onderzoeken, niet oplossen**:

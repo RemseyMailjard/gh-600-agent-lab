@@ -4,6 +4,13 @@
 # Uitvoer (stdout): niets = doorgaan; {"permissionDecision":"deny",...} = blokkeren.
 set -euo pipefail
 
+# Zonder jq kan dit script niets controleren. Weiger dan met een duidelijke reden
+# in plaats van te crashen: een crash blokkeert ook, maar zonder uitleg.
+if ! command -v jq >/dev/null 2>&1; then
+  echo '{"permissionDecision":"deny","permissionDecisionReason":"De guardrail-hook heeft jq nodig. Installeer jq (zie lab 0) en probeer opnieuw."}'
+  exit 0
+fi
+
 INPUT="$(cat)"
 TOOL_NAME="$(jq -r '.toolName // empty' <<<"$INPUT")"
 WORKDIR="$(jq -r '.cwd // empty' <<<"$INPUT")"
@@ -26,7 +33,7 @@ deny() {
 
 # 2. Shell-commando's
 if [[ "$TOOL_NAME" == "bash" || "$TOOL_NAME" == "powershell" ]]; then
-  if grep -Eq 'git[[:space:]]+push.*(--force|[[:space:]]-f([[:space:]]|$)|[[:space:]](main|master)([[:space:]]|$))' <<<"$COMMAND"; then
+  if grep -Eq 'git[[:space:]]+push.*(--force|[[:space:]]-f([[:space:]]|$)|[[:space:]:](main|master)([[:space:]]|$))' <<<"$COMMAND"; then
     deny "Geen force push en niet rechtstreeks naar main pushen. Werk via een branch en een pull request."
   fi
   # Ook een kale 'git push' blokkeren als de huidige branch main is.
@@ -42,7 +49,7 @@ if [[ "$TOOL_NAME" == "bash" || "$TOOL_NAME" == "powershell" ]]; then
   if grep -Eq '(^|[[:space:];|&])(curl|wget|Invoke-WebRequest|iwr)([[:space:]]|$)' <<<"$COMMAND"; then
     deny "Geen netwerkverkeer vanuit de agent. Gebruik alleen de code in deze repository."
   fi
-  if grep -Eq 'npm[[:space:]]+(install|i|add)[[:space:]]+[^-]' <<<"$COMMAND"; then
+  if grep -Eq 'npm[[:space:]]+(install|i|add)[[:space:]]+[^-&;|[:space:]]' <<<"$COMMAND"; then
     deny "Geen nieuwe dependencies. Deze app gebruikt alleen Node.js zelf."
   fi
 fi

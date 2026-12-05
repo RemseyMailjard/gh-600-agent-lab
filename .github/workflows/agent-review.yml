@@ -52,9 +52,14 @@ jobs:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_PAT }}
         run: |
           if [ -z "$COPILOT_GITHUB_TOKEN" ]; then
-            echo "::error::Secret COPILOT_PAT ontbreekt. Zie lab 5, stap 3."
+            echo "::error::Secret COPILOT_PAT ontbreekt. Zie lab 5, stap 2."
             exit 1
           fi
+
+      # De review-agents hebben alleen read en search, dus geen shell. Daarom zet
+      # de workflow de diff vooraf klaar in een bestand dat de agent kan lezen.
+      - name: Diff klaarzetten
+        run: git diff "origin/${BASE}...HEAD" > pr.diff
 
       - name: ${{ matrix.agent }} laten beoordelen
         env:
@@ -63,10 +68,9 @@ jobs:
           copilot --agent ${{ matrix.agent }} \
             --silent \
             --no-ask-user \
-            --allow-tool='shell(git:*)' \
-            --deny-tool='shell(git push)' \
+            --deny-tool='shell' \
             --deny-tool='write' \
-            -p "Beoordeel pull request #${PR}. Bekijk de wijzigingen met: git diff origin/${BASE}...HEAD. Lees het gekoppelde plan in docs/plannen/ als dat er is. Antwoord alleen in het formaat uit je instructies." \
+            -p "Beoordeel pull request #${PR}. De wijzigingen staan in het bestand pr.diff. Lees ook de gewijzigde bestanden zelf en het gekoppelde plan in docs/plannen/ als dat er is. Antwoord alleen in het formaat uit je instructies." \
             > "${{ matrix.agent }}.md"
 
       - name: Resultaat bewaren als artifact
@@ -79,6 +83,8 @@ jobs:
 
   consolidate:
     needs: review
+    # Ook een comment als één agent faalt; niet als de review is overgeslagen.
+    if: ${{ !cancelled() && needs.review.result != 'skipped' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -86,6 +92,7 @@ jobs:
     steps:
       - name: Reviews ophalen
         uses: actions/download-artifact@v4
+        continue-on-error: true # geen enkele review gelukt? Dan meldt de volgende stap dat.
         with:
           pattern: review-*
           merge-multiple: true
@@ -99,9 +106,9 @@ jobs:
             echo
             echo "_Gegenereerd door de workflow [Agent review](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}). Een mens beslist over de merge._"
             echo
-            cat reviewer.md
+            cat reviewer.md 2>/dev/null || echo "_reviewer: geen uitvoer, zie de run._"
             echo
-            cat security-auditor.md
+            cat security-auditor.md 2>/dev/null || echo "_security-auditor: geen uitvoer, zie de run._"
           } > samenvatting.md
           cat samenvatting.md >> "$GITHUB_STEP_SUMMARY"
           gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file samenvatting.md

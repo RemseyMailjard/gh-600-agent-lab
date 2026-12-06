@@ -1,20 +1,37 @@
 // Test de guardrails in .github/hooks/: blokkeren ze wat ze moeten blokkeren, en niet meer?
 // Draait de bash-versie als bash en jq beschikbaar zijn (CI op Linux) en de PowerShell-versie als pwsh beschikbaar is.
+// Een variant waarvan het script nog niet bestaat, wordt overgeslagen. De eerste test hieronder faalt dan wel,
+// zodat je in lab 6 één variant zelf kunt bouwen en toch ziet wat er nog ontbreekt.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const HOOKS = join(import.meta.dirname, '..', '.github', 'hooks');
 
+test('guardrails.json verwijst alleen naar scripts die bestaan', () => {
+  const config = JSON.parse(readFileSync(join(HOOKS, 'guardrails.json'), 'utf8'));
+  const ontbreekt = [];
+  for (const [gebeurtenis, entries] of Object.entries(config.hooks)) {
+    for (const entry of entries) {
+      const scripts = [entry.bash?.split(/\s+/)[0], entry.powershell?.match(/-File\s+(\S+)/)?.[1]].filter(Boolean);
+      for (const script of scripts) {
+        if (!existsSync(join(HOOKS, '..', '..', entry.cwd ?? '', script))) ontbreekt.push(`${gebeurtenis}: ${script}`);
+      }
+    }
+  }
+  assert.deepEqual(ontbreekt, [], `Deze scripts ontbreken in .github/hooks/: ${ontbreekt.join(', ')}`);
+});
+
 const heeft = (cmd, arg) => spawnSync(cmd, [arg], { stdio: 'ignore', shell: false }).status === 0;
+const script = (naam) => existsSync(join(HOOKS, 'scripts', naam));
 const varianten = [];
-if (process.platform !== 'win32' && heeft('bash', '--version') && heeft('jq', '--version')) {
+if (process.platform !== 'win32' && script('pre-tool-policy.sh') && heeft('bash', '--version') && heeft('jq', '--version')) {
   varianten.push({ naam: 'bash', cmd: 'bash', args: ['./scripts/pre-tool-policy.sh'] });
 }
-if (heeft('pwsh', '-Version')) {
+if (script('pre-tool-policy.ps1') && heeft('pwsh', '-Version')) {
   varianten.push({ naam: 'pwsh', cmd: 'pwsh', args: ['-NoProfile', '-File', './scripts/pre-tool-policy.ps1'] });
 }
 

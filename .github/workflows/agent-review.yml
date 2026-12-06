@@ -100,15 +100,28 @@ jobs:
       - name: Samenvatting op de PR en in de run
         env:
           GH_TOKEN: ${{ github.token }}
+          REVIEW_RESULT: ${{ needs.review.result }}
         run: |
           {
             echo "# Agent review voor #${PR}"
             echo
             echo "_Gegenereerd door de workflow [Agent review](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}). Een mens beslist over de merge._"
             echo
+            if [ "$REVIEW_RESULT" != "success" ]; then
+              echo "> **Onvolledig:** niet elke agent leverde een review. Dit is geen volledige review."
+              echo
+            fi
             cat reviewer.md 2>/dev/null || echo "_reviewer: geen uitvoer, zie de run._"
             echo
             cat security-auditor.md 2>/dev/null || echo "_security-auditor: geen uitvoer, zie de run._"
           } > samenvatting.md
           cat samenvatting.md >> "$GITHUB_STEP_SUMMARY"
           gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file samenvatting.md
+
+      # Een gedeeltelijke review ziet er in een comment net zo uit als een volledige.
+      # Daarom wordt de check rood als niet elke agent een review leverde (lab 5, stap 4).
+      - name: Onvolledige review laten falen
+        if: needs.review.result != 'success'
+        run: |
+          echo "::error::Niet elke agent leverde een review (resultaat: ${{ needs.review.result }})."
+          exit 1

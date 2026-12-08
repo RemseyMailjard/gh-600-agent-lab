@@ -48,7 +48,7 @@ Voer deze controle uit voor distributie naar een groep en opnieuw nadat alle lab
 - [ ] Ongewenste pushes zijn op de bedoelde laag geblokkeerd.
 - [ ] Testcommits, uitgezette hooks en tijdelijke instructies zijn volledig opgeruimd.
 
-### Lab 7 (verdieping)
+### Lab 7 (bonus)
 
 - [ ] De constitution bevat de North Star, de tegenmetric en de principes uit de README.
 - [ ] `spec.md` bevat geen techniek en heeft geen open `[NEEDS CLARIFICATION]`-markeringen.

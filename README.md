@@ -13,7 +13,7 @@ Het optionele Mini-lab 0 is bedoeld voor een begeleide groepsstart. Sla dit lab 
 | 4 | [04 - Mini-lab Self-correcting Agent.html](04%20-%20Mini-lab%20Self-correcting%20Agent.html) | Tests en zelfcorrectie |
 | 5 | [05 - Mini-lab Agentic Software Factory.html](05%20-%20Mini-lab%20Agentic%20Software%20Factory.html) | Multi-agent orchestratie |
 | 6 | [06 - Mini-lab Break Your Agent.html](06%20-%20Mini-lab%20Break%20Your%20Agent.html) | Guardrails en hooks |
-| 7 (verdieping) | [07 - Mini-lab Spec-Driven Development.html](07%20-%20Mini-lab%20Spec-Driven%20Development.html) | Spec-Driven Development met GitHub Spec Kit |
+| 7 (bonus) | [07 - Mini-lab Spec-Driven Development.html](07%20-%20Mini-lab%20Spec-Driven%20Development.html) | Spec-Driven Development met GitHub Spec Kit |
 
 ## Benodigde materialen
 

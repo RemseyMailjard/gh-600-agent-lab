@@ -1,6 +1,6 @@
-Verdieping — Spec-Driven Development
+Bonus — Spec-Driven Development
 
-# Mini-lab 7: bouw een feature vanuit een spec
+# Mini-lab 7 (bonus): bouw een feature vanuit een spec
 
 45 minutenSpec-Driven DevelopmentGitHub Spec KitConstitution
 

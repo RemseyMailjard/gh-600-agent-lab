@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-lab Persistent Memory</title>
+<meta name="claude:search" content="Lab-handout voor een GitHub Copilot-training: cursisten geven een agent in VS Code extern geheugen met een state-bestand in JSON, zodat hij in een nieuwe chatsessie verder kan waar hij gebleven was. Stap voor stap: execution.json aanmaken, voortgang laten opslaan, nieuwe sessie starten en laten hervatten. Rustig ingedeelde werkinstructie met kopieerbare code en prompts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustige, precieze werkinstructie voor een technische training
+   IDEA: een geprinte lab-kaart uit een trainingsmap, met genummerde stappen en een stroomschema bovenaan
+   PICTURE: stroomschema sessie 1 → state-bestanden → sessie 2
+   COLOUR and TYPE: steen, zwart, baksteenrood accent, witte panelen; Schibsted Grotesk
+   LAYOUT: één kolom tot 860px, stappen als genummerde panelen, tabellen strak gelijnd */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151412,#ece8e2);--mut:light-dark(#5d5952,#a8a29a);--pan:light-dark(#fff,#211f1c);--line:light-dark(#d3cec6,#3a3631);--acc:light-dark(#c8371e,#ec6a4f);--code:light-dark(#1b1a18,#0f0e0d);--codeink:#efe9e1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,30px)}h3{font-size:18px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere;background:light-dark(#efece7,#2c2925);padding:1px 5px;border-radius:4px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{padding:clamp(28px,5vw,56px) 0 20px}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.meta span{background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.goal{font-size:18px;margin:18px 0 0;max-width:62ch}
+.flow{background:var(--pan);border:1px solid var(--line);border-radius:14px;margin:26px 0 0;padding:18px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .n{fill:var(--bg);stroke:var(--line)}.flow .a{fill:var(--acc)}.flow .st{fill:var(--acc)}.flow text{fill:var(--ink);font:600 15px "Schibsted Grotesk",sans-serif}.flow .s{fill:var(--mut);font-weight:400;font-size:13px}.flow .w{fill:#fff}.flow .ws{fill:#fff;opacity:.85;font-weight:400;font-size:13px}.flow .ln{stroke:var(--acc);stroke-width:2.5;fill:none;stroke-dasharray:6 6;animation:dash 1.6s linear infinite}
+.flow .gap{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:2 5;fill:none}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.flowm{display:none}
+@media(max-width:600px){.flow svg{display:none}.flowm{display:grid;gap:6px}.flowm div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.flowm div.k{background:var(--acc);color:#fff;border-color:var(--acc)}.flowm b{display:block}.flowm i{font-style:normal;color:var(--acc);text-align:center}}
+.toc{display:flex;gap:6px;padding:14px 0;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--pan);border-radius:8px;padding:8px 12px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{border-color:var(--acc);outline:none}
+@media(min-width:900px){.tocbar{position:sticky;top:0;z-index:5;background:var(--bg)}}
+</style>
+<header class="wrap hero">
+  <p class="kicker">Module 3 — Memory, State &amp; Execution</p>
+  <h1>Mini-lab: geef je agent een persistent geheugen</h1>
+  <div class="meta"><span>10 minuten</span><span>Persistence</span><span>State</span><span>Context engineering</span></div>
+  <p class="goal"><strong>Doel:</strong> laat een agent verder werken nadat een nieuwe chatsessie is gestart, zonder de oorspronkelijke chatgeschiedenis.</p>
+  <div class="flow" role="img" aria-label="Sessie 1 schrijft voortgang naar state-bestanden; sessie 2 heeft geen chatgeschiedenis maar leest de state en gaat verder">
+    <svg viewBox="0 0 800 150">
+      <path class="ln" d="M200 70H300M500 70H600"/>
+      <path class="gap" d="M110 125Q400 150 690 125"/>
+      <text class="s" x="400" y="146" text-anchor="middle">chatgeschiedenis gaat niet mee</text>
+      <g><rect class="n" x="10" y="30" width="190" height="80" rx="12"/><rect class="a" x="10" y="30" width="6" height="80" rx="3"/><text x="30" y="65">Sessie 1</text><text class="s" x="30" y="87">Onderzoek · schrijft state</text></g>
+      <g><rect class="st" x="300" y="20" width="200" height="100" rx="12"/><text class="w" x="320" y="55">State</text><text class="ws" x="320" y="78">execution.json</text><text class="ws" x="320" y="98">research.md</text></g>
+      <g><rect class="n" x="600" y="30" width="190" height="80" rx="12"/><rect class="a" x="600" y="30" width="6" height="80" rx="3"/><text x="620" y="65">Sessie 2</text><text class="s" x="620" y="87">Leest state · gaat verder</text></g>
+    </svg>
+    <div class="flowm"><div><b>Sessie 1</b>Onderzoek · schrijft state</div><i>↓</i><div class="k"><b>State</b>execution.json · research.md</div><i>↓</i><div><b>Sessie 2</b>Leest state · gaat verder</div></div>
+  </div>
+</header>
+<div class="tocbar"><nav class="wrap toc scroll" aria-label="Stappen">
+  <a href="#vooraf">Vooraf</a><a href="#stap-1">1 State-bestand</a><a href="#stap-2">2 Opslaan</a><a href="#stap-3">3 Nieuwe sessie</a><a href="#stap-4">4 Hervatten</a><a href="#stap-5">5 Controleer</a><a href="#memory-state">Memory of state</a><a href="#problemen">Problemen</a><a href="#trainer">Trainer</a>
+</nav></div>
+
+<style>
+main{padding-bottom:56px}
+.step{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.step header{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;transform:translateY(-4px)}
+.step p{margin:10px 0}.step ul,.step ol{margin:10px 0;padding-left:22px}.step li{margin:4px 0}
+.box{position:relative;margin:14px 0}
+.box .lbl{display:flex;justify-content:space-between;align-items:center;background:light-dark(#2a2825,#1c1a18);color:#cfc8bf;font-size:13px;padding:6px 6px 6px 14px;border-radius:10px 10px 0 0}
+.box pre{margin:0;background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:0 0 10px 10px;line-height:1.55;white-space:pre}
+.box.prompt pre{white-space:pre-wrap;font-family:"Schibsted Grotesk",sans-serif;font-size:15.5px}
+.cp{font:600 13px "Schibsted Grotesk",sans-serif;background:transparent;color:#fff;border:1px solid #6b655d;border-radius:7px;padding:0 12px;min-height:34px;cursor:pointer}
+.cp:hover,.cp:focus-visible{border-color:var(--acc);outline:none}
+.note{border-left:4px solid var(--acc);background:light-dark(#f6f3ef,#2a2622);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15.5px}
+.ok{list-style:none;padding-left:0!important}.ok li{padding-left:28px;position:relative}.ok li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:14px;border:2px solid var(--acc);border-radius:4px}
+.sample{font-size:13px;color:var(--mut);margin:4px 0 0}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:14px 0;background:light-dark(#faf8f5,#1c1a18)}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+.lesson{background:var(--ink);color:var(--bg);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.lesson h2{color:var(--bg)}.lesson p{margin:10px 0 0;font-size:18px;max-width:60ch}
+</style>
+<main class="wrap">
+
+<section class="step" id="vooraf">
+  <header><div class="num">0</div><h2>Vooraf</h2></header>
+  <ul class="ok">
+    <li>VS Code met GitHub Copilot, de <strong>Copilot</strong>-harness geselecteerd, en de repository van de <strong>Mijn Declaratie</strong>-applicatie geopend.</li>
+    <li>Je werkt met de standaard <strong>Agent</strong>: die heeft schrijfrechten. De Researcher uit Module 1 kan geen bestanden aanmaken en is hier dus niet geschikt.</li>
+    <li>Een eigen branch en een schone werkmap:</li>
+  </ul>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git switch -c lab-memory
+git status</pre></div>
+</section>
+
+<section class="step" id="stap-1">
+  <header><div class="num">1</div><h2>Maak het state-bestand</h2></header>
+  <p>Maak de map <code>state</code> en daarin het bestand <code>execution.json</code>:</p>
+  <div class="box"><div class="lbl"><span>state/execution.json</span><button class="cp" type="button">Kopieer</button></div><pre>{
+  "issueId": 1,
+  "phase": "research",
+  "completed": [],
+  "pending": [
+    "research",
+    "planning",
+    "implementation",
+    "testing",
+    "review"
+  ],
+  "artifacts": [],
+  "retryCount": 0
+}</pre></div>
+  <table class="stack">
+    <thead><tr><th>Veld</th><th>Betekenis</th></tr></thead>
+    <tbody>
+      <tr><td><code>issueId</code></td><td>Over welk werk deze state gaat.</td></tr>
+      <tr><td><code>phase</code></td><td>De fase waar de agent nu in zit.</td></tr>
+      <tr><td><code>completed</code></td><td>Afgeronde fasen.</td></tr>
+      <tr><td><code>pending</code></td><td>Fasen die nog moeten, in volgorde. De eerste is de volgende stap.</td></tr>
+      <tr><td><code>artifacts</code></td><td>Bestanden die de agent heeft gemaakt en die bij deze state horen.</td></tr>
+      <tr><td><code>retryCount</code></td><td>Hoe vaak een fase opnieuw is geprobeerd. Handig om eindeloze lussen te herkennen.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="step" id="stap-2">
+  <header><div class="num">2</div><h2>Laat de agent bevindingen en voortgang opslaan</h2></header>
+  <p>Kies de standaard <strong>Agent</strong> in de Agent-keuzelijst. Heeft de agent in deze chat nog niet onderzocht hoe bijlagen toegevoegd kunnen worden? Vraag dat dan eerst kort, of plak de analyse van de Researcher uit Module 1 in de chat. Geef daarna de opdracht:</p>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>Sla de onderzoeksresultaten op in state/research.md. Werk execution.json bij. Registreer welke stappen zijn afgerond en welke stap hierna uitgevoerd moet worden.</pre></div>
+  <p>Open beide bestanden en controleer of ze kloppen.</p>
+  <details><summary>Zo hoort execution.json er ongeveer uit te zien</summary>
+    <p class="sample">Voorbeeld; de exacte inhoud kan bij jou afwijken.</p>
+    <div class="box"><div class="lbl"><span>state/execution.json</span></div><pre>{
+  "issueId": 1,
+  "phase": "planning",
+  "completed": ["research"],
+  "pending": ["planning", "implementation", "testing", "review"],
+  "artifacts": ["state/research.md"],
+  "retryCount": 0
+}</pre></div>
+  </details>
+  <div class="note">Is <code>research</code> nog niet naar <code>completed</code> verplaatst, of ontbreekt <code>state/research.md</code> in <code>artifacts</code>? Corrigeer het nu, met de hand of via de agent. Sessie 2 vertrouwt volledig op dit bestand.</div>
+</section>
+
+<section class="step" id="stap-3">
+  <header><div class="num">3</div><h2>Open een volledig nieuwe chatsessie</h2></header>
+  <ol>
+    <li>Klik in de Chat-weergave op <strong>New Chat</strong> (het plusteken).</li>
+    <li>Controleer dat de chat leeg is: geen eerdere berichten en geen bijgevoegde bestanden.</li>
+    <li>Kies opnieuw de standaard <strong>Agent</strong>.</li>
+  </ol>
+  <p>De agent weet nu niets meer van sessie 1. Het enige wat overblijft, staat in de map <code>state</code>.</p>
+</section>
+
+<section class="step" id="stap-4">
+  <header><div class="num">4</div><h2>Laat de agent hervatten</h2></header>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>Lees state/execution.json en de bijbehorende artifacts. Bepaal waar het proces is gebleven en ga verder met de eerstvolgende openstaande taak.</pre></div>
+  <p>Let op:</p>
+  <ul>
+    <li>Leest de agent eerst <code>execution.json</code> en daarna <code>research.md</code>?</li>
+    <li>Kiest hij de juiste volgende fase (<code>planning</code>), en niet opnieuw onderzoek?</li>
+    <li>Gebruikt hij de bevindingen uit <code>research.md</code>, of begint hij opnieuw te zoeken?</li>
+  </ul>
+  <p><strong>Verwacht resultaat:</strong> de agent kan verder zonder de volledige oorspronkelijke chatgeschiedenis.</p>
+</section>
+
+<section class="step" id="stap-5">
+  <header><div class="num">5</div><h2>Controleer de nieuwe state</h2></header>
+  <p>Vraag de agent om aan het eind van de fase de state bij te werken, als hij dat niet zelf deed. Bekijk daarna wat er veranderd is:</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git status
+git diff -- state/</pre></div>
+  <p>Je verwacht dat <code>planning</code> nu bij <code>completed</code> staat, dat er een nieuw artifact is (bijvoorbeeld een plan) en dat <code>implementation</code> de volgende stap is.</p>
+  <p><strong>Bespreek kort:</strong> hoort de map <code>state</code> in git? Wat gebeurt er als twee collega's tegelijk aan hetzelfde issue werken?</p>
+</section>
+
+<section class="step" id="memory-state">
+  <header><div class="num">M</div><h2>Memory of state?</h2></header>
+  <table class="stack">
+    <thead><tr><th></th><th>Memory</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td>Bevat</td><td>Kennis: conventies, beslissingen, bevindingen</td><td>Procesvoortgang: fase, afgerond, open, pogingen</td></tr>
+      <tr><td>Verandert</td><td>Langzaam, groeit aan</td><td>Bij elke stap</td></tr>
+      <tr><td>In dit lab</td><td><code>state/research.md</code></td><td><code>state/execution.json</code></td></tr>
+      <tr><td>Vorm</td><td>Vrije tekst, Markdown</td><td>Gestructureerd, bijvoorbeeld JSON</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="lesson">
+  <h2>Leermoment</h2>
+  <p>Memory bevat kennis; state bevat procesvoortgang. Een JSON-bestand is een eenvoudige vorm van externe persistentie: wat buiten de chat staat, overleeft de chat.</p>
+</section>
+
+<section class="step" id="problemen">
+  <header><div class="num">?</div><h2>Problemen oplossen</h2></header>
+  <table class="stack">
+    <thead><tr><th>Symptoom</th><th>Oplossing</th></tr></thead>
+    <tbody>
+      <tr><td>Agent maakt geen bestanden aan</td><td>Je zit waarschijnlijk nog in de Researcher of in Ask. Kies de standaard Agent.</td></tr>
+      <tr><td>Agent begint in sessie 2 opnieuw met onderzoek</td><td>Staat <code>research</code> in <code>completed</code>? Is <code>phase</code> bijgewerkt? Corrigeer de state en probeer opnieuw.</td></tr>
+      <tr><td>Agent negeert <code>research.md</code></td><td>Staat het bestand in <code>artifacts</code>? Noem het anders expliciet in je prompt.</td></tr>
+      <tr><td>JSON is kapot na een update</td><td>VS Code markeert de fout. Laat de agent het bestand valideren, of herstel het met <code>git restore state/execution.json</code>.</td></tr>
+      <tr><td>Agent herschrijft de hele structuur</td><td>Vraag om alleen de bestaande velden bij te werken en geen velden toe te voegen of te verwijderen.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="step" id="trainer">
+  <header><div class="num">T</div><h2>Trainersnotities</h2></header>
+  <details><summary>Tijdsindeling (10 minuten)</summary>
+    <table class="stack"><thead><tr><th>Stap</th><th>Minuten</th></tr></thead><tbody>
+      <tr><td>1 State-bestand</td><td>1</td></tr><tr><td>2 Opslaan en controleren</td><td>3</td></tr><tr><td>3–4 Nieuwe sessie en hervatten</td><td>4</td></tr><tr><td>5 Controle en bespreking</td><td>2</td></tr>
+    </tbody></table>
+  </details>
+  <details><summary>Bekende valkuilen</summary>
+    <ul>
+      <li>Cursisten die in stap 3 dezelfde chat blijven gebruiken, zien geen verschil. Laat ze echt een nieuwe chat openen.</li>
+      <li>Wie in Module 1 geen analyse heeft bewaard, moet in stap 2 eerst kort laten onderzoeken. Reken daar een minuut extra voor.</li>
+      <li>De agent hoeft het schema niet uit zichzelf te volgen. Dat is een mooi bruggetje: leg de regels voor het bijwerken van de state vast in een custom agent of instructiebestand.</li>
+    </ul>
+  </details>
+  <details><summary>Verdieping voor snelle cursisten</summary>
+    <ul>
+      <li>Laat een fase bewust mislukken en kijk of de agent <code>retryCount</code> ophoogt. Spreek een maximum af, bijvoorbeeld drie pogingen.</li>
+      <li>Voeg een veld <code>nextAction</code> toe met een korte beschrijving van de volgende stap, en vergelijk of het hervatten daardoor beter gaat.</li>
+    </ul>
+  </details>
+</section>
+</main>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.cp')) {
+    b.addEventListener('click', async () => {
+      const t = b.closest('.box').querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Gekopieerd'; }
+      catch (e) { b.textContent = 'Selecteer en kopieer'; }
+      setTimeout(() => { b.textContent = 'Kopieer'; }, 1800);
+    });
+  }
+}
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 Module 1 — Architecture & SDLC
 
-# Mini-lab: bouw je eerste custom agent
+# Mini-lab 1: bouw je eerste custom agent
 
 10–15 minutenCustom AgentsSeparation of concerns
 
@@ -20,7 +20,7 @@ Module 1 — Architecture & SDLC
 
 **Geen wijzigingen**git status schoon
 
-[Vooraf](#vooraf)[1 Agentbestand](#stap-1)[2 Selecteer](#stap-2)[3 Analyse](#stap-3)[4 Controleer](#stap-4)[5 Vergelijk](#stap-5)[6 Test de grens](#stap-6)[Problemen](#problemen)[Trainer](#trainer)
+[Vooraf](#vooraf)[1 Agentbestand](#stap-1)[2 Selecteer](#stap-2)[3 Analyse](#stap-3)[4 Controleer](#stap-4)[5 Vergelijk](#stap-5)[6 Test de grens](#stap-6)[Problemen](#problemen)[Trainer](Trainersnotities.md#mini-lab-1-custom-agent)
 
 0
 
@@ -204,28 +204,3 @@ Een agent hoeft niet alles te kunnen. Specialisatie maakt gedrag beter beheersba
 
 T
 
-## Trainersnotities
-
-Voorbereiding
-
-- Lab-repo `gh-600-agent-lab` bevat een werkende Mijn Declaratie-applicatie zonder bijlagefunctie, zodat de analyse iets te vinden heeft.
-- Zet de map `.github/agents/` niet in de template-repo: cursisten maken het bestand zelf.
-- Controleer vooraf dat cursisten de **Copilot**-harness gebruiken, niet de verouderde Local-harness.
-
-Tijdsindeling (15 minuten)
-
-| Stap | Minuten |
-| --- | --- |
-| 1–2 Agentbestand en selecteren | 3 |
-| 3–4 Analyse en controle | 4 |
-| 5 Vergelijken | 4 |
-| 6 Grens testen en bespreking | 4 |
-
-Bij 10 minuten: stap 5 als demo op het scherm doen.
-
-Bekende valkuilen en verdieping
-
-- In de Copilot-harness worden de instructies van de agent toegevoegd aan de custom instructions van de repo, en gaan ze bij een conflict voor.
-- Handoffs tussen agents (bijvoorbeeld Researcher naar Implementer) werken alleen in de Local-harness, die in februari 2027 verdwijnt. Behandel ze daarom niet als lesstof.
-- Met `user-invocable: false` verdwijnt een agent uit de keuzelijst, maar blijft hij bruikbaar als subagent. Handig als opstap naar het werken met subagents.
-- Stap 5 laat soms half afgemaakte wijzigingen achter. Loop rond om te controleren dat iedereen ze heeft teruggedraaid voor het volgende lab.

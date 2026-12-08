@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mini-lab Azure DevOps MCP</title>
+<title>Mini-lab 2: Azure DevOps MCP</title>
 <meta name="claude:search" content="Lab-handout voor een GitHub Copilot-training: cursisten verbinden een Copilot-agent in VS Code via de remote Azure DevOps MCP-server met hun Azure DevOps-organisatie. Stap voor stap: User Story aanmaken, mcp.json configureren, verbinding testen, requirements laten afleiden met een Agent Skill en autorisatie verkennen. Rustig ingedeelde werkinstructie met kopieerbare code en prompts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
 </style>
 <header class="wrap hero">
   <p class="kicker">Module 2 — Tools &amp; Environment</p>
-  <h1>Mini-lab: verbind je agent met Azure DevOps</h1>
+  <h1>Mini-lab 2: verbind je agent met Azure DevOps</h1>
   <div class="meta"><span>10–15 minuten</span><span>MCP</span><span>Tools</span><span>Agent Skills</span><span>Authorization</span></div>
   <p class="goal"><strong>Doel:</strong> laat een agent zelfstandig een User Story ophalen, analyseren en vertalen naar technische requirements en acceptatiecriteria.</p>
   <div class="flow" role="img" aria-label="Stroom: Azure DevOps User Story, via MCP-server tools, naar Copilot agent, levert requirements en acceptance criteria">
@@ -66,7 +66,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
   </div>
 </header>
 <div class="tocbar"><nav class="wrap toc scroll" aria-label="Stappen">
-  <a href="#vooraf">Vooraf</a><a href="#stap-1">1 User Story</a><a href="#stap-2">2 MCP-server</a><a href="#stap-3">3 Test</a><a href="#stap-4">4 Analyse</a><a href="#stap-5">5 Agent Skill</a><a href="#stap-6">6 Autorisatie</a><a href="#problemen">Problemen</a><a href="#trainer">Trainer</a>
+  <a href="#vooraf">Vooraf</a><a href="#stap-1">1 User Story</a><a href="#stap-2">2 MCP-server</a><a href="#stap-3">3 Test</a><a href="#stap-4">4 Analyse</a><a href="#stap-5">5 Agent Skill</a><a href="#stap-6">6 Autorisatie</a><a href="#problemen">Problemen</a><a href="docs/Trainersnotities.md#mini-lab-2-azure-devops-mcp">Trainer</a>
 </nav></div>
 
 <style>
@@ -246,31 +246,6 @@ description: Vertaalt een Azure DevOps User Story naar technische requirements e
   </table>
 </section>
 
-<section class="step" id="trainer">
-  <header><div class="num">T</div><h2>Trainersnotities</h2></header>
-  <details><summary>Voorbereiding (dag vooraf)</summary>
-    <ul class="ok">
-      <li>Cursistaccounts (<code>cursist01</code>–<code>cursist15@skills4-it.nl</code>) staan in <code>skills4-it-training</code> met toegangsniveau <strong>Stakeholder</strong> (gratis) en zijn lid van <strong>Contributors</strong> in project <strong>Declaratiedesk</strong>. Dat volstaat: Stakeholders in Contributors kunnen work items aanmaken, wijzigen en van comments voorzien (stap 1 en 6). Basic is alleen nodig voor Azure Repos en kost geld boven 5 gebruikers.</li>
-      <li>Zelf één keer de remote server aanroepen met een cursistaccount, zodat de enterprise-app <strong>Azure DevOps MCP</strong> in de tenant verschijnt en de consent geregeld is. Zoek hem anders in Entra › Enterprise applications op ID <code>2a72489c-aab2-4b65-b93a-a91edccf33b8</code>.</li>
-      <li>Netwerk op de leslocatie testen: uitgaand HTTPS naar <code>mcp.dev.azure.com</code>.</li>
-      <li>Eigen voorbeeld-story klaarzetten als terugvaloptie voor wie stap 1 niet afrondt.</li>
-    </ul>
-  </details>
-  <details><summary>Tijdsindeling (15 minuten)</summary>
-    <table class="stack"><thead><tr><th>Stap</th><th>Minuten</th></tr></thead><tbody>
-      <tr><td>1 User Story</td><td>3</td></tr><tr><td>2–3 Configuratie en test</td><td>4</td></tr><tr><td>4 Analyse</td><td>3</td></tr><tr><td>5 Agent Skill</td><td>3</td></tr><tr><td>6 Autorisatie en bespreking</td><td>2</td></tr>
-    </tbody></table>
-    <p>Bij 10 minuten: stap 5 als demo doen, stap 6 alleen bespreken.</p>
-  </details>
-  <details><summary>Bekende valkuilen</summary>
-    <ul>
-      <li>Claude Desktop, Codex en (zonder eigen app-registratie) Cursor en Claude Code kunnen niet met de remote server aanmelden; daarvoor is de lokale server nodig. In VS Code met Copilot werkt het direct.</li>
-      <li>Cursisten die in Ask-modus blijven, krijgen een antwoord zonder tool-aanroep.</li>
-      <li>Oudere VS Code-versies en de verouderde Local-harness tonen de tools nog via de knop <strong>Configure Tools</strong> in de chatbalk; in de huidige versie staan ze onder <strong>Open Customizations › Tools</strong>.</li>
-      <li>Met de organisatie weggelaten uit de URL moet elke prompt de organisatienaam noemen.</li>
-    </ul>
-  </details>
-</section>
 </main>
 
 <script>

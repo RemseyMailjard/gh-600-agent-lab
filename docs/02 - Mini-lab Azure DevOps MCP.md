@@ -1,6 +1,6 @@
 Module 2 — Tools & Environment
 
-# Mini-lab: verbind je agent met Azure DevOps
+# Mini-lab 2: verbind je agent met Azure DevOps
 
 10–15 minutenMCPToolsAgent SkillsAuthorization
 
@@ -20,7 +20,7 @@ Module 2 — Tools & Environment
 
 **Requirements**& Acceptance Criteria
 
-[Vooraf](#vooraf)[1 User Story](#stap-1)[2 MCP-server](#stap-2)[3 Test](#stap-3)[4 Analyse](#stap-4)[5 Agent Skill](#stap-5)[6 Autorisatie](#stap-6)[Problemen](#problemen)[Trainer](#trainer)
+[Vooraf](#vooraf)[1 User Story](#stap-1)[2 MCP-server](#stap-2)[3 Test](#stap-3)[4 Analyse](#stap-4)[5 Agent Skill](#stap-5)[6 Autorisatie](#stap-6)[Problemen](#problemen)[Trainer](Trainersnotities.md#mini-lab-2-azure-devops-mcp)
 
 0
 
@@ -222,30 +222,3 @@ Drie lagen bepalen samen wat de agent kan:
 
 T
 
-## Trainersnotities
-
-Voorbereiding (dag vooraf)
-
-- Cursistaccounts (`cursist01`–`cursist15@skills4-it.nl`) staan in `skills4-it-training` met toegangsniveau **Stakeholder** (gratis) en zijn lid van **Contributors** in project **Declaratiedesk**. Dat volstaat: Stakeholders in Contributors kunnen work items aanmaken, wijzigen en van comments voorzien (stap 1 en 6). Basic is alleen nodig voor Azure Repos en kost geld boven 5 gebruikers.
-- Zelf één keer de remote server aanroepen met een cursistaccount, zodat de enterprise-app **Azure DevOps MCP** in de tenant verschijnt en de consent geregeld is. Zoek hem anders in Entra › Enterprise applications op ID `2a72489c-aab2-4b65-b93a-a91edccf33b8`.
-- Netwerk op de leslocatie testen: uitgaand HTTPS naar `mcp.dev.azure.com`.
-- Eigen voorbeeld-story klaarzetten als terugvaloptie voor wie stap 1 niet afrondt.
-
-Tijdsindeling (15 minuten)
-
-| Stap | Minuten |
-| --- | --- |
-| 1 User Story | 3 |
-| 2–3 Configuratie en test | 4 |
-| 4 Analyse | 3 |
-| 5 Agent Skill | 3 |
-| 6 Autorisatie en bespreking | 2 |
-
-Bij 10 minuten: stap 5 als demo doen, stap 6 alleen bespreken.
-
-Bekende valkuilen
-
-- Claude Desktop, Codex en (zonder eigen app-registratie) Cursor en Claude Code kunnen niet met de remote server aanmelden; daarvoor is de lokale server nodig. In VS Code met Copilot werkt het direct.
-- Cursisten die in Ask-modus blijven, krijgen een antwoord zonder tool-aanroep.
-- Oudere VS Code-versies en de verouderde Local-harness tonen de tools nog via de knop **Configure Tools** in de chatbalk; in de huidige versie staan ze onder **Open Customizations › Tools**.
-- Met de organisatie weggelaten uit de URL moet elke prompt de organisatienaam noemen.

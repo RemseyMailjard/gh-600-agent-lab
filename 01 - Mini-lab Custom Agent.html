@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mini-lab Custom Agent</title>
+<title>Mini-lab 1: Custom Agent</title>
 <meta name="claude:search" content="Lab-handout voor een GitHub Copilot-training: cursisten bouwen in VS Code hun eerste custom agent, een Researcher die alleen mag zoeken en lezen. Stap voor stap: agentbestand aanmaken, agent selecteren, een analyse laten maken en het verschil met de standaard coding agent ervaren. Rustig ingedeelde werkinstructie met kopieerbare code en prompts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
 </style>
 <header class="wrap hero">
   <p class="kicker">Module 1 — Architecture &amp; SDLC</p>
-  <h1>Mini-lab: bouw je eerste custom agent</h1>
+  <h1>Mini-lab 1: bouw je eerste custom agent</h1>
   <div class="meta"><span>10–15 minuten</span><span>Custom Agents</span><span>Separation of concerns</span></div>
   <p class="goal"><strong>Doel:</strong> ervaar het verschil tussen een generieke coding agent en een gespecialiseerde agent die alleen mag zoeken en lezen.</p>
   <div class="flow" role="img" aria-label="Stroom: opdracht gaat naar de Researcher agent met alleen search en read, die levert een analyse, zonder codewijzigingen">
@@ -67,7 +67,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
   </div>
 </header>
 <div class="tocbar"><nav class="wrap toc scroll" aria-label="Stappen">
-  <a href="#vooraf">Vooraf</a><a href="#stap-1">1 Agentbestand</a><a href="#stap-2">2 Selecteer</a><a href="#stap-3">3 Analyse</a><a href="#stap-4">4 Controleer</a><a href="#stap-5">5 Vergelijk</a><a href="#stap-6">6 Test de grens</a><a href="#problemen">Problemen</a><a href="#trainer">Trainer</a>
+  <a href="#vooraf">Vooraf</a><a href="#stap-1">1 Agentbestand</a><a href="#stap-2">2 Selecteer</a><a href="#stap-3">3 Analyse</a><a href="#stap-4">4 Controleer</a><a href="#stap-5">5 Vergelijk</a><a href="#stap-6">6 Test de grens</a><a href="#problemen">Problemen</a><a href="docs/Trainersnotities.md#mini-lab-1-custom-agent">Trainer</a>
 </nav></div>
 
 <style>
@@ -223,30 +223,6 @@ git clean -fd</pre></div>
   </table>
 </section>
 
-<section class="step" id="trainer">
-  <header><div class="num">T</div><h2>Trainersnotities</h2></header>
-  <details><summary>Voorbereiding</summary>
-    <ul class="ok">
-      <li>Lab-repo <code>gh-600-agent-lab</code> bevat een werkende Mijn Declaratie-applicatie zonder bijlagefunctie, zodat de analyse iets te vinden heeft.</li>
-      <li>Zet de map <code>.github/agents/</code> niet in de template-repo: cursisten maken het bestand zelf.</li>
-      <li>Controleer vooraf dat cursisten de <strong>Copilot</strong>-harness gebruiken, niet de verouderde Local-harness.</li>
-    </ul>
-  </details>
-  <details><summary>Tijdsindeling (15 minuten)</summary>
-    <table class="stack"><thead><tr><th>Stap</th><th>Minuten</th></tr></thead><tbody>
-      <tr><td>1–2 Agentbestand en selecteren</td><td>3</td></tr><tr><td>3–4 Analyse en controle</td><td>4</td></tr><tr><td>5 Vergelijken</td><td>4</td></tr><tr><td>6 Grens testen en bespreking</td><td>4</td></tr>
-    </tbody></table>
-    <p>Bij 10 minuten: stap 5 als demo op het scherm doen.</p>
-  </details>
-  <details><summary>Bekende valkuilen en verdieping</summary>
-    <ul>
-      <li>In de Copilot-harness worden de instructies van de agent toegevoegd aan de custom instructions van de repo, en gaan ze bij een conflict voor.</li>
-      <li>Handoffs tussen agents (bijvoorbeeld Researcher naar Implementer) werken alleen in de Local-harness, die in februari 2027 verdwijnt. Behandel ze daarom niet als lesstof.</li>
-      <li>Met <code>user-invocable: false</code> verdwijnt een agent uit de keuzelijst, maar blijft hij bruikbaar als subagent. Handig als opstap naar het werken met subagents.</li>
-      <li>Stap 5 laat soms half afgemaakte wijzigingen achter. Loop rond om te controleren dat iedereen ze heeft teruggedraaid voor het volgende lab.</li>
-    </ul>
-  </details>
-</section>
 </main>
 
 <script>

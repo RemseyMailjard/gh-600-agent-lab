@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-lab 0: Voorbereiding</title>
+<meta name="claude:search" content="Voorbereidingslab voor de GH-600-training: cursisten maken een GitHub-account in de trainingsorganisatie, een eigen repo van de template, vier oefenissues, controleren Copilot op drie plekken en kiezen een duopartner. Rustige werkinstructie met genummerde stappen, kopieerbare commando's en controles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustige, precieze werkinstructie voor een technische training
+   IDEA: een geprinte lab-kaart uit een trainingsmap, met genummerde stappen en een stroomschema bovenaan
+   PICTURE: vijf stappen van account naar duopartner, eindigend in een klaar-blok
+   COLOUR and TYPE: steen, zwart, baksteenrood accent, witte panelen; Schibsted Grotesk
+   LAYOUT: één kolom tot 860px, stappen als genummerde panelen, tabellen strak gelijnd */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151412,#ece8e2);--mut:light-dark(#5d5952,#a8a29a);--pan:light-dark(#fff,#211f1c);--line:light-dark(#d3cec6,#3a3631);--acc:light-dark(#c8371e,#ec6a4f);--code:light-dark(#1b1a18,#0f0e0d);--codeink:#efe9e1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,30px)}h3{font-size:18px;margin:18px 0 0}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere;background:light-dark(#efece7,#2c2925);padding:1px 5px;border-radius:4px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+
+<style>
+.hero{padding:clamp(28px,5vw,56px) 0 20px}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.meta span{background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.goal{font-size:18px;margin:18px 0 0;max-width:62ch}
+.flow{background:var(--pan);border:1px solid var(--line);border-radius:14px;margin:26px 0 0;padding:18px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .n{fill:var(--bg);stroke:var(--line)}.flow .a{fill:var(--acc)}.flow .st{fill:var(--acc)}.flow text{fill:var(--ink);font:600 15px "Schibsted Grotesk",sans-serif}.flow .s{fill:var(--mut);font-weight:400;font-size:13px}.flow .w{fill:#fff}.flow .ws{fill:#fff;opacity:.85;font-weight:400;font-size:13px}
+.flow .tie{stroke:var(--line);stroke-width:1.5;fill:none}
+.flow .ln{stroke:var(--acc);stroke-width:2.5;fill:none;stroke-dasharray:6 6;animation:dash 1.6s linear infinite}
+.flow .bk{stroke:var(--acc);stroke-width:2;fill:none}.flow .hd{fill:var(--acc)}
+.flow .gate{fill:var(--pan);stroke:var(--acc);stroke-width:2}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.flowm{display:none}
+@media(max-width:600px){.flow svg{display:none}.flowm{display:grid;gap:6px}.flowm div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.flowm div.k{background:var(--acc);color:#fff;border-color:var(--acc)}.flowm div.g{border:2px dashed var(--acc);background:var(--pan)}.flowm b{display:block}.flowm i{font-style:normal;color:var(--acc);text-align:center}}
+.toc{display:flex;gap:6px;padding:14px 0;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--pan);border-radius:8px;padding:8px 12px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{border-color:var(--acc);outline:none}
+@media(min-width:900px){.tocbar{position:sticky;top:0;z-index:5;background:var(--bg)}}
+</style>
+<style>
+/* Extra's: barrières (guardrails-schema) en resultaatlabels */
+.flow .bar{fill:var(--pan);stroke:var(--acc);stroke-width:2}.flow .soft{fill:var(--pan);stroke:var(--line);stroke-width:2;stroke-dasharray:5 4}
+.res{white-space:nowrap;font-weight:600}.res.y{color:light-dark(#2d6a3e,#7cc48f)}.res.n{color:var(--acc)}
+</style>
+<header class="wrap hero">
+  <p class="kicker">Module 0 — Voorbereiding (optioneel)</p>
+  <h1>Mini-lab 0: je eigen repo klaarzetten</h1>
+  <div class="meta"><span>± 30 minuten</span><span>github.com</span><span>VS Code</span><span>terminal</span></div>
+  <p class="goal"><strong>Doel:</strong> na dit halfuur heb je een GitHub-account van Skills4-IT met Copilot, een eigen kopie van de oefenapp, vier oefenissues en een duopartner, en weet je zeker dat Copilot in VS Code, in de terminal en op github.com voor je klaarstaat.</p>
+  <div class="flow" role="img" aria-label="Vijf stappen: account maken, eigen repo, oefenissues, Copilot op drie plekken controleren, duopartner kiezen. Daarna ben je klaar voor lab 1.">
+    <svg viewBox="0 0 800 120">
+      <path class="ln" d="M150 60H165M300 60H315M450 60H465M600 60H615"/>
+      <g><rect class="n" x="10" y="20" width="140" height="80" rx="12"/><rect class="a" x="10" y="20" width="6" height="80" rx="3"/><text x="28" y="55">1 Account</text><text class="s" x="28" y="77">Skills4-IT</text></g>
+      <g><rect class="n" x="165" y="20" width="135" height="80" rx="12"/><rect class="a" x="165" y="20" width="6" height="80" rx="3"/><text x="183" y="55">2 Repo</text><text class="s" x="183" y="77">van de template</text></g>
+      <g><rect class="n" x="315" y="20" width="135" height="80" rx="12"/><rect class="a" x="315" y="20" width="6" height="80" rx="3"/><text x="333" y="55">3 Issues</text><text class="s" x="333" y="77">vier oefenissues</text></g>
+      <g><rect class="n" x="465" y="20" width="135" height="80" rx="12"/><rect class="a" x="465" y="20" width="6" height="80" rx="3"/><text x="483" y="55">4 Copilot</text><text class="s" x="483" y="77">op drie plekken</text></g>
+      <g><rect class="n" x="615" y="20" width="175" height="80" rx="12"/><rect class="a" x="615" y="20" width="6" height="80" rx="3"/><text x="633" y="55">5 Duopartner</text><text class="s" x="633" y="77">schrijfrechten</text></g>
+    </svg>
+    <div class="flowm"><div><b>1 Account</b>Skills4-IT</div><i>↓</i><div><b>2 Repo</b>van de template</div><i>↓</i><div><b>3 Issues</b>vier oefenissues</div><i>↓</i><div><b>4 Copilot</b>op drie plekken</div><i>↓</i><div><b>5 Duopartner</b>schrijfrechten</div></div>
+  </div>
+</header>
+<div class="tocbar"><nav class="wrap toc scroll" aria-label="Stappen">
+  <a href="#waarom">Hoe deze week werkt</a><a href="#vooraf">Wat je nodig hebt</a><a href="#stap-1">1 Account</a><a href="#stap-2">2 Repo</a><a href="#stap-3">3 Issues</a><a href="#stap-4">4 Copilot</a><a href="#stap-5">5 Duopartner</a><a href="#klaar">Klaar?</a><a href="#problemen">Problemen</a><a href="docs/Trainersnotities.md#mini-lab-0-voorbereiding">Trainer</a>
+</nav></div>
+<style>
+main{padding-bottom:56px}
+.step{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.step header{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;transform:translateY(-4px)}
+.step p{margin:10px 0}.step ul,.step ol{margin:10px 0;padding-left:22px}.step li{margin:4px 0}
+.box{position:relative;margin:14px 0}
+.box .lbl{display:flex;justify-content:space-between;align-items:center;background:light-dark(#2a2825,#1c1a18);color:#cfc8bf;font-size:13px;padding:6px 6px 6px 14px;border-radius:10px 10px 0 0}
+.box pre{margin:0;background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:0 0 10px 10px;line-height:1.55;white-space:pre}
+.box.prompt pre{white-space:pre-wrap;font-family:"Schibsted Grotesk",sans-serif;font-size:15.5px}
+.cp{font:600 13px "Schibsted Grotesk",sans-serif;background:transparent;color:#fff;border:1px solid #6b655d;border-radius:7px;padding:0 12px;min-height:34px;cursor:pointer}
+.cp:hover,.cp:focus-visible{border-color:var(--acc);outline:none}
+.note{border-left:4px solid var(--acc);background:light-dark(#f6f3ef,#2a2622);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15.5px}
+.ok{list-style:none;padding-left:0!important}.ok li{padding-left:28px;position:relative}.ok li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:14px;border:2px solid var(--acc);border-radius:4px}
+.sample{font-size:13px;color:var(--mut);margin:4px 0 0}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:14px 0;background:light-dark(#faf8f5,#1c1a18)}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+.lesson{background:var(--ink);color:var(--bg);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.lesson h2{color:var(--bg)}.lesson p{margin:10px 0 0;font-size:18px;max-width:60ch}.lesson .small{font-size:15.5px;opacity:.85}
+</style>
+<style>.cell{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cp2{color:var(--ink);border-color:var(--line);background:var(--pan)}.accounts code.tap{font-size:15px;letter-spacing:.02em}
+.why{margin:6px 0 14px}.why summary{color:var(--acc)}</style>
+<main class="wrap">
+
+<section class="step" id="waarom">
+  <header><div class="num">i</div><h2>Eerst: hoe deze week werkt</h2></header>
+  <p>Je oefent deze week met Copilot op <strong>drie plekken</strong>. Elke plek heeft een eigen login, en in de labs wissel je tussen ze:</p>
+  <table class="stack">
+    <thead><tr><th>Plek</th><th>Wat het is</th><th>Waar je het gebruikt</th></tr></thead>
+    <tbody>
+      <tr><td>Agent mode in VS Code</td><td>Copilot Chat die zelf bestanden leest, wijzigt en commando's uitvoert</td><td>In je editor, op je eigen laptop</td></tr>
+      <tr><td>Copilot CLI</td><td>Dezelfde soort agent, maar in de terminal</td><td>In de map van je repo</td></tr>
+      <tr><td>Cloud agent</td><td>Een agent die op GitHub zelf werkt: je wijst hem een issue toe en hij opent een pull request</td><td>Op github.com</td></tr>
+    </tbody>
+  </table>
+  <p>Je werkt met een <strong>apart GitHub-account</strong> in de organisatie Skills4-IT, met een Copilot Business-licentie. Dat account maak je met een Skills4-IT-mailadres. Om daar de eerste keer mee in te loggen krijg je van de trainer een <strong>Tijdelijke toegangspas</strong>: een eenmalige code die deze week je wachtwoord vervangt.</p>
+  <p>Je oefent in een <strong>eigen kopie van de oefenapp</strong>, gemaakt van een template. De app werkt, maar bevat bewust een paar fouten. Die zijn het werk voor je agents in de volgende labs.</p>
+</section>
+
+<section class="step" id="vooraf">
+  <header><div class="num">0</div><h2>Wat je nodig hebt</h2></header>
+  <ul class="ok">
+    <li>Je Skills4-IT-account (<code>cursistNN@skills4-it.nl</code>) en de Tijdelijke toegangspas die de trainer je geeft. NN is jouw nummer, van 01 tot en met 15.</li>
+    <li>VS Code met de extensie GitHub Copilot Chat.</li>
+    <li>Node.js 22 of hoger (<code>node --version</code>). Nodig voor de app en voor Copilot CLI.</li>
+    <li>Git.</li>
+    <li>Aanbevolen: GitHub CLI (<code>gh --version</code>). Je gebruikt hem in de verdieping van lab 4, optioneel in lab 6 en in de bonuslab Agentic Workflows. De basisroute werkt ook zonder.</li>
+  </ul>
+  <div class="note"><strong>Gebruik niet je Achmea-account op GitHub.</strong> Op dat account gelden de policies van Achmea: de cloud agent, MCP of Copilot CLI kunnen daar uitstaan. In deze training werk je met een GitHub-account dat je maakt met je Skills4-IT-adres. Dat account is lid van de organisatie Skills4-IT en krijgt daar een Copilot Business-licentie. Er komt geen Achmea-code of -data in.</div>
+</section>
+
+<section class="step" id="stap-1">
+  <header><div class="num">1</div><h2>Maak je GitHub-account met je Skills4-IT-adres</h2></header>
+  <details class="why"><summary>Waarom?</summary>
+    <p>Op je werkaccount gelden de policies van Achmea, en daar kunnen juist de onderdelen uitstaan die je deze week oefent: de cloud agent, MCP en Copilot CLI. Met een apart account in de organisatie Skills4-IT heeft iedereen dezelfde licentie en dezelfde instellingen. Loopt er iets vast, dan weet je dat het aan de opdracht ligt en niet aan een policy. Het privévenster houdt beide accounts uit elkaar, zodat je niet per ongeluk met je werkaccount iets aanmaakt.</p>
+  </details>
+  <p>Neem het nummer dat de trainer je geeft. Account en toegangspas zijn alleen voor jou, en alleen voor deze trainingsweek.</p>
+  <table class="stack accounts"><thead><tr><th>Nr</th><th>Skills4-IT-account</th><th>Tijdelijke toegangspas</th></tr></thead><tbody><tr><td>01</td><td><span class="cell"><code>cursist01@skills4-it.nl</code><button class="cp cp2" type="button" data-copy="cursist01@skills4-it.nl" aria-label="Kopieer account 01">Kopieer</button></span></td><td><span class="cell"><code class="tap">p3HwzAGY</code><button class="cp cp2" type="button" data-copy="p3HwzAGY" aria-label="Kopieer toegangspas 01">Kopieer</button></span></td></tr><tr><td>02</td><td><span class="cell"><code>cursist02@skills4-it.nl</code><button class="cp cp2" type="button" data-copy="cursist02@skills4-it.nl" aria-label="Kopieer account 02">Kopieer</button></span></td><td><span class="cell"><code class="tap">#c-qc3aj</code><button class="cp cp2" type="button" data-copy="#c-qc3aj" aria-label="Kopieer toegangspas 02">Kopieer</button></span></td></tr><tr><td>03</td><td><span class="cell"><code>cursist03@skills4-it.nl</code><button class="cp cp2" type="button" data-copy="cursist03@skills4-it.nl" aria-label="Kopieer account 03">Kopieer</button></span></td><td><span class="cell"><code class="tap">jm*g^sAr</code><button class="cp cp2" type="button" data-copy="jm*g^sAr" aria-label="Kopieer toegangspas 03">Kopieer</button></span></td></tr><tr><td>04</td><td><span class="cell"><code>cursist04@skills4-it.nl</code><button class="cp cp2" type="button" data-copy="cursist04@skills4-it.nl" aria-label="Kopieer account 04">Kopieer</button></span></td><td><span class="cell"><code class="tap">&amp;s8D+@b3</code><button class="cp cp2" type="button" data-copy="&amp;s8D+@b3" aria-label="Kopieer toegangspas 04">Kopieer</button></span></td></tr><tr><td>05</td><td><span class="cell"><code>cursist05@skills4-it.nl</code><button class="cp cp2" type="button" data-copy="cursist05@skills4-it.nl" aria-label="Kopieer account 05">Kopieer</button></span></td><td><span class="cell"><code class="tap">h$&amp;r8^x&amp;</code><button class="cp cp2" type="button" data-copy="h$&amp;r8^x&amp;" aria-label="Kopieer toegangspas 05">Kopieer</button></span></td></tr><tr><td>06</td><td><span class="cell"><code>cursist06@skills4-it.nl</code><button class="cp cp2" type="button" data-copy="cursist06@skills4-it.nl" aria-label="Kopieer account 06">Kopieer</button></span></td><td><span class="cell"><code class="tap">v8MK3UFJ</code><button class="cp cp2" type="button" data-copy="v8MK3UFJ" aria-label="Kopieer toegangspas 06">Kopieer</button></span></td></tr><tr><td>07</td><td><span class="cell"><code>cursist07@skills4-it.nl</code><button class="cp cp2" type="button" data-copy="cursist07@skills4-it.nl" aria-label="Kopieer account 07">Kopieer</button></span></td><td><span class="cell"><code class="tap">24UjBZJA</code><button class="cp cp2" type="button" data-copy="24UjBZJA" aria-label="Kopieer toegangspas 07">Kopieer</button></span></td></tr><tr><td>08</td><td><span class="cell"><code>cursist08@skills4-it.nl</code><button class="cp cp2" type="button" data-copy="cursist08@skills4-it.nl" aria-label="Kopieer account 08">Kopieer</button></span></td><td><span class="cell"><code class="tap">QjF8xvH9</code><button class="cp cp2" type="button" data-copy="QjF8xvH9" aria-label="Kopieer toegangspas 08">Kopieer</button></span></td></tr><tr><td>09</td><td><span class="cell"><code>cursist09@skills4-it.nl</code><button class="cp cp2" type="button" data-copy="cursist09@skills4-it.nl" aria-label="Kopieer account 09">Kopieer</button></span></td><td><span class="cell"><code class="tap">x@tw@7VP</code><button class="cp cp2" type="button" data-copy="x@tw@7VP" aria-label="Kopieer toegangspas 09">Kopieer</button></span></td></tr><tr><td>10</td><td><span class="cell"><code>cursist10@skills4-it.nl</code><button class="cp cp2" type="button" data-copy="cursist10@skills4-it.nl" aria-label="Kopieer account 10">Kopieer</button></span></td><td><span class="cell"><code class="tap">GGy7vbRp</code><button class="cp cp2" type="button" data-copy="GGy7vbRp" aria-label="Kopieer toegangspas 10">Kopieer</button></span></td></tr><tr><td>11</td><td><span class="cell"><code>cursist11@skills4-it.nl</code><button class="cp cp2" type="button" data-copy="cursist11@skills4-it.nl" aria-label="Kopieer account 11">Kopieer</button></span></td><td><span class="cell"><code class="tap">mX3cdSB9</code><button class="cp cp2" type="button" data-copy="mX3cdSB9" aria-label="Kopieer toegangspas 11">Kopieer</button></span></td></tr><tr><td>12</td><td><span class="cell"><code>cursist12@skills4-it.nl</code><button class="cp cp2" type="button" data-copy="cursist12@skills4-it.nl" aria-label="Kopieer account 12">Kopieer</button></span></td><td><span class="cell"><code class="tap">YUKf&amp;gZ@</code><button class="cp cp2" type="button" data-copy="YUKf&amp;gZ@" aria-label="Kopieer toegangspas 12">Kopieer</button></span></td></tr><tr><td>13</td><td><span class="cell"><code>cursist13@skills4-it.nl</code><button class="cp cp2" type="button" data-copy="cursist13@skills4-it.nl" aria-label="Kopieer account 13">Kopieer</button></span></td><td><span class="cell"><code class="tap">ZkGbG5QQ</code><button class="cp cp2" type="button" data-copy="ZkGbG5QQ" aria-label="Kopieer toegangspas 13">Kopieer</button></span></td></tr><tr><td>14</td><td><span class="cell"><code>cursist14@skills4-it.nl</code><button class="cp cp2" type="button" data-copy="cursist14@skills4-it.nl" aria-label="Kopieer account 14">Kopieer</button></span></td><td><span class="cell"><code class="tap">KL7jKUM7</code><button class="cp cp2" type="button" data-copy="KL7jKUM7" aria-label="Kopieer toegangspas 14">Kopieer</button></span></td></tr><tr><td>15</td><td><span class="cell"><code>cursist15@skills4-it.nl</code><button class="cp cp2" type="button" data-copy="cursist15@skills4-it.nl" aria-label="Kopieer account 15">Kopieer</button></span></td><td><span class="cell"><code class="tap">RB@SAQ4^</code><button class="cp cp2" type="button" data-copy="RB@SAQ4^" aria-label="Kopieer toegangspas 15">Kopieer</button></span></td></tr></tbody></table>
+  <ol>
+    <li>Open een <strong>privévenster</strong> (InPrivate of incognito), zodat je werkaccount er niet tussen komt. Doe alles op github.com in dit venster.</li>
+    <li>Ga naar <code>outlook.office.com</code> en log in met <code>cursistNN@skills4-it.nl</code>. Vraagt Microsoft om je Tijdelijke toegangspas, vul dan de code uit de tabel hierboven in.</li>
+    <li>Daarna vraagt Microsoft om een telefoonnummer ("Add your phone number"). Vul niets in en klik linksonder op <strong>Skip setup</strong>. Je hebt deze week geen telefoon, Authenticator of passkey nodig. Krijg je de vraag later nog een keer, klik dan weer op Skip setup.</li>
+    <li>Open in een tweede tabblad <code>github.com/signup</code>. E-mail: <code>cursistNN@skills4-it.nl</code>. Gebruikersnaam: <code>cursistNN-&lt;voornaam&gt;</code>, bijvoorbeeld <code>cursist07-marco</code>. Kies zelf een sterk wachtwoord.</li>
+    <li>GitHub stuurt een code naar je Skills4-IT-mailbox. Vul die in.</li>
+    <li><strong>Accepteer de uitnodiging in Outlook.</strong> Open de mail van GitHub met als onderwerp "[GitHub] @Skills4-IT-legacy has invited you to join the @Skills4-IT organization". Zie je hem niet bij Focused, kijk dan bij Other. Klik op de groene knop <strong>Join @Skills4-IT</strong>, en op GitHub nog een keer op <strong>Join Skills4-IT</strong>. Let op dat je in dit privévenster met je nieuwe account (<code>cursistNN-…</code>) bent ingelogd. Geen mail? Ga dan naar <code>github.com/orgs/Skills4-IT/invitation</code>.</li>
+    <li>Controleer op <code>github.com/settings/copilot</code> dat je Copilot via Skills4-IT hebt.</li>
+  </ol>
+  <p><strong>Verwacht resultaat:</strong> op <code>github.com/settings/copilot</code> staat Copilot via Skills4-IT, niet Copilot Free.</p>
+  <div class="note"><strong>Na de training</strong> wordt je Skills4-IT-account uitgeschakeld, en dan kun je die mailbox niet meer gebruiken. Wil je het GitHub-account houden? Voeg dan deze week nog je privé-e-mailadres toe onder <strong>Settings › Emails</strong> en maak dat je primaire adres. Je Copilot-licentie van Skills4-IT vervalt na de training.</div>
+</section>
+
+<section class="step" id="stap-2">
+  <header><div class="num">2</div><h2>Maak je eigen repo van de template</h2></header>
+  <details class="why"><summary>Waarom?</summary>
+    <p>Agents gaan in jouw repo branches maken, bestanden wijzigen en pull requests openen. Met een eigen kopie kan dat zonder dat je anderen in de weg zit, en mag je ook instellingen aanpassen, zoals het slot op main in lab 6. De branch <code>oplossing</code> is je referentie: in elk lab vergelijk je je eigen werk ermee. Door meteen <code>npm test</code> te draaien weet je dat je met een groene basis begint. Faalt er later een test, dan komt dat door een wijziging en niet door je installatie.</p>
+  </details>
+  <ol>
+    <li>Open <code>github.com/RemseyMailjard/gh-600-agent-lab</code>.</li>
+    <li>Klik op <strong>Use this template › Create a new repository</strong>.</li>
+    <li>Owner: <strong>Skills4-IT</strong>. Naam: <code>gh-600-agent-lab-NN</code>, met jouw nummer. Zichtbaarheid: <strong>Public</strong>. Vink <strong>Include all branches</strong> aan (dat staat standaard uit). Dan heb je de branch <code>oplossing</code> ook: die heb je in elk lab nodig.</li>
+    <li>Clone hem lokaal en open de map in VS Code:</li>
+  </ol>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git clone https://github.com/Skills4-IT/gh-600-agent-lab-NN.git
+cd gh-600-agent-lab-NN
+npm test</pre></div>
+  <p><strong>Verwacht resultaat:</strong> je ziet 16 geslaagde tests. De app werkt, maar bevat bewust een paar fouten: die zijn straks het werk voor je agents.</p>
+  <details><summary>Vraagt git om in te loggen, of krijg je een 403?</summary>
+    <p>Kies inloggen via de browser en log in met je nieuwe account (<code>cursistNN-…</code>). Krijg je bij <code>git push</code> een 403 of Permission denied? Dan gebruikt git nog je werkaccount. Kijk welke accounts er zijn opgeslagen en log het verkeerde uit:</p>
+    <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git credential-manager github list
+git credential-manager github logout &lt;werkaccount&gt;</pre></div>
+  </details>
+  <details><summary>Include all branches vergeten?</summary>
+    <p>Haal de referentie dan rechtstreeks uit de template, en lees in de labs overal <code>template/oplossing</code> waar <code>origin/oplossing</code> staat:</p>
+    <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git remote add template https://github.com/RemseyMailjard/gh-600-agent-lab.git
+git fetch template</pre></div>
+  </details>
+</section>
+
+<section class="step" id="stap-3">
+  <header><div class="num">3</div><h2>Maak de oefenissues aan</h2></header>
+  <details class="why"><summary>Waarom?</summary>
+    <p>De labs beginnen steeds bij een melding, net als werk in een echt team. Lab 1 start met BUG-101, en de andere issues komen in latere labs terug. Omdat issues niet meegaan met een template, zorgt de workflow dat iedereen met dezelfde vier issues begint. Dan kun je je resultaat vergelijken met dat van je duopartner en met de referentie.</p>
+  </details>
+  <p>Issues gaan niet mee met een template. Daarom maakt een workflow ze voor je aan:</p>
+  <ol>
+    <li>Ga in je repo naar <strong>Actions</strong>. Staat er een melding over workflows, kies dan <strong>I understand my workflows, go ahead and enable them</strong>.</li>
+    <li>Kies links <strong>Oefenissues aanmaken › Run workflow › Run workflow</strong>.</li>
+  </ol>
+  <p><strong>Verwacht resultaat:</strong> na ongeveer 20 seconden staan er onder <strong>Issues</strong> vier issues: BUG-101, US-102, US-103 en INC-2291.</p>
+</section>
+
+<section class="step" id="stap-4">
+  <header><div class="num">4</div><h2>Controleer of Copilot op drie plekken klaarstaat</h2></header>
+  <details class="why"><summary>Waarom?</summary>
+    <p>Elke plek heeft een eigen login, en een vergeten werkaccount op één plek merk je anders pas midden in een opdracht. Nu controleren scheelt zoekwerk als je straks een agent aan het werk zet. Je wijst Copilot nog niets toe, omdat de cloud agent pas in lab 2 de instructies en tools krijgt die hij voor een goede taak nodig heeft.</p>
+  </details>
+  <p>Log op alle drie de plekken in met je nieuwe account, niet met je werkaccount.</p>
+  <table class="stack">
+    <thead><tr><th>Waar</th><th>Controle</th></tr></thead>
+    <tbody>
+      <tr><td>VS Code</td><td>Klik linksonder op het accounticoon. Staat daar je werkaccount bij GitHub, log dat dan uit en log in met <code>cursistNN-…</code>. Open Copilot Chat, kies de modus <strong>Agent</strong> en vraag: "Welke tests zijn er in deze repo?"</td></tr>
+      <tr><td>Terminal</td><td>Installeer Copilot CLI en start hem in de repomap. Log in met <code>/login</code>, met je nieuwe account.</td></tr>
+      <tr><td>github.com</td><td>Open issue BUG-101 en klik bij <strong>Assignees</strong>. Zie je Copilot in de lijst? Dan is de cloud agent beschikbaar. <strong>Nog niet toewijzen!</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>npm install -g @github/copilot
+copilot</pre></div>
+  <p>Sluit de CLI af met Ctrl+C (twee keer) of typ <code>/exit</code>.</p>
+  <div class="note">Op macOS of Linux heb je voor de hooks in lab 6 ook <code>jq</code> nodig. Controleer met <code>jq --version</code>; installeren kan met <code>brew install jq</code> of <code>sudo apt install jq</code>. Op Windows is dat niet nodig.</div>
+  <p><strong>Verwacht resultaat:</strong> Copilot Chat noemt de tests van de repo, de CLI is ingelogd met je nieuwe account, en Copilot staat in de lijst bij Assignees.</p>
+</section>
+
+<section class="step" id="stap-5">
+  <header><div class="num">5</div><h2>Kies een duopartner en geef elkaar schrijfrechten</h2></header>
+  <details class="why"><summary>Waarom?</summary>
+    <p>Een agent schrijft code, maar een mens blijft verantwoordelijk voor wat er gemerged wordt. Daarom geldt vanaf lab 6 het vier-ogenprincipe: wie Copilot een taak gaf, keurt die PR niet zelf goed. Je duopartner heeft schrijfrechten nodig om als reviewer, en later als eigenaar in CODEOWNERS, mee te tellen. Regel je dit nu, dan staat je reviewer klaar op het moment dat je main op slot zet.</p>
+  </details>
+  <p>Vanaf lab 6 mag niemand zijn eigen werk goedkeuren. Dat geldt ook voor jou bij pull requests van Copilot: wie Copilot een taak gaf, mag die PR niet zelf goedkeuren als de branch een review vereist. Je duopartner wordt daarom je reviewer.</p>
+  <ol>
+    <li>Ga in je repo naar <strong>Settings › Collaborators and teams › Add people</strong>.</li>
+    <li>Zoek je duopartner op zijn of haar <code>cursistNN-…</code>-naam en geef de rol <strong>Write</strong>.</li>
+  </ol>
+  <p><strong>Verwacht resultaat:</strong> je partner krijgt de toegang direct, omdat jullie allebei lid zijn van Skills4-IT.</p>
+  <p>Werk je met z'n drieën? Voeg dan beide anderen toe. In lab 6 kies je één van hen als eigenaar in CODEOWNERS.</p>
+  <div class="note"><strong>Afspraak voor lab 1 tot en met 5:</strong> tot lab 6 werk je rechtstreeks op main. "Commit en push naar main" betekent steeds: <code>git add</code> met de genoemde bestanden, <code>git commit</code> en <code>git push</code>. Copilot op github.com ziet alleen wat je gepusht hebt. In lab 6 zet je main op slot.</div>
+</section>
+
+<section class="lesson" id="klaar">
+  <h2>Klaar?</h2>
+  <p>Je hebt een GitHub-account van Skills4-IT met Copilot, een repo met groene tests, vier issues, Copilot op drie plekken en een reviewer. Door naar lab 1.</p>
+</section>
+
+<section class="step" id="problemen">
+  <header><div class="num">?</div><h2>Problemen oplossen</h2></header>
+  <table class="stack">
+    <thead><tr><th>Symptoom</th><th>Oplossing</th></tr></thead>
+    <tbody>
+      <tr><td>Op <code>settings/copilot</code> staat Copilot Free</td><td>Wacht een paar minuten en vernieuw de pagina. Na 10 minuten nog steeds? Meld het aan de trainer; die moet je licentie nog activeren.</td></tr>
+      <tr><td>Geen uitnodigingsmail van GitHub</td><td>Kijk bij Other in Outlook, of ga naar <code>github.com/orgs/Skills4-IT/invitation</code>.</td></tr>
+      <tr><td>403 of Permission denied bij <code>git push</code></td><td>Git gebruikt nog je werkaccount. Log het uit met <code>git credential-manager github logout &lt;werkaccount&gt;</code>.</td></tr>
+      <tr><td>Branch <code>oplossing</code> ontbreekt</td><td>Include all branches vergeten. Voeg de template toe als remote en gebruik <code>template/oplossing</code>.</td></tr>
+      <tr><td>Copilot CLI installeert niet op je werklaptop</td><td>Bijvoorbeeld omdat npm geen pakketten mag installeren. Volg de CLI-stappen mee bij je duopartner of de trainer. Alle opdrachten op github.com en in VS Code werken gewoon.</td></tr>
+      <tr><td>Copilot staat niet bij Assignees</td><td>Controleer of je met je <code>cursistNN-…</code>-account bent ingelogd en of je licentie via Skills4-IT loopt.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.cp:not(.cp2)')) {
+    b.addEventListener('click', async () => {
+      const t = b.closest('.box').querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Gekopieerd'; }
+      catch (e) { b.textContent = 'Selecteer en kopieer'; }
+      setTimeout(() => { b.textContent = 'Kopieer'; }, 1800);
+    });
+  }
+}
+</script>
+<script>
+{
+  for (const b of document.querySelectorAll('.cp2')) {
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Gekopieerd'; }
+      catch (e) { b.textContent = 'Selecteer en kopieer'; }
+      setTimeout(() => { b.textContent = 'Kopieer'; }, 1800);
+    });
+  }
+}
+</script>
+</body>
+</html>

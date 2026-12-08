@@ -1,6 +1,6 @@
 Module 3 — Memory, State & Execution
 
-# Mini-lab: geef je agent een persistent geheugen
+# Mini-lab 3: geef je agent een persistent geheugen
 
 10 minutenPersistenceStateContext engineering
 
@@ -16,7 +16,7 @@ Module 3 — Memory, State & Execution
 
 **Sessie 2**Leest state · gaat verder
 
-[Vooraf](#vooraf)[1 State-bestand](#stap-1)[2 Opslaan](#stap-2)[3 Nieuwe sessie](#stap-3)[4 Hervatten](#stap-4)[5 Controleer](#stap-5)[Memory of state](#memory-state)[Problemen](#problemen)[Trainer](#trainer)
+[Vooraf](#vooraf)[1 State-bestand](#stap-1)[2 Opslaan](#stap-2)[3 Nieuwe sessie](#stap-3)[4 Hervatten](#stap-4)[5 Controleer](#stap-5)[Memory of state](#memory-state)[Problemen](#problemen)[Trainer](Trainersnotities.md#mini-lab-3-persistent-memory)
 
 0
 
@@ -174,24 +174,3 @@ Memory bevat kennis; state bevat procesvoortgang. Een JSON-bestand is een eenvou
 
 T
 
-## Trainersnotities
-
-Tijdsindeling (10 minuten)
-
-| Stap | Minuten |
-| --- | --- |
-| 1 State-bestand | 1 |
-| 2 Opslaan en controleren | 3 |
-| 3–4 Nieuwe sessie en hervatten | 4 |
-| 5 Controle en bespreking | 2 |
-
-Bekende valkuilen
-
-- Cursisten die in stap 3 dezelfde chat blijven gebruiken, zien geen verschil. Laat ze echt een nieuwe chat openen.
-- Wie in Module 1 geen analyse heeft bewaard, moet in stap 2 eerst kort laten onderzoeken. Reken daar een minuut extra voor.
-- De agent hoeft het schema niet uit zichzelf te volgen. Dat is een mooi bruggetje: leg de regels voor het bijwerken van de state vast in een custom agent of instructiebestand.
-
-Verdieping voor snelle cursisten
-
-- Laat een fase bewust mislukken en kijk of de agent `retryCount` ophoogt. Spreek een maximum af, bijvoorbeeld drie pogingen.
-- Voeg een veld `nextAction` toe met een korte beschrijving van de volgende stap, en vergelijk of het hervatten daardoor beter gaat.

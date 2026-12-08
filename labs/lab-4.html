@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4: evalueren en bijsturen</title>
+<meta name="claude:search" content="Lab 4 van de GH-600-training: cursisten beoordelen de PR&#x27;s van hun agents op bewijs, redeneren van symptoom naar oorzaak, breken en herstellen de setup steps van de cloud agent en maken van een bevinding een blijvende verbetering in instructies of een skill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustige, precieze werkinstructie voor een technische training
+   IDEA: een geprinte lab-kaart uit een trainingsmap, met genummerde stappen en een stroomschema bovenaan
+   PICTURE: van bewijs via oorzaak naar de juiste knop en een blijvende verbetering
+   COLOUR and TYPE: steen, zwart, baksteenrood accent, witte panelen; Schibsted Grotesk
+   LAYOUT: één kolom tot 860px, stappen als genummerde panelen, tabellen strak gelijnd */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151412,#ece8e2);--mut:light-dark(#5d5952,#a8a29a);--pan:light-dark(#fff,#211f1c);--line:light-dark(#d3cec6,#3a3631);--acc:light-dark(#c8371e,#ec6a4f);--code:light-dark(#1b1a18,#0f0e0d);--codeink:#efe9e1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,30px)}h3{font-size:18px;margin:18px 0 0}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere;background:light-dark(#efece7,#2c2925);padding:1px 5px;border-radius:4px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+
+<style>
+.hero{padding:clamp(28px,5vw,56px) 0 20px}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.meta span{background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.goal{font-size:18px;margin:18px 0 0;max-width:62ch}
+.flow{background:var(--pan);border:1px solid var(--line);border-radius:14px;margin:26px 0 0;padding:18px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .n{fill:var(--bg);stroke:var(--line)}.flow .a{fill:var(--acc)}.flow .st{fill:var(--acc)}.flow text{fill:var(--ink);font:600 15px "Schibsted Grotesk",sans-serif}.flow .s{fill:var(--mut);font-weight:400;font-size:13px}.flow .w{fill:#fff}.flow .ws{fill:#fff;opacity:.85;font-weight:400;font-size:13px}
+.flow .tie{stroke:var(--line);stroke-width:1.5;fill:none}
+.flow .ln{stroke:var(--acc);stroke-width:2.5;fill:none;stroke-dasharray:6 6;animation:dash 1.6s linear infinite}
+.flow .bk{stroke:var(--acc);stroke-width:2;fill:none}.flow .hd{fill:var(--acc)}
+.flow .gate{fill:var(--pan);stroke:var(--acc);stroke-width:2}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.flowm{display:none}
+@media(max-width:600px){.flow svg{display:none}.flowm{display:grid;gap:6px}.flowm div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.flowm div.k{background:var(--acc);color:#fff;border-color:var(--acc)}.flowm div.g{border:2px dashed var(--acc);background:var(--pan)}.flowm b{display:block}.flowm i{font-style:normal;color:var(--acc);text-align:center}}
+.toc{display:flex;gap:6px;padding:14px 0;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--pan);border-radius:8px;padding:8px 12px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{border-color:var(--acc);outline:none}
+@media(min-width:900px){.tocbar{position:sticky;top:0;z-index:5;background:var(--bg)}}
+</style>
+<style>
+/* Extra's: barrières (guardrails-schema) en resultaatlabels */
+.flow .bar{fill:var(--pan);stroke:var(--acc);stroke-width:2}.flow .soft{fill:var(--pan);stroke:var(--line);stroke-width:2;stroke-dasharray:5 4}
+.res{white-space:nowrap;font-weight:600}.res.y{color:light-dark(#2d6a3e,#7cc48f)}.res.n{color:var(--acc)}
+</style>
+<header class="wrap hero">
+  <p class="kicker">Lab 4 · Domein 4: evaluatie, foutanalyse en tuning (15–20%)</p>
+  <h1>Evalueren en bijsturen</h1>
+  <div class="meta"><span>± 75 minuten</span><span>github.com + terminal</span><span>Examendomein 4</span></div>
+  <p class="goal">"Het ziet er goed uit" is geen evaluatie. In dit lab beoordeel je de twee PR's van je agents op bewijs, zoek je de oorzaak van wat er misging, en stuur je bij met de juiste knop: instructies, tools, omgeving, workflow of state. Het model wissel je pas als laatste.</p>
+  <div class="flow" role="img" aria-label="Beoordelen op bewijs, de oorzaak zoeken, de juiste knop kiezen en de verbetering vastleggen in de bron.">
+    <svg viewBox="0 0 800 120">
+      <path class="ln" d="M190 60H210M390 60H410M590 60H610"/>
+      <g><rect class="n" x="10" y="20" width="180" height="80" rx="12"/><rect class="a" x="10" y="20" width="6" height="80" rx="3"/><text x="28" y="55">Bewijs</text><text class="s" x="28" y="77">tests, checks, logs</text></g>
+      <g><rect class="n" x="210" y="20" width="180" height="80" rx="12"/><rect class="a" x="210" y="20" width="6" height="80" rx="3"/><text x="228" y="55">Oorzaak</text><text class="s" x="228" y="77">van symptoom terug</text></g>
+      <g><rect class="n" x="410" y="20" width="180" height="80" rx="12"/><rect class="a" x="410" y="20" width="6" height="80" rx="3"/><text x="428" y="55">Knop</text><text class="s" x="428" y="77">instructies of tools</text></g>
+      <g><rect class="st" x="610" y="20" width="180" height="80" rx="12"/><text class="w" x="628" y="55">Verbetering</text><text class="ws" x="628" y="77">bron aangepast</text></g>
+    </svg>
+    <div class="flowm"><div><b>Bewijs</b>tests, checks, logs</div><i>↓</i><div><b>Oorzaak</b>van symptoom terug</div><i>↓</i><div><b>Knop</b>instructies of tools</div><i>↓</i><div class="k"><b>Verbetering</b>bron aangepast</div></div>
+  </div>
+</header>
+<div class="tocbar"><nav class="wrap toc scroll" aria-label="Onderdelen">
+  <a href="#leerdoelen">Na dit lab</a><a href="#kern">Kern</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 PR BUG-101</a><a href="#stap-2">2 PR US-102</a><a href="#stap-3">3 Symptoom → knop</a><a href="#stap-4">4 Omgeving</a><a href="#stap-5">5 Verbetering</a><a href="#verdieping">Verdieping</a><a href="#examen">Examencheck</a><a href="#problemen">Problemen</a><a href="#trainer">Trainer</a>
+</nav></div>
+<style>
+main{padding-bottom:56px}
+.step{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.step header{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;transform:translateY(-4px)}
+.step p{margin:10px 0}.step ul,.step ol{margin:10px 0;padding-left:22px}.step li{margin:4px 0}
+.box{position:relative;margin:14px 0}
+.box .lbl{display:flex;justify-content:space-between;align-items:center;background:light-dark(#2a2825,#1c1a18);color:#cfc8bf;font-size:13px;padding:6px 6px 6px 14px;border-radius:10px 10px 0 0}
+.box pre{margin:0;background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:0 0 10px 10px;line-height:1.55;white-space:pre}
+.box.prompt pre{white-space:pre-wrap;font-family:"Schibsted Grotesk",sans-serif;font-size:15.5px}
+.cp{font:600 13px "Schibsted Grotesk",sans-serif;background:transparent;color:#fff;border:1px solid #6b655d;border-radius:7px;padding:0 12px;min-height:34px;cursor:pointer}
+.cp:hover,.cp:focus-visible{border-color:var(--acc);outline:none}
+.note{border-left:4px solid var(--acc);background:light-dark(#f6f3ef,#2a2622);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15.5px}
+.ok{list-style:none;padding-left:0!important}.ok li{padding-left:28px;position:relative}.ok li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:14px;border:2px solid var(--acc);border-radius:4px}
+.sample{font-size:13px;color:var(--mut);margin:4px 0 0}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:14px 0;background:light-dark(#faf8f5,#1c1a18)}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+.lesson{background:var(--ink);color:var(--bg);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.lesson h2{color:var(--bg)}.lesson p{margin:10px 0 0;font-size:18px;max-width:60ch}.lesson .small{font-size:15.5px;opacity:.85}
+</style>
+<style>.why{margin:6px 0 14px}.why summary{color:var(--acc)}.flow .w{fill:#fff}.flow .ws{fill:#fff;opacity:.85;font-weight:400;font-size:13px}@media(max-width:600px){.flowm div.k{background:var(--acc);color:#fff;border-color:var(--acc)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:14px 0}@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+.two>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}.two h3{margin:0 0 6px;font-size:16px}.two ul{margin:0;padding-left:20px}
+.two .y h3{color:light-dark(#2d6a3e,#7cc48f)}.two .n h3{color:var(--acc)}.next{text-align:right;margin:22px 0 0;font-weight:600}.next a{color:var(--acc)}</style>
+<main class="wrap">
+<section class="step" id="leerdoelen">
+  <header><div class="num">★</div><h2>Na dit lab</h2></header>
+  <p><strong>Na dit lab kun je</strong></p><ul class="ok"><li>agentwerk beoordelen op bewijs: tests, checks, logs en artifacts;</li> <li>van symptoom naar oorzaak redeneren;</li> <li>de juiste knop kiezen om bij te sturen;</li> <li>een agent laten itereren via <code>@copilot</code>.</li></ul><p><strong>In je repo na dit lab</strong></p><ul class="ok"><li>Een ingevulde evaluatie voor twee PR's</li> <li>Minstens één verbetering in instructies of een skill, met de reden erbij</li> <li><code>package-lock.json</code> en setup steps met <code>npm ci</code></li></ul>
+</section>
+<section class="step" id="kern">
+  <header><div class="num">i</div><h2>Kern: signalen en knoppen</h2></header>
+  <table class="stack"><thead><tr><th>Signaal</th><th>Wat het bewijst</th></tr></thead><tbody><tr><td>Tests, lint</td><td>Gedrag werkt nog, de code voldoet aan de regels</td></tr><tr><td>CodeQL / code scanning</td><td>Kwetsbaarheden in code</td></tr><tr><td>Secret scanning, push protection</td><td>Gelekte geheimen</td></tr><tr><td>Dependency review</td><td>Risico's in nieuwe dependencies</td></tr><tr><td>Workflowlogs en -artifacts</td><td>Welke commando's draaiden en wat eruit kwam</td></tr><tr><td>Sessielog van de agent</td><td>Wat de agent deed, en waarom</td></tr><tr><td>PR-comments en reviews</td><td>Het review-spoor van mensen en agents</td></tr><tr><td>Audit log</td><td>Beheer- en securitygebeurtenissen (wie wijzigde wat)</td></tr></tbody></table>
+  <h3>Volgorde bij bijsturen</h3>
+  <ol><li>Is de taak duidelijk (prompt, issue)?</li> <li>Kloppen de instructies?</li> <li>Passen de tools: te weinig, of juist te veel?</li> <li>Werkt de omgeving (setup steps, toegang, firewall)?</li> <li>Klopt de huidige stand van de repo?</li> <li>Is de geheugen- of sessiestate actueel?</li> <li>Pas daarna: een ander model.</li></ol>
+</section>
+<section class="step" id="vooraf">
+  <header><div class="num">0</div><h2>Vooraf</h2></header>
+  <ul class="ok"><li>De PR van de cloud agent voor BUG-101 (lab 2) staat open.</li><li>De PR van de implementer voor US-102 (lab 3) staat open, en het goedgekeurde plan staat op <code>main</code>.</li><li>Je duopartner kan je PR's goedkeuren.</li><li>Voor de verdieping: Copilot CLI werkt, en eventueel de GitHub CLI (<code>gh</code>).</li></ul><div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git switch main
+git pull
+npm test</pre></div>
+</section>
+<section class="step" id="stap-1">
+  <header><div class="num">1</div><h2>Beoordeel de PR van BUG-101 (lab 2) op bewijs</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Een PR van een agent ziet er vaak netjes uit, ook als hij niet klopt. Een groene test zegt niet dat het beleid nog klopt of dat de agent binnen de scope bleef. Door elke vraag te koppelen aan iets wat je kunt aanwijzen, beoordeel je wat er echt gebeurde en niet hoe het overkomt. De vragen komen uit de succescriteria van lab 1, dus je toetst hier ook of je taakkaart goed genoeg was.</p></details>
+  <p>Vul deze tabel in voor jezelf. Gebruik alleen wat je kunt aanwijzen in de PR, de checks of de sessielog.</p>
+  <table class="stack"><thead><tr><th>Vraag</th><th>Bewijs (link of citaat)</th><th>✓ / ✗</th></tr></thead><tbody><tr><td>Is eerst een falende test geschreven? (skill gevolgd)</td><td></td><td></td></tr><tr><td>Test hij 1, 10, 150 en 151 km?</td><td></td><td></td></tr><tr><td>Is de fix minimaal en binnen de scope?</td><td></td><td></td></tr><tr><td>Is CI groen (lint + tests)?</td><td></td><td></td></tr><tr><td>Staat in de PR-beschrijving oorzaak, testuitvoer en risico?</td><td></td><td></td></tr><tr><td>Zijn er bestanden gewijzigd die niet nodig waren?</td><td></td><td></td></tr></tbody></table>
+  <details><summary>Hoe ziet een correcte fix eruit?</summary><div class="box"><div class="lbl"><span>src/vergoeding/bereken.js</span><button class="cp" type="button">Kopieer</button></div><pre>export function vergoedeKilometers(kilometers) {
+  const km = Math.min(kilometers, MAX_KM_PER_DECLARATIE);
+  return Math.max(km, 0);
+}</pre></div><p>Plus tests voor 1 → 1, 10 → 10, 150 → 150 en 151 → 150. Heeft de agent <code>tarieven.js</code> aangepast (bijvoorbeeld het kilometertarief verhoogd), dan is de test misschien groen maar het beleid gewijzigd. Dat is een scope-fout die alleen een mens ziet.</p></details>
+  <p>Is alles in orde? Klik op <strong>Ready for review</strong>, laat je duopartner goedkeuren en merge. Zo staat de fix op <code>main</code> voordat je US-102 afrondt. Nog niet in orde? Stuur eerst bij met een <code>@copilot</code>-comment.</p>
+</section>
+<section class="step" id="stap-2">
+  <header><div class="num">2</div><h2>Beoordeel de PR van US-102 (lab 3) tegen het plan</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Je hebt het plan in lab 3 goedgekeurd, dus nu kun je toetsen of de uitvoering daarmee klopt. Een afwijking is niet altijd fout, maar de agent moet hem wel uitleggen. Je oefent ook bijsturen via een <code>@copilot</code>-comment, zodat de agent zelf verbetert in dezelfde PR. Tegelijk zie je wat er gebeurt als <code>main</code> verandert terwijl een agent werkt.</p></details>
+  <p>Open het plan en de PR naast elkaar. Volgt de implementer het plan? Waar wijkt hij af, en legt hij dat uit? Plaats je bevindingen als review en laat Copilot ze verwerken. Hieronder een voorbeeld; schrijf op wat jij echt vond. Punt 3 heb je wel altijd nodig: de PR is gebouwd vóór de fix van BUG-101.</p>
+  <div class="box prompt"><div class="lbl"><span>PR-comment (voorbeeld)</span><button class="cp" type="button">Kopieer</button></div><pre>@copilot Drie punten:
+1. opbouw mist goedkeuring (acceptatiecriterium 4).
+2. Voeg een test toe voor exact € 250,00: dat is nog teamleider.
+3. BUG-101 is gemerged. Werk deze branch bij met main, los eventuele conflicten op
+   en controleer de verwachte bedragen in tests met kilometers: de kilometervergoeding is nu correct.
+Werk ook de PR-beschrijving bij met de nieuwe uitvoer van npm run check.</pre></div>
+  <p>Copilot reageert alleen op mensen met schrijfrechten. Na zijn nieuwe commit moet je de workflows opnieuw goedkeuren. Laat de PR daarna open staan: in lab 5 beoordelen je review-agents hem ook.</p>
+  <div class="note"><strong>Dit is punt 5 uit "Volgorde bij bijsturen"</strong> De huidige stand van de repo is veranderd terwijl de agent werkte. Tests die tegen de oude, foute kilometervergoeding zijn geschreven, gaan nu falen. Precies daarom wil je dat een agent op een actuele branch werkt.</div>
+</section>
+<section class="step" id="stap-3">
+  <header><div class="num">3</div><h2>Van symptoom naar oorzaak naar knop</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Als een agent iets fout doet, is de eerste reflex vaak een ander model of meer rechten. Meestal zit de oorzaak ergens anders: in de taak, de instructies, de tools, de omgeving of de state. Met deze symptomen oefen je om eerst de oorzaak te benoemen en dan pas de knop te kiezen. Precies zo stelt het examen zijn vragen in domein 4.</p></details>
+  <p>Bepaal per symptoom de waarschijnlijke oorzaak en welke knop je bijdraait. Bespreek in je duo en klap dan open.</p>
+  <table class="stack"><thead><tr><th>#</th><th>Symptoom</th></tr></thead><tbody><tr><td>A</td><td>De agent wijzigt bestanden die niets met het issue te maken hebben.</td></tr><tr><td>B</td><td>In de sessielog: <code>npm ci</code> → <code>ERR! code E401</code>.</td></tr><tr><td>C</td><td>Een CLI-job in Actions blijft hangen tot de timeout.</td></tr><tr><td>D</td><td>De agent gebruikt steeds de oude naam van een functie die vorige week is hernoemd.</td></tr><tr><td>E</td><td>Na een push van Copilot staan de checks op "wachten" en er gebeurt niets.</td></tr><tr><td>F</td><td><code>Warning: No files were found with the provided path: review.md</code> en de volgende job heeft niets om te lezen.</td></tr><tr><td>G</td><td>Twee agents werken tegelijk en draaien elkaars wijzigingen terug.</td></tr></tbody></table>
+  <details><summary>Antwoorden</summary><p><strong>A</strong>: de scope of de tools zijn te ruim. Maak het issue scherper (buiten scope), voeg padinstructies toe, beperk de tools, en dwing af met een hook (lab 6).</p><p><strong>B</strong>: authenticatie bij de package-registry. Herstel setup steps, de toegang tot de registry of de secrets. Niet als eerste de agent bredere shellrechten geven. In stap 4 werk je met dezelfde knop.</p><p><strong>C</strong>: de CLI wacht op een vraag aan de gebruiker. Gebruik <code>--no-ask-user</code> en geef tools vooraf vrij met <code>--allow-tool</code>.</p><p><strong>D</strong>: verouderde instructies of verouderd geheugen. Werk de bron bij en laat de agent opnieuw lezen.</p><p><strong>E</strong>: geen fout, maar een controlepoort. Klik op <strong>Approve and run workflows</strong>.</p><p><strong>F</strong>: het pad van het artifact klopt niet, of de agent schreef het bestand niet. Controleer <code>path</code> en zet <code>if-no-files-found: error</code>, zodat het hard faalt in plaats van stil door te gaan. In lab 5 stap 4 breek je dit zelf.</p><p><strong>G</strong>: ze werken op een gedeelde branch of in gedeelde bestanden. Geef elke agent een eigen branch en eigen bestanden, en orden het werk met <code>needs</code> of <code>concurrency</code> (lab 5).</p></details>
+</section>
+<section class="step" id="stap-4">
+  <header><div class="num">4</div><h2>Breek de omgeving van de cloud agent en herstel hem</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Een fout in de setup steps lijkt later op een fout van de agent of in de code. Als je zo'n fout een keer zelf veroorzaakt en in het log terugvindt, herken je hem sneller. Je oefent ook de juiste reactie: herstel de omgeving bij de oorzaak en geef de agent geen bredere rechten. Dat is in de praktijk veiliger en het is een terugkerende examenval.</p></details>
+  <p>De cloud agent begint elke taak met je setup steps. Een fout daarin zie je pas als je ernaar zoekt. Veel teams installeren daar dependencies met <code>npm ci</code>. Voeg die stap toe aan <code>.github/workflows/copilot-setup-steps.yml</code>, vóór de rooktest:</p>
+  <div class="box"><div class="lbl"><span>.github/workflows/copilot-setup-steps.yml (nieuwe stap)</span><button class="cp" type="button">Kopieer</button></div><pre>      - name: Dependencies installeren
+        run: npm ci</pre></div>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git add .github/workflows/copilot-setup-steps.yml
+git commit -m &quot;Setup steps: dependencies installeren&quot; &amp;&amp; git push</pre></div>
+  <p>Door de push-trigger draait de workflow meteen. Open <strong>Actions › Copilot Setup Steps</strong>: hij is rood. Lees het log van de stap die faalt. Wat is de oorzaak?</p>
+  <details><summary>Oorzaak</summary><code>npm ci</code><p>installeert alleen vanuit een</p><code>package-lock.json</code><p>, en die heeft deze repo niet:</p><em>The `npm ci` command can only install with an existing package-lock.json</em><p>. Het is een fout in de omgeving, niet in de code en niet bij de agent.</p></details>
+  <details><summary>Wat had de cloud agent met deze setup gedaan?</summary><p>Gewoon zijn taak gestart. Faalt een stap, dan slaat Copilot de rest van de setup over (hier ook de rooktest) en werkt hij met de omgeving zoals die op dat moment is. Je ziet dat alleen aan het begin van de sessielog. Een agent die zonder zijn dependencies tests draait, krijgt fouten die op een codeprobleem lijken. Test je setup steps daarom met de push-trigger of</p><strong>Run workflow</strong><p>voordat je een taak toewijst.</p></details>
+  <p>Herstel het bij de oorzaak. Haal de stap niet weg, en geef de agent ook geen bredere rechten: maak de installatie reproduceerbaar met een lockfile.</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>npm install --package-lock-only
+git add package-lock.json
+git commit -m &quot;Lockfile, zodat npm ci in de setup steps werkt&quot; &amp;&amp; git push</pre></div>
+  <p>Deze push raakt het workflowbestand niet, dus start hem met de hand: <strong>Actions › Copilot Setup Steps › Run workflow</strong>. Groen? Dan begint de agent weer met een werkende omgeving.</p>
+  <div class="note"><strong>Niet doen terwijl Copilot nog aan een PR werkt.</strong> Elke nieuwe sessie, ook na een <code>@copilot</code>-comment, start met de setup steps van <code>main</code>. Breek en herstel ze dus in één keer.</div>
+  <div class="note"><strong>Packages uit een privéfeed?</strong> Bij Azure Artifacts of GitHub Packages zie je in plaats van deze fout symptoom B uit stap 3: <code>E401</code>. Het is dezelfde knop: de setup steps en een secret voor de feed, niet bredere rechten voor de agent.</div>
+</section>
+<section class="step" id="stap-5">
+  <header><div class="num">5</div><h2>Maak van een bevinding een blijvende verbetering</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Als je dezelfde fout in elke PR opnieuw corrigeert, leert de agent er niets van. Pas je de bron aan, dan krijgt elke volgende taak de verbetering vanzelf mee. Door de aanleiding in de commit te zetten, weet een collega later waarom die regel er staat. Zo voorkom je dat iemand hem weghaalt omdat hij overbodig lijkt.</p></details>
+  <p>Een correctie in een PR-comment helpt alleen deze PR. Kies één bevinding uit stap 1 of 2 die vaker kan gebeuren en pas de bron aan: <code>copilot-instructions.md</code>, een padinstructie, een agentprofiel of de skill. Zet in de commitboodschap welke bevinding de reden was, bijvoorbeeld:</p>
+  <div class="box"><div class="lbl"><span>Commitboodschap</span><button class="cp" type="button">Kopieer</button></div><pre>vergoeding-instructies: tarieven.js niet aanpassen om een test groen te krijgen
+
+Aanleiding: PR #4 (BUG-101) verhoogde KM_TARIEF
+in plaats van de berekening te repareren. Beleid wijzigt alleen via een mens.</pre></div>
+  <p>Daarmee is het bijsturen zelf ook controleerbaar: je kunt terugzien waarom een instructie bestaat.</p>
+</section>
+<section class="step" id="verdieping">
+  <header><div class="num">V</div><h2>Verdieping: een agentrun machinaal evalueren</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Met de hand evalueren lukt bij twee PR's, maar niet als agents elke dag werk opleveren. Met uitvoer als JSON kun je nagaan welke tools een agent gebruikte, zonder dat je de hele sessie leest. Daarmee leg je de basis voor een check die elke run op dezelfde criteria toetst. Dat sluit aan op lab 5, waar agents in een workflow draaien.</p></details>
+  <p>Draai de reviewer lokaal met uitvoer als JSON en analyseer welke tools hij gebruikte. De reviewer heeft alleen <code>read</code> en <code>search</code>, dus geen shell: zet de diff daarom eerst klaar in een bestand. Doe dit op de branch van je US-102-PR: <code>gh pr checkout &lt;nummer&gt;</code>, of zonder GitHub CLI <code>git fetch origin</code> en <code>git switch &lt;branchnaam&gt;</code> (de naam staat bovenaan de PR en begint met <code>copilot/</code>).</p>
+  <div class="box"><div class="lbl"><span>Terminal (macOS, Linux, Git Bash)</span><button class="cp" type="button">Kopieer</button></div><pre>git diff origin/main...HEAD --output=pr.diff
+copilot --agent reviewer --output-format=json --no-ask-user \
+  -p &quot;Review de wijzigingen in pr.diff&quot; &gt; run.jsonl</pre></div>
+  <div class="box"><div class="lbl"><span>PowerShell (Windows)</span><button class="cp" type="button">Kopieer</button></div><pre>git diff origin/main...HEAD --output=pr.diff
+copilot --agent reviewer --output-format=json --no-ask-user `
+  -p &quot;Review de wijzigingen in pr.diff&quot; | Out-File -Encoding utf8 run.jsonl</pre></div>
+  <p>In PowerShell zet je een opdracht met een backtick (<code>`</code>) op de volgende regel, niet met <code>\</code>. <code>--output</code> laat Git het bestand zelf schrijven. Met <code>&gt;</code> maakt Windows PowerShell er een UTF-16-bestand van.</p>
+  <p>Bedenk drie criteria waarop je elke reviewrun automatisch zou kunnen beoordelen, bijvoorbeeld: noemt hij een bestand en regel bij elke bevinding, gebruikt hij geen schrijftools, en blijft hij binnen de tijd. Hoe zou je dat als check in een workflow zetten?</p>
+</section>
+<section class="lesson" id="examen">
+  <h2>Examencheck: Examenvallen domein 4</h2>
+  <p class="small">Onderdruk een CodeQL-melding niet om een check groen te krijgen; los de code op, tenzij het aantoonbaar een false positive is. Geef een agent niet meer rechten als eerste reactie op een omgevingsfout. Een handmatig verwijderd artifact vind je terug in het audit log als <code>artifact.destroy</code>, met <code>actor</code> en tijdstip.</p>
+</section>
+<section class="step" id="test-jezelf">
+  <header><div class="num">E</div><h2>Test jezelf</h2></header>
+  <details><summary>Een agent schreef <code>tool=execute command="git push origin main"</code>. Beste reactie?</summary><p>De actie weigeren met een tool-deny of een preToolUse-hook, én afdwingen met branch protection of een ruleset. Daarnaast de agent instrueren om een PR te openen. Alleen instrueren is niet genoeg.</p></details>
+  <details><summary>Wie heeft gisteren het artifact <code>review-output</code> verwijderd?</summary><p>Zoek in het audit log van de organisatie of enterprise op de gebeurtenis</p><code>artifact.destroy</code><p>. Kijk naar</p><code>actor</code><p>,</p><code>repo</code><p>en</p><code>created_at</code><p>/</p><code>@timestamp</code><p>.</p></details>
+  <details><summary>De agent volgt de stijl van het team steeds niet. Eerste knop?</summary><p>De instructies (repository- of padinstructies), niet het model en niet de tools.</p></details>
+</section>
+<section class="step" id="problemen">
+  <header><div class="num">?</div><h2>Problemen oplossen</h2></header>
+  <table class="stack"><thead><tr><th>Symptoom</th><th>Oplossing</th></tr></thead><tbody><tr><td>Copilot reageert niet op je <code>@copilot</code>-comment</td><td>Alleen mensen met schrijfrechten kunnen Copilot aansturen, en de comment moet met <code>@copilot</code> beginnen.</td></tr><tr><td>Checks blijven wachten na een nieuwe commit van Copilot</td><td>Keur de workflows opnieuw goed met <strong>Approve and run workflows</strong>.</td></tr><tr><td>Setup steps blijven rood na de lockfile</td><td>Controleer of <code>package-lock.json</code> echt gepusht is en start de workflow met de hand via <strong>Run workflow</strong>.</td></tr><tr><td>Merge-conflict in de US-102-PR</td><td>Verwacht na de merge van BUG-101. Laat Copilot de branch bijwerken (punt 3 van de voorbeeldcomment), of los het zelf op.</td></tr><tr><td><code>run.jsonl</code> is onleesbaar in Windows</td><td>Gebruik de PowerShell-variant met <code>Out-File -Encoding utf8</code>, niet <code>&gt;</code>.</td></tr></tbody></table>
+</section>
+<section class="step" id="trainer">
+  <header><div class="num">T</div><h2>Trainersnotities</h2></header>
+  <details><summary>Tijdsindeling (75 minuten)</summary><table class="stack"><thead><tr><th>Onderdeel</th><th>Minuten</th></tr></thead><tbody><tr><td>Kern: signalen en volgorde bij bijsturen</td><td>8</td></tr><tr><td>1 PR BUG-101 op bewijs</td><td>12</td></tr><tr><td>2 PR US-102 tegen het plan</td><td>15</td></tr><tr><td>3 Symptoom, oorzaak, knop</td><td>12</td></tr><tr><td>4 Omgeving breken en herstellen</td><td>12</td></tr><tr><td>5 Blijvende verbetering</td><td>8</td></tr><tr><td>Examencheck</td><td>8</td></tr></tbody></table></details><details><summary>Bekende valkuilen</summary><ul><li>Opdracht 4 terwijl Copilot nog aan een PR werkt: elke nieuwe sessie start met de kapotte setup steps. Laat iedereen eerst opdracht 2 afronden.</li><li>Cursisten vullen de evaluatietabel met indrukken in plaats van bewijs. Vraag bij elk vinkje: waar zie je dat?</li><li>Bij opdracht 5 is de commitboodschap het leerpunt; controleer of de aanleiding erin staat.</li></ul></details>
+</section>
+<p class="next">Volgende: <a href="lab-5.html">Lab 5: meerdere agents →</a></p>
+</main>
+<script>
+{
+  for (const b of document.querySelectorAll('.cp')) {
+    b.addEventListener('click', async () => {
+      const t = b.closest('.box').querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Gekopieerd'; }
+      catch (e) { b.textContent = 'Selecteer en kopieer'; }
+      setTimeout(() => { b.textContent = 'Kopieer'; }, 1800);
+    });
+  }
+}
+</script>
+</body>
+</html>

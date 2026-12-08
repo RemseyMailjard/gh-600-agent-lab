@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mini-lab 0: Voorbereiding</title>
+<title>Lab 0: voorbereiding</title>
 <meta name="claude:search" content="Voorbereidingslab voor de GH-600-training: cursisten maken een GitHub-account in de trainingsorganisatie, een eigen repo van de template, vier oefenissues, controleren Copilot op drie plekken en kiezen een duopartner. Rustige werkinstructie met genummerde stappen, kopieerbare commando's en controles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -60,8 +60,8 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
 .res{white-space:nowrap;font-weight:600}.res.y{color:light-dark(#2d6a3e,#7cc48f)}.res.n{color:var(--acc)}
 </style>
 <header class="wrap hero">
-  <p class="kicker">Module 0 — Voorbereiding (optioneel)</p>
-  <h1>Mini-lab 0: je eigen repo klaarzetten</h1>
+  <p class="kicker">Lab 0 · Voorbereiding</p>
+  <h1>Je eigen repo klaarzetten</h1>
   <div class="meta"><span>± 30 minuten</span><span>github.com</span><span>VS Code</span><span>terminal</span></div>
   <p class="goal"><strong>Doel:</strong> na dit halfuur heb je een GitHub-account van Skills4-IT met Copilot, een eigen kopie van de oefenapp, vier oefenissues en een duopartner, en weet je zeker dat Copilot in VS Code, in de terminal en op github.com voor je klaarstaat.</p>
   <div class="flow" role="img" aria-label="Vijf stappen: account maken, eigen repo, oefenissues, Copilot op drie plekken controleren, duopartner kiezen. Daarna ben je klaar voor lab 1.">
@@ -77,7 +77,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
   </div>
 </header>
 <div class="tocbar"><nav class="wrap toc scroll" aria-label="Stappen">
-  <a href="#waarom">Hoe deze week werkt</a><a href="#vooraf">Wat je nodig hebt</a><a href="#stap-1">1 Account</a><a href="#stap-2">2 Repo</a><a href="#stap-3">3 Issues</a><a href="#stap-4">4 Copilot</a><a href="#stap-5">5 Duopartner</a><a href="#klaar">Klaar?</a><a href="#problemen">Problemen</a><a href="docs/Trainersnotities.md#mini-lab-0-voorbereiding">Trainer</a>
+  <a href="#waarom">Hoe deze week werkt</a><a href="#vooraf">Wat je nodig hebt</a><a href="#stap-1">1 Account</a><a href="#stap-2">2 Repo</a><a href="#stap-3">3 Issues</a><a href="#stap-4">4 Copilot</a><a href="#stap-5">5 Duopartner</a><a href="#klaar">Klaar?</a><a href="#problemen">Problemen</a><a href="#trainer">Trainer</a>
 </nav></div>
 <style>
 main{padding-bottom:56px}
@@ -228,7 +228,7 @@ copilot</pre></div>
 
 <section class="lesson" id="klaar">
   <h2>Klaar?</h2>
-  <p>Je hebt een GitHub-account van Skills4-IT met Copilot, een repo met groene tests, vier issues, Copilot op drie plekken en een reviewer. Door naar lab 1.</p>
+  <p>Je hebt een GitHub-account van Skills4-IT met Copilot, een repo met groene tests, vier issues, Copilot op drie plekken en een reviewer. <a href="lab-1.html" style="color:inherit;font-weight:600">Door naar lab 1 →</a></p>
 </section>
 
 <section class="step" id="problemen">
@@ -246,6 +246,30 @@ copilot</pre></div>
   </table>
 </section>
 
+<section class="step" id="trainer">
+  <header><div class="num">T</div><h2>Trainersnotities</h2></header>
+  <details><summary>Voorbereiding</summary>
+    <ul class="ok">
+      <li>De toegangspassen staan op deze pagina. Deel de link alleen met de cursisten van deze week, en laat de passen na de training verlopen of trek ze in.</li>
+      <li>Nodig de 15 accounts vooraf uit in de organisatie Skills4-IT en houd de pagina met Copilot-seats open om licenties direct te activeren.</li>
+      <li>Controleer dat de template <code>RemseyMailjard/gh-600-agent-lab</code> de branch <code>oplossing</code> en de workflow <strong>Oefenissues aanmaken</strong> bevat.</li>
+      <li>Probeer de hele route één keer met een cursistaccount in een privévenster.</li>
+    </ul>
+  </details>
+  <details><summary>Tijdsindeling (30 minuten)</summary>
+    <table class="stack"><thead><tr><th>Stap</th><th>Minuten</th></tr></thead><tbody>
+      <tr><td>1 Account en uitnodiging</td><td>10</td></tr><tr><td>2 Repo en <code>npm test</code></td><td>6</td></tr><tr><td>3 Oefenissues</td><td>2</td></tr><tr><td>4 Copilot op drie plekken</td><td>8</td></tr><tr><td>5 Duopartner</td><td>4</td></tr>
+    </tbody></table>
+    <p>Bij tijdgebrek: stap 4 voor de CLI mag ook later, vóór het eerste lab waarin je hem nodig hebt.</p>
+  </details>
+  <details><summary>Bekende valkuilen</summary>
+    <ul>
+      <li>Cursisten zijn in hun normale browservenster nog met hun werkaccount ingelogd en accepteren de uitnodiging met het verkeerde account. Laat iedereen in het privévenster werken.</li>
+      <li>De uitnodigingsmail komt van <code>@Skills4-IT-legacy</code>. Benoem dat vooraf, anders twijfelen cursisten of hij echt is.</li>
+      <li>Een licentie die nog niet geactiveerd is, toont Copilot Free. Loop na stap 1 de lijst langs.</li>
+    </ul>
+  </details>
+</section>
 </main>
 
 <script>

@@ -51,3 +51,4 @@ server.js             Kleine statische webserver (ES-modules laden niet via file
 | Datum | Niet in de toekomst, maximaal 90 dagen oud |
 | Categorie | Reiskosten, Maaltijd, Kantoorartikelen, Opleiding of Overig |
 | Status | Nieuw is Concept; alleen een concept kan worden ingediend of verwijderd |
+| Bijlagelimiet | 5 MiB per bestand; de bijlagefunctie wordt in Lab 4 toegevoegd |

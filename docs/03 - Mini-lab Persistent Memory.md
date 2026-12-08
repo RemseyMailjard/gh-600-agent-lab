@@ -2,7 +2,7 @@ Module 3 — Memory, State & Execution
 
 # Mini-lab 3: geef je agent een persistent geheugen
 
-10 minutenPersistenceStateContext engineering
+15 minutenPersistenceStateContext engineering
 
 **Doel:** laat een agent verder werken nadat een nieuwe chatsessie is gestart, zonder de oorspronkelijke chatgeschiedenis.
 
@@ -16,7 +16,7 @@ Module 3 — Memory, State & Execution
 
 **Sessie 2**Leest state · gaat verder
 
-[Vooraf](#vooraf)[1 State-bestand](#stap-1)[2 Opslaan](#stap-2)[3 Nieuwe sessie](#stap-3)[4 Hervatten](#stap-4)[5 Controleer](#stap-5)[Memory of state](#memory-state)[Problemen](#problemen)[Trainer](Trainersnotities.md#mini-lab-3-persistent-memory)
+[Vooraf](#vooraf)[1 State-bestand](#stap-1)[2 Opslaan](#stap-2)[3 Nieuwe sessie](#stap-3)[4 Hervatten](#stap-4)[5 Controleer](#stap-5)[Memory of state](#memory-state)[Problemen](#problemen)[Klaar?](#klaar)[Trainer](Trainersnotities.md#mini-lab-3-persistent-memory)
 
 0
 
@@ -32,6 +32,8 @@ Terminal
 git switch -c lab-memory
 git status
 ```
+
+**Plan B:** kan de story in de nieuwe sessie niet worden opgehaald, gebruik dan de lokale route uit [Fallbacks](Fallbacks.md#lab-3-geen-azure-devops-verbinding-in-de-nieuwe-sessie).
 
 1
 
@@ -174,3 +176,11 @@ Memory bevat kennis; state bevat procesvoortgang. Een JSON-bestand is een eenvou
 
 T
 
+## Klaar wanneer
+
+- execution.json volgt exact het afgesproken schema en verwijst naar bestaande artifacts.
+- Een volledig nieuwe chat kiest planning als volgende fase zonder opnieuw bij research te beginnen.
+- Na hervatten zijn completed, pending, phase en artifacts onderling consistent.
+- Je kunt uitleggen welke informatie memory is en welke state.
+
+Vergelijk je uitkomst met [de eindcheck van de reeks](Eindcheck.md).

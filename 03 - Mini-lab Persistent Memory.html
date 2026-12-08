@@ -53,7 +53,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
 <header class="wrap hero">
   <p class="kicker">Module 3 — Memory, State &amp; Execution</p>
   <h1>Mini-lab 3: geef je agent een persistent geheugen</h1>
-  <div class="meta"><span>10 minuten</span><span>Persistence</span><span>State</span><span>Context engineering</span></div>
+  <div class="meta"><span>15 minuten</span><span>Persistence</span><span>State</span><span>Context engineering</span></div>
   <p class="goal"><strong>Doel:</strong> laat een agent verder werken nadat een nieuwe chatsessie is gestart, zonder de oorspronkelijke chatgeschiedenis. Je bouwt door op <strong>Lab 2</strong>: dezelfde User Story, dezelfde MCP-server en dezelfde Agent Skill.</p>
   <div class="flow" role="img" aria-label="Sessie 1 schrijft voortgang naar state-bestanden; sessie 2 heeft geen chatgeschiedenis maar leest de state en gaat verder">
     <svg viewBox="0 0 800 150">
@@ -68,7 +68,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
   </div>
 </header>
 <div class="tocbar"><nav class="wrap toc scroll" aria-label="Stappen">
-  <a href="#waarom">Waarom state?</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 State-regels</a><a href="#stap-2">2 Opslaan</a><a href="#stap-3">3 Nieuwe sessie</a><a href="#stap-4">4 Hervatten</a><a href="#stap-5">5 Controleer</a><a href="#problemen">Problemen</a><a href="docs/Trainersnotities.md#mini-lab-3-persistent-memory">Trainer</a>
+  <a href="#waarom">Waarom state?</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 State-regels</a><a href="#stap-2">2 Opslaan</a><a href="#stap-3">3 Nieuwe sessie</a><a href="#stap-4">4 Hervatten</a><a href="#stap-5">5 Controleer</a><a href="#problemen">Problemen</a><a href="#klaar">Klaar?</a><a href="docs/Trainersnotities.md#mini-lab-3-persistent-memory">Trainer</a>
 </nav></div>
 
 <style>
@@ -126,6 +126,8 @@ summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
   <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git switch -c lab-memory
 git status</pre></div>
 </section>
+
+<div class="note"><strong>Plan B:</strong> Kan de Azure DevOps-story niet opnieuw worden opgehaald? Volg voor de nieuwe sessie de lokale fallback in <a href="docs/Fallbacks.md#lab-3-geen-azure-devops-verbinding-in-de-nieuwe-sessie">Fallbacks</a>.</div>
 
 <section class="step" id="stap-1">
   <header><div class="num">1</div><h2>Leg de state-afspraken vast</h2></header>
@@ -252,6 +254,16 @@ git diff -- state/</pre></div>
   </table>
 </section>
 
+<section class="step" id="klaar">
+  <header><div class="num">✓</div><h2>Klaar wanneer</h2></header>
+  <ul class="ok">
+    <li>execution.json volgt exact het afgesproken schema en verwijst naar bestaande artifacts.</li>
+    <li>Een volledig nieuwe chat kiest planning als volgende fase zonder opnieuw bij research te beginnen.</li>
+    <li>Na hervatten zijn completed, pending, phase en artifacts onderling consistent.</li>
+    <li>Je kunt uitleggen welke informatie memory is en welke state.</li>
+  </ul>
+  <p>Vergelijk je uitkomst met <a href="docs/Eindcheck.md">de eindcheck van de reeks</a>.</p>
+</section>
 </main>
 
 <script>

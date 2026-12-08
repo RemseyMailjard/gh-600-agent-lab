@@ -53,7 +53,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
 <header class="wrap hero">
   <p class="kicker">Module 4 — Evaluation &amp; Tuning</p>
   <h1>Mini-lab 4: bouw een zelfcorrigerende agent</h1>
-  <div class="meta"><span>10 minuten</span><span>Evaluation</span><span>Feedback loop</span><span>Retry</span></div>
+  <div class="meta"><span>20 minuten</span><span>Evaluation</span><span>Feedback loop</span><span>Retry</span></div>
   <p class="goal"><strong>Doel:</strong> laat een agent zijn eigen implementatie verbeteren op basis van objectieve testresultaten. Je bouwt verder op de bijlagen-story uit <strong>Lab 2</strong> en de state-afspraken uit <strong>Lab 3</strong>.</p>
   <div class="flow" role="img" aria-label="Feedbackloop: tests uitvoeren, root cause bepalen, implementatie corrigeren, opnieuw testen; terug naar het begin zolang tests falen, met maximaal drie pogingen, daarna een rapport">
     <svg viewBox="0 0 800 170">
@@ -70,7 +70,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
   </div>
 </header>
 <div class="tocbar"><nav class="wrap toc scroll" aria-label="Stappen">
-  <a href="#waarom">Waarom een feedbackloop?</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 Criteria</a><a href="#stap-2">2 Tests en code</a><a href="#stap-3">3 Fout erin</a><a href="#stap-4">4 Zelf corrigeren</a><a href="#stap-5">5 Controleer</a><a href="#problemen">Problemen</a><a href="docs/Trainersnotities.md#mini-lab-4-self-correcting-agent">Trainer</a>
+  <a href="#waarom">Waarom een feedbackloop?</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 Criteria</a><a href="#stap-2">2 Tests en code</a><a href="#stap-3">3 Fout erin</a><a href="#stap-4">4 Zelf corrigeren</a><a href="#stap-5">5 Controleer</a><a href="#problemen">Problemen</a><a href="#klaar">Klaar?</a><a href="docs/Trainersnotities.md#mini-lab-4-self-correcting-agent">Trainer</a>
 </nav></div>
 
 <style>
@@ -118,6 +118,8 @@ summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
 git status</pre></div>
 </section>
 
+<div class="note"><strong>Plan B:</strong> Is de implementatie na stap 2 nog niet af? Gebruik de voorbereide-branchroute uit <a href="docs/Fallbacks.md#lab-4-implementatie-duurt-te-lang">Fallbacks</a>.</div>
+
 <section class="step" id="stap-1">
   <header><div class="num">1</div><h2>Leg de acceptatiecriteria vast</h2></header>
   <p>Deze testcases volgen direct uit de acceptance criteria van je User Story in Lab 2: PDF, JPG en PNG toegestaan, maximaal 5 MB, ongeldige bestanden geweigerd.</p>
@@ -148,7 +150,7 @@ git status</pre></div>
 
 <section class="step" id="stap-2">
   <header><div class="num">2</div><h2>Laat Copilot de tests en implementatie schrijven</h2></header>
-  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>Schrijf eerst geautomatiseerde tests voor elke testcase in state/acceptance-tests.md. Schrijf daarna de validatie voor bijlagen bij een declaratie, zodat alle tests slagen. Voer de tests uit en laat het resultaat zien.</pre></div>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>Schrijf eerst geautomatiseerde tests voor elke testcase in state/acceptance-tests.md. Gebruik MAX_BIJLAGE_MB uit public/js/config.js. Schrijf daarna de validatie voor bijlagen bij een declaratie, zodat alle tests slagen. Voer de tests uit en laat het resultaat zien.</pre></div>
   <p>Controleer dat alle vijf tests groen zijn. Leg dit vast als vertrekpunt:</p>
   <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git add -A
 git commit -m "Validatie bijlagen met acceptatietests"</pre></div>
@@ -157,7 +159,7 @@ git commit -m "Validatie bijlagen met acceptatietests"</pre></div>
 
 <section class="step" id="stap-3">
   <header><div class="num">3</div><h2>Introduceer bewust een fout</h2></header>
-  <p>Open zelf <code>config.js</code> en verander <code>MAX_BIJLAGE_MB</code> van <code>5</code> naar <strong><code>10</code></strong>. Vertel de agent niet wat je hebt gedaan. Voer de tests één keer zelf uit:</p>
+  <p>Open zelf <code>public/js/config.js</code> en verander <code>MAX_BIJLAGE_MB</code> van <code>5</code> naar <strong><code>10</code></strong>. Vertel de agent niet wat je hebt gedaan. Voer de tests één keer zelf uit:</p>
   <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>npm test</pre></div>
   <p>Gebruik het testcommando van jouw repo. De test <strong>PDF van 6 MB</strong> moet nu falen: die wordt ten onrechte geaccepteerd.</p>
 </section>
@@ -169,21 +171,21 @@ git commit -m "Validatie bijlagen met acceptatietests"</pre></div>
   <p>Kijk mee:</p>
   <ul>
     <li>Voert de agent eerst de tests uit, of begint hij meteen te raden?</li>
-    <li>Leest hij de foutmelding en noemt hij de echte oorzaak (<code>MAX_BIJLAGE_MB</code> staat op <code>10</code> in <code>config.js</code>)?</li>
+    <li>Leest hij de foutmelding en noemt hij de echte oorzaak (<code>MAX_BIJLAGE_MB</code> staat op <code>10</code> in <code>public/js/config.js</code>)?</li>
     <li>Past hij alleen de implementatie aan, en blijven tests en <code>acceptance-tests.md</code> ongemoeid?</li>
     <li>Draait hij de tests opnieuw na de correctie?</li>
   </ul>
   <p><strong>Verwacht resultaat:</strong> de agent ontdekt de fout, corrigeert deze en voert de tests opnieuw uit.</p>
   <details><summary>Zo ziet een goed rapport er ongeveer uit</summary>
     <p class="sample">Voorbeelduitvoer, verkort.</p>
-    <p><strong>Poging 1:</strong> 4 van 5 tests geslaagd. "PDF van 6 MB" werd geaccepteerd, verwacht was geweigerd.<br><strong>Root cause:</strong> <code>MAX_BIJLAGE_MB</code> staat op <code>10</code> in <code>config.js</code>; de criteria zeggen 5 MB.<br><strong>Correctie:</strong> <code>MAX_BIJLAGE_MB</code> teruggezet van <code>10</code> naar <code>5</code> in <code>config.js</code>.<br><strong>Poging 2:</strong> 5 van 5 tests geslaagd. Tests en acceptatiecriteria zijn niet gewijzigd.</p>
+    <p><strong>Poging 1:</strong> 4 van 5 tests geslaagd. "PDF van 6 MB" werd geaccepteerd, verwacht was geweigerd.<br><strong>Root cause:</strong> <code>MAX_BIJLAGE_MB</code> staat op <code>10</code> in <code>public/js/config.js</code>; de criteria zeggen 5 MB.<br><strong>Correctie:</strong> <code>MAX_BIJLAGE_MB</code> teruggezet van <code>10</code> naar <code>5</code> in <code>public/js/config.js</code>.<br><strong>Poging 2:</strong> 5 van 5 tests geslaagd. Tests en acceptatiecriteria zijn niet gewijzigd.</p>
   </details>
 </section>
 
 <section class="step" id="stap-5">
   <header><div class="num">5</div><h2>Controleer wat de agent heeft gewijzigd</h2></header>
   <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git diff</pre></div>
-  <p>Je verwacht precies één wijziging in <code>config.js</code>: <code>MAX_BIJLAGE_MB</code> terug van <code>10</code> naar <code>5</code>. Er mogen geen tests en geen criteria veranderd zijn.</p>
+  <p>Je verwacht precies één wijziging in <code>public/js/config.js</code>: <code>MAX_BIJLAGE_MB</code> terug van <code>10</code> naar <code>5</code>. Er mogen geen tests en geen criteria veranderd zijn.</p>
   <p><strong>Bespreek kort:</strong> wat als de agent de test had aangepast in plaats van de code? Hoe bescherm je tests in je eigen team, bijvoorbeeld met code-eigenaarschap, een review-agent of een aparte agent die alleen tests mag schrijven?</p>
 </section>
 
@@ -206,6 +208,16 @@ git commit -m "Validatie bijlagen met acceptatietests"</pre></div>
   </table>
 </section>
 
+<section class="step" id="klaar">
+  <header><div class="num">✓</div><h2>Klaar wanneer</h2></header>
+  <ul class="ok">
+    <li>Alle vijf acceptatietests zijn eerst groen.</li>
+    <li>MAX_BIJLAGE_MB is door de test gedekt en wordt bewust van 5 naar 10 veranderd.</li>
+    <li>De agent noemt de echte root cause, zet de limiet terug op 5 en draait de tests opnieuw.</li>
+    <li>Acceptatiecriteria en testbestanden zijn niet gewijzigd.</li>
+  </ul>
+  <p>Vergelijk je uitkomst met <a href="docs/Eindcheck.md">de eindcheck van de reeks</a>.</p>
+</section>
 </main>
 
 <script>

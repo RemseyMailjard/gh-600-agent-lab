@@ -21,6 +21,8 @@ Het optionele Mini-lab 0 is bedoeld voor een begeleide groepsstart. Sla dit lab 
 - De beveiligingshook voor Lab 6 staat in `starterkit-module-6.zip`.
 - Bewerkbare Markdownversies van de handouts staan in `docs/`.
 - Trainersinformatie staat apart in [docs/Trainersnotities.md](docs/Trainersnotities.md).
+- Offline en geautoriseerde alternatieven staan in [docs/Fallbacks.md](docs/Fallbacks.md).
+- De gezamenlijke kwaliteitscontrole voor de hele reeks staat in [docs/Eindcheck.md](docs/Eindcheck.md).
 
 ## Voorbereiding
 
@@ -29,6 +31,8 @@ Het optionele Mini-lab 0 is bedoeld voor een begeleide groepsstart. Sla dit lab 
 3. Installeer de app-afhankelijkheden met `npm install` in `mijn-declaratie/`.
 4. Controleer in `mijn-declaratie/` de configuratie in `public/js/config.js`.
 5. Begin met Lab 1. Maak vooraf geen `state/requirements.md`, `state/plan.md` of `state/execution.json`; die bestanden ontstaan tijdens de labs.
+
+Voer vóór een georganiseerde sessie de [eindcheck](docs/Eindcheck.md) uit. Gebruik [fallbacks](docs/Fallbacks.md) alleen wanneer de bedoelde service, rechtenset of previewfunctie niet beschikbaar is; het leerdoel blijft hetzelfde.
 
 ## Starterkits uitpakken
 

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2: instructies, agents en tools</title>
+<meta name="claude:search" content="Lab 2 van de GH-600-training: cursisten geven Copilot repository- en padinstructies, maken vier custom agents met minimale tools, een skill en setup steps voor de cloud agent, en laten de cloud agent BUG-101 oppakken. Werkinstructie met kopieerbare bestanden, prompts en examenvragen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustige, precieze werkinstructie voor een technische training
+   IDEA: een geprinte lab-kaart uit een trainingsmap, met genummerde stappen en een stroomschema bovenaan
+   PICTURE: van instructies via agents en skill naar de eerste PR van de cloud agent
+   COLOUR and TYPE: steen, zwart, baksteenrood accent, witte panelen; Schibsted Grotesk
+   LAYOUT: één kolom tot 860px, stappen als genummerde panelen, tabellen strak gelijnd */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151412,#ece8e2);--mut:light-dark(#5d5952,#a8a29a);--pan:light-dark(#fff,#211f1c);--line:light-dark(#d3cec6,#3a3631);--acc:light-dark(#c8371e,#ec6a4f);--code:light-dark(#1b1a18,#0f0e0d);--codeink:#efe9e1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,30px)}h3{font-size:18px;margin:18px 0 0}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere;background:light-dark(#efece7,#2c2925);padding:1px 5px;border-radius:4px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+
+<style>
+.hero{padding:clamp(28px,5vw,56px) 0 20px}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.meta span{background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.goal{font-size:18px;margin:18px 0 0;max-width:62ch}
+.flow{background:var(--pan);border:1px solid var(--line);border-radius:14px;margin:26px 0 0;padding:18px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .n{fill:var(--bg);stroke:var(--line)}.flow .a{fill:var(--acc)}.flow .st{fill:var(--acc)}.flow text{fill:var(--ink);font:600 15px "Schibsted Grotesk",sans-serif}.flow .s{fill:var(--mut);font-weight:400;font-size:13px}.flow .w{fill:#fff}.flow .ws{fill:#fff;opacity:.85;font-weight:400;font-size:13px}
+.flow .tie{stroke:var(--line);stroke-width:1.5;fill:none}
+.flow .ln{stroke:var(--acc);stroke-width:2.5;fill:none;stroke-dasharray:6 6;animation:dash 1.6s linear infinite}
+.flow .bk{stroke:var(--acc);stroke-width:2;fill:none}.flow .hd{fill:var(--acc)}
+.flow .gate{fill:var(--pan);stroke:var(--acc);stroke-width:2}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.flowm{display:none}
+@media(max-width:600px){.flow svg{display:none}.flowm{display:grid;gap:6px}.flowm div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.flowm div.k{background:var(--acc);color:#fff;border-color:var(--acc)}.flowm div.g{border:2px dashed var(--acc);background:var(--pan)}.flowm b{display:block}.flowm i{font-style:normal;color:var(--acc);text-align:center}}
+.toc{display:flex;gap:6px;padding:14px 0;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--pan);border-radius:8px;padding:8px 12px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{border-color:var(--acc);outline:none}
+@media(min-width:900px){.tocbar{position:sticky;top:0;z-index:5;background:var(--bg)}}
+</style>
+<style>
+/* Extra's: barrières (guardrails-schema) en resultaatlabels */
+.flow .bar{fill:var(--pan);stroke:var(--acc);stroke-width:2}.flow .soft{fill:var(--pan);stroke:var(--line);stroke-width:2;stroke-dasharray:5 4}
+.res{white-space:nowrap;font-weight:600}.res.y{color:light-dark(#2d6a3e,#7cc48f)}.res.n{color:var(--acc)}
+</style>
+<header class="wrap hero">
+  <p class="kicker">Lab 2 · Domein 2: tool use en interactie met de omgeving (20–25%)</p>
+  <h1>Instructies, agents en tools</h1>
+  <div class="meta"><span>± 90 minuten</span><span>VS Code + github.com</span><span>Examendomein 2</span></div>
+  <p class="goal">Dit is het grootste examendomein en het hart van je eindproduct. Je geeft Copilot kennis van de repo, maakt specialisten met precies de tools die ze nodig hebben, en zorgt dat de cloud agent een werkende omgeving krijgt. Daarna laat je de cloud agent zijn eerste bug oplossen.</p>
+  <div class="flow" role="img" aria-label="Instructies voor repo en paden, vier agents met minimale tools, een skill en setup steps, en als resultaat een PR van de cloud agent voor BUG-101.">
+    <svg viewBox="0 0 800 120">
+      <path class="ln" d="M190 60H210M390 60H410M590 60H610"/>
+      <g><rect class="n" x="10" y="20" width="180" height="80" rx="12"/><rect class="a" x="10" y="20" width="6" height="80" rx="3"/><text x="28" y="55">Instructies</text><text class="s" x="28" y="77">repo + paden</text></g>
+      <g><rect class="n" x="210" y="20" width="180" height="80" rx="12"/><rect class="a" x="210" y="20" width="6" height="80" rx="3"/><text x="228" y="55">Agents</text><text class="s" x="228" y="77">minimale tools</text></g>
+      <g><rect class="n" x="410" y="20" width="180" height="80" rx="12"/><rect class="a" x="410" y="20" width="6" height="80" rx="3"/><text x="428" y="55">Skill + setup</text><text class="s" x="428" y="77">werkwijze, omgeving</text></g>
+      <g><rect class="st" x="610" y="20" width="180" height="80" rx="12"/><text class="w" x="628" y="55">Cloud agent</text><text class="ws" x="628" y="77">PR voor BUG-101</text></g>
+    </svg>
+    <div class="flowm"><div><b>Instructies</b>repo + paden</div><i>↓</i><div><b>Agents</b>minimale tools</div><i>↓</i><div><b>Skill + setup</b>werkwijze, omgeving</div><i>↓</i><div class="k"><b>Cloud agent</b>PR voor BUG-101</div></div>
+  </div>
+</header>
+<div class="tocbar"><nav class="wrap toc scroll" aria-label="Onderdelen">
+  <a href="#leerdoelen">Na dit lab</a><a href="#kern">Kern</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 Instructies</a><a href="#stap-2">2 Padinstructies</a><a href="#stap-3">3 Agents</a><a href="#stap-4">4 Skill</a><a href="#stap-5">5 Setup steps</a><a href="#stap-6">6 Cloud agent</a><a href="#verdieping">Verdieping</a><a href="#examen">Examencheck</a><a href="#problemen">Problemen</a><a href="#trainer">Trainer</a>
+</nav></div>
+<style>
+main{padding-bottom:56px}
+.step{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.step header{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;transform:translateY(-4px)}
+.step p{margin:10px 0}.step ul,.step ol{margin:10px 0;padding-left:22px}.step li{margin:4px 0}
+.box{position:relative;margin:14px 0}
+.box .lbl{display:flex;justify-content:space-between;align-items:center;background:light-dark(#2a2825,#1c1a18);color:#cfc8bf;font-size:13px;padding:6px 6px 6px 14px;border-radius:10px 10px 0 0}
+.box pre{margin:0;background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:0 0 10px 10px;line-height:1.55;white-space:pre}
+.box.prompt pre{white-space:pre-wrap;font-family:"Schibsted Grotesk",sans-serif;font-size:15.5px}
+.cp{font:600 13px "Schibsted Grotesk",sans-serif;background:transparent;color:#fff;border:1px solid #6b655d;border-radius:7px;padding:0 12px;min-height:34px;cursor:pointer}
+.cp:hover,.cp:focus-visible{border-color:var(--acc);outline:none}
+.note{border-left:4px solid var(--acc);background:light-dark(#f6f3ef,#2a2622);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15.5px}
+.ok{list-style:none;padding-left:0!important}.ok li{padding-left:28px;position:relative}.ok li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:14px;border:2px solid var(--acc);border-radius:4px}
+.sample{font-size:13px;color:var(--mut);margin:4px 0 0}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:14px 0;background:light-dark(#faf8f5,#1c1a18)}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+.lesson{background:var(--ink);color:var(--bg);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.lesson h2{color:var(--bg)}.lesson p{margin:10px 0 0;font-size:18px;max-width:60ch}.lesson .small{font-size:15.5px;opacity:.85}
+</style>
+<style>.why{margin:6px 0 14px}.why summary{color:var(--acc)}.flow .w{fill:#fff}.flow .ws{fill:#fff;opacity:.85;font-weight:400;font-size:13px}@media(max-width:600px){.flowm div.k{background:var(--acc);color:#fff;border-color:var(--acc)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:14px 0}@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+.two>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}.two h3{margin:0 0 6px;font-size:16px}.two ul{margin:0;padding-left:20px}
+.two .y h3{color:light-dark(#2d6a3e,#7cc48f)}.two .n h3{color:var(--acc)}.next{text-align:right;margin:22px 0 0;font-weight:600}.next a{color:var(--acc)}</style>
+<main class="wrap">
+<section class="step" id="leerdoelen">
+  <header><div class="num">★</div><h2>Na dit lab</h2></header>
+  <p><strong>Na dit lab kun je</strong></p><ul class="ok"><li>het verschil uitleggen tussen instructies, prompt files, skills en custom agents;</li> <li>een custom agent configureren met minimale tools;</li> <li>de omgeving van de cloud agent inrichten met setup steps;</li> <li>een issue aan de cloud agent geven en het resultaat volgen.</li></ul><p><strong>In je repo na dit lab</strong></p><ul class="ok"><li><code>.github/copilot-instructions.md</code></li> <li><code>.github/instructions/*.instructions.md</code></li> <li><code>.github/agents/</code>: planner, implementer, reviewer, incident-onderzoeker</li> <li><code>.github/skills/bug-reproduceren/SKILL.md</code></li> <li><code>.github/workflows/copilot-setup-steps.yml</code></li> <li>Een eerste PR van de cloud agent</li></ul>
+</section>
+<section class="step" id="kern">
+  <header><div class="num">i</div><h2>Kern: welk bestand doet wat?</h2></header>
+  <table class="stack"><thead><tr><th>Bestand</th><th>Doel</th><th>Wanneer actief</th></tr></thead><tbody><tr><td><code>.github/copilot-instructions.md</code></td><td>Instructies voor de hele repo</td><td>Altijd</td></tr><tr><td><code>.github/instructions/*.instructions.md</code></td><td>Instructies voor bepaalde paden (<code>applyTo</code>)</td><td>Als het werk die paden raakt</td></tr><tr><td><code>AGENTS.md</code></td><td>Instructies voor agents. Het dichtstbijzijnde bestand in de mappenstructuur wint.</td><td>Bij agentwerk</td></tr><tr><td><code>.github/prompts/*.prompt.md</code></td><td>Herbruikbare prompt die je zelf start</td><td>Als jij hem aanroept</td></tr><tr><td><code>.github/skills/&lt;naam&gt;/SKILL.md</code></td><td>Werkwijze die de agent zelf laadt als de <code>description</code> past</td><td>Als de taak erom vraagt</td></tr><tr><td><code>.github/agents/&lt;naam&gt;.agent.md</code></td><td>Custom agent: rol, instructies en tools</td><td>Als je de agent kiest</td></tr><tr><td><code>.github/workflows/copilot-setup-steps.yml</code></td><td>Omgeving van de cloud agent voorbereiden</td><td>Bij de start van elke cloud agent-taak</td></tr><tr><td><code>.github/hooks/*.json</code></td><td>Hooks voor CLI en cloud agent (lab 6)</td><td>Bij elke hookgebeurtenis</td></tr></tbody></table>
+  <h3>Tools van een custom agent</h3>
+  <table class="stack"><thead><tr><th>Alias</th><th>Betekenis</th><th>Let op</th></tr></thead><tbody><tr><td><code>read</code></td><td>Bestanden lezen</td><td></td></tr><tr><td><code>search</code></td><td>Zoeken in bestanden van de repo</td><td>Géén internet</td></tr><tr><td><code>edit</code></td><td>Bestanden wijzigen en aanmaken</td><td>Weglaten bij pure review</td></tr><tr><td><code>execute</code></td><td>Shellcommando's uitvoeren (ook <code>shell</code>, <code>Bash</code>)</td><td>Alleen als er iets gedraaid moet worden</td></tr><tr><td><code>agent</code></td><td>Een andere custom agent aanroepen (ook <code>custom-agent</code>, <code>Task</code>)</td><td>Voor orchestrators (lab 5)</td></tr><tr><td><code>web</code></td><td>Webpagina's ophalen</td><td>Niet beschikbaar in de cloud agent</td></tr><tr><td><code>server/tool</code>, <code>server/*</code></td><td>Eén of alle tools van een MCP-server</td><td></td></tr></tbody></table>
+  <div class="note"><strong>Laat je <code>tools</code> weg, dan krijgt de agent álle tools, inclusief MCP.</strong> <code>tools: ["*"]</code> doet hetzelfde. <code>tools: []</code> betekent geen tools. In de frontmatter is alleen <code>description</code> verplicht.</div>
+</section>
+<section class="step" id="vooraf">
+  <header><div class="num">0</div><h2>Vooraf</h2></header>
+  <ul class="ok"><li>Lab 1 is klaar: <code>.github/ISSUE_TEMPLATE/agent-taak.yml</code> staat op <code>main</code>, en het issue <strong>[agent] BUG-101 …</strong> bestaat, nog niet toegewezen.</li><li>Je repo is bijgewerkt en <code>npm test</code> is groen.</li><li>De branch <code>oplossing</code> is beschikbaar (of <code>template/oplossing</code> als je in lab 0 Include all branches vergat).</li></ul><div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git switch main
+git pull
+git fetch origin oplossing
+npm test</pre></div>
+</section>
+<section class="step" id="stap-1">
+  <header><div class="num">1</div><h2>Repository-instructies laten schrijven en aanscherpen</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Elke agentsessie begint zonder kennis van je repo. Zonder instructies raadt de agent hoe je test, welke dependencies mogen en waar hij van af moet blijven. <code>copilot-instructions.md</code> is altijd actief, dus je schrijft die afspraken één keer op in plaats van in elke prompt. Copilot maakt snel een eerste versie, maar alleen jij weet welke grenzen voor dit team echt gelden, zoals nooit een IBAN loggen. Daarom scherp je de tekst zelf aan voordat de cloud agent hem in stap 6 leest.</p></details>
+  <p>Laat Copilot in VS Code (modus <em>Agent</em>) een eerste versie maken. Beoordeel die daarna zelf:</p>
+  <div class="box prompt"><div class="lbl"><span>Prompt in Copilot Chat (Agent)</span><button class="cp" type="button">Kopieer</button></div><pre>Maak .github/copilot-instructions.md voor deze repository. Bekijk eerst package.json, src/ en test/.
+Neem op: de stack en dat er geen dependencies bij mogen, hoe je test (npm run check), dat een bug altijd begint met een falende test, waar plannen komen (docs/plannen/&lt;issuenummer&gt;-plan.md), wat er in een PR-beschrijving moet staan, en de grenzen: geen wijzigingen in .github/workflows/, .github/hooks/, .github/agents/ of package.json tenzij de taak daar expliciet om vraagt, nooit pushen naar main en nooit een IBAN loggen.
+Houd het onder de 40 regels.</pre></div>
+  <p>Vergelijk met de referentie: <code>git show origin/oplossing:.github/copilot-instructions.md</code>. Zijn de grenzen even concreet? Commit en push naar <code>main</code>.</p>
+  <div class="note"><strong>Waarom "tenzij de taak daar expliciet om vraagt"?</strong> Copilot in VS Code leest dit bestand ook. In stap 3 vraag jij hem om agents te maken in <code>.github/agents/</code>. Een grens zonder uitzondering zou hem dan laten weigeren. Een instructie is een verzoek, geen slot: het echte slot op deze mappen zet je in lab 6, met een hook en CODEOWNERS.</div>
+</section>
+<section class="step" id="stap-2">
+  <header><div class="num">2</div><h2>Padinstructies voor vergoeding en declaraties</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Regels over afronden of IBAN’s zijn alleen van belang als het werk die code raakt. In het algemene bestand maken ze elke taak zwaarder en vallen ze minder op. Met <code>applyTo</code> krijgt de agent ze precies wanneer hij in die paden werkt. Zulke domeinregels haalt een agent ook niet zomaar uit de code: ze komen uit beleid en afspraken. BUG-101 zit in <code>src/vergoeding/</code>, dus in stap 6 zie je of de cloud agent deze regels meeneemt.</p></details>
+  <p>Regels die alleen voor één deel van de code gelden, horen niet in het algemene bestand. Maak twee bestanden:</p>
+  <div class="box"><div class="lbl"><span>.github/instructions/vergoeding.instructions.md</span><button class="cp" type="button">Kopieer</button></div><pre>---
+applyTo: &quot;src/vergoeding/**,test/vergoeding.test.js&quot;
+---
+
+# Vergoedingsberekening
+
+- Volgorde: eerst het bedrag inlezen (parseBedrag), dan het maximum per categorie, daarna pas regels die op het uit te keren bedrag gelden.
+- Afronden gebeurt één keer, aan het eind, op hele centen (rondAf).
+- Elke nieuwe regel krijgt tests op de grenswaarden (€ 250,00 en € 250,01, of 149, 150 en 151 km).
+- opbouw in het resultaat laat elke stap zien. Voeg nieuwe stappen daar ook aan toe.</pre></div>
+  <div class="box"><div class="lbl"><span>.github/instructions/declaraties.instructions.md</span><button class="cp" type="button">Kopieer</button></div><pre>---
+applyTo: &quot;src/declaraties/**,src/server.js,test/declaraties.test.js&quot;
+---
+
+# Declaraties en privacy
+
+- Een IBAN is een persoonsgegeven. Log het nooit, ook niet gedeeltelijk, en geef het niet terug in API-responses.
+- Log alleen personeelsnummer, declaratieId en status.
+- Een dubbele declaratie is een DeclaratieFout; de server geeft daarvoor HTTP 409.
+- Neem in de PR-beschrijving een paragraaf &quot;Security en privacy&quot; op.</pre></div>
+  <p>Commit en push naar <code>main</code>.</p>
+</section>
+<section class="step" id="stap-3">
+  <header><div class="num">3</div><h2>Vier custom agents met minimale tools</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Eén agent die alles mag, kan bij een verkeerde interpretatie ook overal schade doen. Door rollen te splitsen en elke rol alleen de tools te geven die hij nodig heeft, beperk je wat er mis kan gaan: een reviewer zonder <code>edit</code> kan een bevinding niet zelf ‘repareren’. Tussen planner en implementer zit bovendien een moment waarop een mens het plan goedkeurt, zoals je in lab 1 zag. Je ontdekt hier ook waar tools tekortschieten, want <code>edit</code> kent geen padbeperking. Zo’n beperking dwing je af met hooks of reviews; daar kom je in lab 6 op terug.</p></details>
+  <p>Bepaal eerst zelf welke tools elke agent nodig heeft. Klap daarna het antwoord open.</p>
+  <table class="stack"><thead><tr><th>Agent</th><th>Taak</th><th>Jouw tools</th></tr></thead><tbody><tr><td>planner</td><td>Plan schrijven in <code>docs/plannen/</code>, geen code</td><td>?</td></tr><tr><td>implementer</td><td>Goedgekeurd plan uitvoeren, test-first</td><td>?</td></tr><tr><td>reviewer</td><td>Bevindingen geven, niets wijzigen</td><td>?</td></tr><tr><td>incident-onderzoeker</td><td>Reproduceren en rapport schrijven, niets repareren</td><td>?</td></tr></tbody></table>
+  <details><summary>Antwoord</summary><p><strong>planner</strong>: <code>read, search, edit</code>. Edit is nodig om het planbestand te schrijven. De beperking tot <code>docs/plannen/</code> staat alleen in de instructies. Geen tool en geen hook in deze repo dwingt hem af: je controleert hem bij de review van de plan-PR. <strong>implementer</strong>: <code>read, search, edit, execute</code>. <strong>reviewer</strong>: <code>read, search</code>. <strong>incident-onderzoeker</strong>: <code>read, search, edit, execute</code>. Execute is nodig om te reproduceren, edit alleen voor het rapport.</p><p>Valt je op dat "alleen in <code>docs/plannen/</code> schrijven" niet in de tool-lijst past? Precies: <code>edit</code> is alles of niets. Een padbeperking moet je afdwingen met hooks of reviews. Dat is een examenvraag waard.</p></details>
+  <p><strong>Maak de vier agents in vier stappen.</strong> Een custom agent is een Markdown-bestand in <code>.github/agents/</code>. Bovenaan staat de frontmatter met naam, beschrijving en tools; daaronder staat de instructie in gewone tekst. Je maakt er één zelf, zodat je ziet hoe zo’n bestand in elkaar zit. De andere drie laat je Copilot maken naar dat voorbeeld.</p>
+  <p><strong>a. Maak de reviewer zelf.</strong> Maak het bestand <code>.github/agents/reviewer.agent.md</code> en neem het voorbeeld hieronder over. Kijk wat elk deel doet: <code>name</code> is de naam in de keuzelijst, <code>description</code> vertelt Copilot en je collega’s waarvoor de agent is, en <code>tools</code> bepaalt wat hij kán. De reviewer krijgt alleen <code>read</code> en <code>search</code>: hij geeft bevindingen, maar kan niets wijzigen.</p>
+  <div class="box"><div class="lbl"><span>.github/agents/reviewer.agent.md (voorbeeld)</span><button class="cp" type="button">Kopieer</button></div><pre>---
+name: reviewer
+description: Reviewt wijzigingen op correctheid, tests en scope ten opzichte van het issue en het plan. Schrijft niets, geeft alleen bevindingen.
+tools: [&quot;read&quot;, &quot;search&quot;]
+---
+
+Je bent de reviewer van het team Veilig Verzekerd. Je hebt bewust geen schrijfrechten.
+
+Controleer de wijzigingen op:
+1. Scope: doet de wijziging wat het issue en het plan vragen, en niet meer?
+2. Correctheid: kloppen de berekeningen en grenswaarden?
+3. Tests: is elk acceptatiecriterium gedekt? Falen de tests zonder de fix?
+4. Conventies: volgt de code de repository- en padinstructies?
+
+Geef een tabel: Ernst | Bestand:regel | Bevinding | Voorstel, en een oordeel: Goedkeuren, Aanpassen of Afwijzen.</pre></div>
+  <p><strong>b. Laat Copilot de andere drie maken.</strong> Open Copilot Chat, kies <em>Agent</em> en plak de prompt hieronder. De prompt gebruikt <code>reviewer.agent.md</code> als voorbeeld; daarom maak je die eerst. Lees daarna elk nieuw bestand en vergelijk de <code>tools</code>-lijst met je antwoord hierboven. Klopt hij niet, pas hem dan zelf aan: welke tools een agent krijgt, is precies waar deze opdracht over gaat.</p>
+  <div class="box prompt"><div class="lbl"><span>Prompt in Copilot Chat (Agent)</span><button class="cp" type="button">Kopieer</button></div><pre>Maak in .github/agents/ drie custom agents in hetzelfde formaat als reviewer.agent.md:
+- planner (tools: read, search, edit): schrijft alleen docs/plannen/&lt;issuenummer&gt;-plan.md met de kopjes Doel, Analyse, Stappen, Tests, Buiten scope, Risico&#x27;s en open vragen. Wijzigt nooit code.
+- implementer (tools: read, search, edit, execute): voert een goedgekeurd plan uit, schrijft eerst falende tests, stopt als er geen plan is, wijzigt alleen src/, test/ en docs/.
+- incident-onderzoeker (tools: read, search, edit, execute): reproduceert een incident, schrijft docs/incidenten/&lt;nummer&gt;.md en lost niets op.</pre></div>
+  <p>Weigert Copilot omdat <code>.github/agents/</code> volgens je instructies verboden terrein is? Dan mist de uitzondering uit stap 1. Vul die aan in <code>copilot-instructions.md</code>, of kopieer de agents uit de referentie.</p>
+  <p><strong>Liever niet zelf maken?</strong> Haal alle vier de agents uit de referentie: <code>git checkout origin/oplossing -- .github/agents/planner.agent.md .github/agents/implementer.agent.md .github/agents/reviewer.agent.md .github/agents/incident-onderzoeker.agent.md</code>. Lees ze dan wel door, want je werkt er de rest van de week mee.</p>
+  <p><strong>c. Commit en push naar <code>main</code>.</strong> Agents verschijnen pas in de keuzelijst op github.com als ze op de standaardbranch staan.</p>
+  <p><strong>d. Controleer of ze klaarstaan.</strong> Open in VS Code de agentkeuzelijst onder het invoerveld van Copilot Chat: daar staan nu planner, implementer, reviewer en incident-onderzoeker. Op github.com kies je ze bij het toewijzen van een issue aan Copilot; dat doe je in opdracht 6. Je gebruikt de planner en de implementer in lab 3, de reviewer vanaf lab 3 en de incident-onderzoeker in lab 7.</p>
+</section>
+<section class="step" id="stap-4">
+  <header><div class="num">4</div><h2>Een skill: bug reproduceren</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>In de repository-instructies staat dat een bug begint met een falende test. De skill legt vast <em>hoe</em> je dat doet, stap voor stap, zonder dat die uitleg bij elke taak meegaat. De agent laadt een skill alleen als de <code>description</code> bij de taak past, dus die zin bepaalt of de werkwijze wordt gebruikt. De falende test bewijst dat de bug bestaat en daarna dat de fix werkt, zoals de succescriteria uit lab 1 vragen. Onder ‘Reproductie’ in de PR ziet de reviewer dat bewijs meteen.</p></details>
+  <p>Een skill is een werkwijze die de agent zelf oppakt als de <code>description</code> bij de taak past. <code>name</code> en <code>description</code> zijn verplicht. Skills worden geladen door de cloud agent, Copilot CLI, Copilot code review en agent mode in VS Code.</p>
+  <div class="box"><div class="lbl"><span>.github/skills/bug-reproduceren/SKILL.md</span><button class="cp" type="button">Kopieer</button></div><pre>---
+name: bug-reproduceren
+description: Reproduceert een bug in de declaratiedesk met een falende node:test-test voordat er iets wordt gerepareerd. Gebruik dit bij elk issue met het label bug of incident, en altijd als een melding vaag is.
+---
+
+# Bug reproduceren met een falende test
+
+1. Haal uit de melding de concrete invoer en het verwachte resultaat. Staat het verwachte resultaat er niet in, leid het af uit src/vergoeding/tarieven.js en schrijf je aanname op.
+2. Gebruik het bestaande testbestand voor die module in test/.
+3. Schrijf één test per voorbeeld, met de grenswaarden erbij.
+4. Draai npm test en bevestig dat de nieuwe test faalt om de juiste reden.
+5. Zet de uitvoer van de falende test in de PR-beschrijving onder &quot;Reproductie&quot;.
+6. Pas pas daarna de code aan, als je taak dat toestaat.</pre></div>
+  <p>Commit en push naar <code>main</code>.</p>
+</section>
+<section class="step" id="stap-5">
+  <header><div class="num">5</div><h2>Setup steps: de omgeving van de cloud agent</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>De cloud agent begint elke taak in een nieuwe omgeving op GitHub Actions. Zonder setup steps moet hij zelf uitzoeken wat er geïnstalleerd moet worden, en dat kost tijd of gaat mis. Met vaste stappen staat de juiste Node-versie klaar, en ook <code>jq</code> voor de hooks uit lab 6. De rooktest geeft de agent een groene basis: faalt er daarna iets, dan komt dat door zijn eigen wijziging. En met <code>contents: read</code> krijgt de voorbereidingsjob niet meer rechten dan hij nodig heeft.</p></details>
+  <p>De cloud agent werkt in een eigen omgeving op GitHub Actions. Met setup steps zorg je dat de juiste tools klaarstaan voordat hij begint.</p>
+  <div class="box"><div class="lbl"><span>.github/workflows/copilot-setup-steps.yml</span><button class="cp" type="button">Kopieer</button></div><pre>name: &quot;Copilot Setup Steps&quot;
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  # De job MOET copilot-setup-steps heten, anders pikt Copilot hem niet op.
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: jq controleren (nodig voor de hooks in lab 6)
+        run: jq --version
+      - name: Rooktest, zodat de agent met een groene basis begint
+        run: npm run check</pre></div>
+  <p>Commit en push naar <code>main</code>. Door de <code>push</code>-trigger draait de workflow meteen: controleer onder <strong>Actions</strong> dat hij groen is.</p>
+  <div class="note"><strong>Examenfeiten setup steps</strong> De jobnaam moet exact <code>copilot-setup-steps</code> zijn. Alleen <code>steps</code>, <code>permissions</code>, <code>runs-on</code>, <code>services</code>, <code>snapshot</code> en <code>timeout-minutes</code> hebben effect; andere sleutels worden genegeerd. <code>timeout-minutes</code> is maximaal 59. Het bestand werkt alleen vanaf de standaardbranch. Faalt een stap, dan slaat Copilot de rest over en begint hij met de omgeving zoals die op dat moment is. Setup steps zijn iets anders dan een workflow die zelf <code>copilot -p</code> aanroept (lab 5).</div>
+</section>
+<section class="step" id="stap-6">
+  <header><div class="num">6</div><h2>Eerste taak voor de cloud agent: BUG-101</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Nu komen alle onderdelen van dit lab samen. Je laat de standaardagent staan, zodat je ziet of instructies, padinstructies en skill vanzelf hun werk doen. De sessielog laat zien wat de agent las en deed, niet alleen het eindresultaat. Dat is het bewijs waarmee je in lab 4 de PR beoordeelt. Ook het goedkeuren van de workflows hoort bij menselijke controle: code van een agent draait pas in CI als een mens dat toestaat.</p></details>
+  <ol><li>Controleer op github.com dat je instructies, agents en skill op <code>main</code> staan. Wat niet gepusht is, ziet de cloud agent niet.</li> <li>Open je issue <strong>[agent] BUG-101 …</strong> uit lab 1.</li> <li>Klik bij <strong>Assignees</strong> op <strong>Copilot</strong>. Laat de agent op de standaardwaarde staan (geen custom agent): we kijken eerst of instructies en skill vanzelf werken. Geef eventueel als extra prompt: <em>"Gebruik de skill bug-reproduceren."</em></li> <li>Copilot reageert met 👀 en opent een draft-PR. Klik in de PR op <strong>View session</strong> en volg live wat hij doet.</li> <li>Draaien de checks niet? Dat is geen fout: workflows op pushes van Copilot moeten eerst worden goedgekeurd. Klik op <strong>Approve and run workflows</strong>.</li></ol>
+  <p>Laat de PR open staan. Je beoordeelt hem in lab 4.</p>
+  <div class="note"><strong>Kijk in de sessielog naar</strong>: leest hij <code>copilot-instructions.md</code>? Laadt hij de skill? Schrijft hij eerst een falende test? Welke commando's voert hij uit? Noteer het: dit is je eerste bewijs.</div>
+</section>
+<section class="step" id="verdieping">
+  <header><div class="num">V</div><h2>Verdieping: MCP voor de cloud agent, en het beleid erachter</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Met MCP reikt een agent verder dan de repo, bijvoorbeeld naar workitems of documentatie. Dat maakt hem nuttiger, maar elke server is ook extra toegang tot data en systemen. Daarom kies je per server welke tools mogen, staan tokens in aparte geheimen en bepaalt de organisatie met een policy welke servers zijn toegestaan. Bij jullie staat MCP nog uit, dus je oefent hier vooral de afweging: welke server levert het meeste op, en met welke tools houd je het risico klein. Die afweging heb je nodig in het gesprek met je beheerder, en het examen vraagt naar dezelfde configuratiedetails.</p></details>
+  <p>MCP-servers geven een agent extra tools en data, zoals Azure DevOps, Jira of een documentatiebron. Voor de cloud agent stel je ze in via <strong>Settings › Copilot › MCP servers</strong> in de repo, als JSON:</p>
+  <div class="box"><div class="lbl"><span>MCP-configuratie (repo-instellingen)</span><button class="cp" type="button">Kopieer</button></div><pre>{
+  &quot;mcpServers&quot;: {
+    &quot;docs&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;https://voorbeeld.example/mcp&quot;,
+      &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer $COPILOT_MCP_DOCS_TOKEN&quot; },
+      &quot;tools&quot;: [&quot;search_docs&quot;]
+    }
+  }
+}</pre></div>
+  <ul><li><code>type</code> en <code>tools</code> zijn verplicht. Lokaal proces: <code>local</code>/<code>stdio</code> met <code>command</code> en <code>args</code>. Op afstand: <code>http</code> (of het oudere <code>sse</code>) met <code>url</code>.</li> <li>Geheimen staan als <strong>Agents secrets</strong> en moeten beginnen met <code>COPILOT_MCP_</code>.</li> <li>De GitHub MCP-server staat standaard aan, met een token dat alleen deze repo mag lezen. Playwright MCP staat ook standaard aan.</li> <li>In de frontmatter van een custom agent heet het <code>mcp-servers</code> (YAML). In JSON-configuratie heet het <code>mcpServers</code>.</li></ul>
+  <div class="note"><strong>MCP is bij jullie nog niet vrijgegeven</strong> Dat is precies waar de organisatie-instellingen voor zijn. Met de policy <strong>MCP servers in Copilot</strong> zet de beheerder MCP aan of uit, en met een allowlist bepaalt hij welke servers mogen. Op enterpriseniveau kan dat de organisatie overrulen. Bespreek in je duo: welke ene MCP-server zou voor jullie case het meeste opleveren (bijvoorbeeld Azure DevOps-workitems alleen lezen), welke tools daarvan zijn echt nodig, en welk risico dek je af met <code>tools: [...]</code> in plaats van <code>"*"</code>?</div>
+  <p>Zelf proberen? In het <a href="lab-mcp.html">bonuslab MCP in de praktijk</a> werk je met een Skills4-IT-account en fictieve data, buiten je werkomgeving.</p>
+</section>
+<section class="lesson" id="examen">
+  <h2>Examencheck: Examenvallen domein 2</h2>
+  <p class="small"><code>search</code> is zoeken in de repo, niet op internet. <code>agent</code> is nodig om een andere custom agent aan te roepen. Alleen <code>description</code> is verplicht. <code>mcp-servers</code> (YAML in de agent) ≠ <code>mcpServers</code> (JSON). Een firewall-allowlist regelt netwerkverkeer; een MCP-allowlist regelt welke MCP-servers mogen.</p>
+</section>
+<section class="step" id="test-jezelf">
+  <header><div class="num">E</div><h2>Test jezelf</h2></header>
+  <details><summary>Een reviewagent moet code kunnen lezen en doorzoeken, maar niets wijzigen. Welke tools?</summary><code>tools: ["read", "search"]</code><p>. Laat je</p><code>tools</code><p>weg, dan krijgt hij juist álles.</p></details>
+  <details><summary>De setup steps-workflow draait, maar de cloud agent gebruikt hem niet. Twee mogelijke oorzaken?</summary><p>De job heet niet exact</p><code>copilot-setup-steps</code><p>, of het bestand staat nog niet op de standaardbranch.</p></details>
+  <details><summary>Een MCP-server heeft een top-level <code>url</code>. Kan het type <code>stdio</code> zijn?</summary><p>Nee.</p><code>stdio</code><p>/</p><code>local</code><p>start een lokaal proces met</p><code>command</code><p>en</p><code>args</code><p>. Bij een</p><code>url</code><p>hoort</p><code>http</code><p>, of</p><code>sse</code><p>bij een oudere server. Uitzondering: een lokale brug zoals</p><code>npx mcp-remote https://…</code><p>. Daar staat de URL in</p><code>args</code><p>en blijft het type</p><code>local</code><p>.</p></details>
+  <details><summary>Hoe heet het geheim voor een MCP-token van de cloud agent, en waar sla je het op?</summary><p>Als Agents secret (repo of organisatie), met een naam die begint met</p><code>COPILOT_MCP_</code><p>, bijvoorbeeld</p><code>COPILOT_MCP_JIRA_TOKEN</code><p>.</p></details>
+</section>
+<section class="step" id="problemen">
+  <header><div class="num">?</div><h2>Problemen oplossen</h2></header>
+  <table class="stack"><thead><tr><th>Symptoom</th><th>Oplossing</th></tr></thead><tbody><tr><td>Copilot weigert bestanden te maken in <code>.github/agents/</code></td><td>De uitzondering "tenzij de taak daar expliciet om vraagt" ontbreekt in <code>copilot-instructions.md</code>. Vul die aan, of haal de agents uit de referentie.</td></tr><tr><td>Agents staan niet in de keuzelijst op github.com</td><td>Ze staan nog niet op <code>main</code>. Commit en push, en ververs de issuepagina.</td></tr><tr><td>Setup steps-workflow wordt niet gebruikt</td><td>De job heet niet exact <code>copilot-setup-steps</code>, of het bestand staat niet op de standaardbranch.</td></tr><tr><td>Stap <code>jq --version</code> faalt</td><td>Controleer de logs onder Actions. Op de standaard Ubuntu-runner is jq normaal aanwezig; faalt het toch, meld het aan de trainer.</td></tr><tr><td>Checks op de PR van Copilot draaien niet</td><td>Workflows op pushes van Copilot moeten eerst worden goedgekeurd: klik op <strong>Approve and run workflows</strong>.</td></tr><tr><td><code>git show origin/oplossing:…</code> geeft een fout</td><td>De branch ontbreekt lokaal. Voer <code>git fetch origin oplossing</code> uit, of gebruik <code>template/oplossing</code>.</td></tr></tbody></table>
+</section>
+<section class="step" id="trainer">
+  <header><div class="num">T</div><h2>Trainersnotities</h2></header>
+  <details><summary>Tijdsindeling (90 minuten)</summary><table class="stack"><thead><tr><th>Onderdeel</th><th>Minuten</th></tr></thead><tbody><tr><td>Kern: welk bestand doet wat, tools</td><td>10</td></tr><tr><td>1 Repository-instructies</td><td>12</td></tr><tr><td>2 Padinstructies</td><td>8</td></tr><tr><td>3 Vier agents</td><td>20</td></tr><tr><td>4 Skill</td><td>8</td></tr><tr><td>5 Setup steps</td><td>10</td></tr><tr><td>6 Cloud agent op BUG-101</td><td>15</td></tr><tr><td>Examencheck</td><td>7</td></tr></tbody></table><p>De MCP-verdieping is voor snelle cursisten of als discussie aan het eind. Bij tijdgebrek: agents uit de referentie laten halen in opdracht 3.</p></details><details><summary>Bekende valkuilen</summary><ul><li>Cursisten pushen niet en wijzen BUG-101 toe; de cloud agent ziet dan geen instructies. Laat iedereen eerst <code>main</code> op github.com controleren.</li><li>De sessie van de cloud agent kan enkele minuten duren. Start opdracht 6 niet aan het eind van een blok.</li><li>De discussie over <code>edit</code> zonder padbeperking is de brug naar lab 6. Noteer de antwoorden van de groep.</li></ul></details>
+</section>
+<p class="next">Volgende: <a href="lab-3.html">Lab 3: plan, state en sessies →</a></p>
+</main>
+<script>
+{
+  for (const b of document.querySelectorAll('.cp')) {
+    b.addEventListener('click', async () => {
+      const t = b.closest('.box').querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Gekopieerd'; }
+      catch (e) { b.textContent = 'Selecteer en kopieer'; }
+      setTimeout(() => { b.textContent = 'Kopieer'; }, 1800);
+    });
+  }
+}
+</script>
+</body>
+</html>

@@ -53,7 +53,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
 <header class="wrap hero">
   <p class="kicker">Module 1 — Architecture &amp; SDLC</p>
   <h1>Mini-lab 1: bouw je eerste custom agent</h1>
-  <div class="meta"><span>10–15 minuten</span><span>Custom Agents</span><span>Separation of concerns</span></div>
+  <div class="meta"><span>15 minuten</span><span>Custom Agents</span><span>Separation of concerns</span></div>
   <p class="goal"><strong>Doel:</strong> ervaar het verschil tussen een generieke coding agent en een gespecialiseerde agent die alleen mag zoeken en lezen.</p>
   <div class="flow" role="img" aria-label="Stroom: opdracht gaat naar de Researcher agent met alleen search en read, die levert een analyse, zonder codewijzigingen">
     <svg viewBox="0 0 800 120">
@@ -67,7 +67,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
   </div>
 </header>
 <div class="tocbar"><nav class="wrap toc scroll" aria-label="Stappen">
-  <a href="#vooraf">Vooraf</a><a href="#stap-1">1 Agentbestand</a><a href="#stap-2">2 Selecteer</a><a href="#stap-3">3 Analyse</a><a href="#stap-4">4 Controleer</a><a href="#stap-5">5 Vergelijk</a><a href="#stap-6">6 Test de grens</a><a href="#problemen">Problemen</a><a href="docs/Trainersnotities.md#mini-lab-1-custom-agent">Trainer</a>
+  <a href="#vooraf">Vooraf</a><a href="#stap-1">1 Agentbestand</a><a href="#stap-2">2 Selecteer</a><a href="#stap-3">3 Analyse</a><a href="#stap-4">4 Controleer</a><a href="#stap-5">5 Vergelijk</a><a href="#stap-6">6 Test de grens</a><a href="#problemen">Problemen</a><a href="#klaar">Klaar?</a><a href="docs/Trainersnotities.md#mini-lab-1-custom-agent">Trainer</a>
 </nav></div>
 
 <style>
@@ -192,8 +192,9 @@ tools: ['search', 'read']
   </table>
   <p>Vul de rechterkolom zelf in. Draai daarna de wijzigingen terug:</p>
   <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git restore .
+git clean -nd
 git clean -fd</pre></div>
-  <div class="note"><code>git clean -fd</code> verwijdert ook nieuwe, nog niet gecommitte bestanden. Voer het alleen uit op je lab-branch.</div>
+  <div class="note"><code>git clean -nd</code> is de proefrun. Ga alleen door met <code>git clean -fd</code> als de lijst uitsluitend door deze labstap gemaakte bestanden bevat. Gebruik geen <code>-x</code>; dat verwijdert ook genegeerde bestanden.</div>
 </section>
 
 <section class="step" id="stap-6">
@@ -223,6 +224,16 @@ git clean -fd</pre></div>
   </table>
 </section>
 
+<section class="step" id="klaar">
+  <header><div class="num">✓</div><h2>Klaar wanneer</h2></header>
+  <ul class="ok">
+    <li>De Researcher verschijnt in de Agent-keuzelijst en gebruikt alleen zoek-/leestools.</li>
+    <li>De analyse bevat relevante bestanden, patronen, risico’s en aanbevelingen.</li>
+    <li>De Researcher laat de werkmap ongewijzigd; de standaard Agent laat wél wijzigingsgedrag zien.</li>
+    <li>Je kunt uitleggen waarom de toollijst een harde grens is en de tekst een afspraak.</li>
+  </ul>
+  <p>Vergelijk je uitkomst met <a href="docs/Eindcheck.md">de eindcheck van de reeks</a>.</p>
+</section>
 </main>
 
 <script>

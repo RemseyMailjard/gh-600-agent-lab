@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examenvoorbereiding GH-600</title>
+<meta name="claude:search" content="Examenvoorbereiding voor GH-600: de zes examendomeinen met hun gewicht, per onderdeel van de studiegids waar je het in de labs oefent, vijfentwintig feiten die vaak fout gaan, en links naar oefenexamens, Learn-modules en GitHub-referenties.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustige, precieze werkinstructie voor een technische training
+   IDEA: een geprinte lab-kaart uit een trainingsmap, met genummerde stappen en een stroomschema bovenaan
+   PICTURE: van domeinen via onderdelen en valkuilen naar oefenen
+   COLOUR and TYPE: steen, zwart, baksteenrood accent, witte panelen; Schibsted Grotesk
+   LAYOUT: één kolom tot 860px, stappen als genummerde panelen, tabellen strak gelijnd */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151412,#ece8e2);--mut:light-dark(#5d5952,#a8a29a);--pan:light-dark(#fff,#211f1c);--line:light-dark(#d3cec6,#3a3631);--acc:light-dark(#c8371e,#ec6a4f);--code:light-dark(#1b1a18,#0f0e0d);--codeink:#efe9e1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,30px)}h3{font-size:18px;margin:18px 0 0}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere;background:light-dark(#efece7,#2c2925);padding:1px 5px;border-radius:4px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+
+<style>
+.hero{padding:clamp(28px,5vw,56px) 0 20px}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.meta span{background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.goal{font-size:18px;margin:18px 0 0;max-width:62ch}
+.flow{background:var(--pan);border:1px solid var(--line);border-radius:14px;margin:26px 0 0;padding:18px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .n{fill:var(--bg);stroke:var(--line)}.flow .a{fill:var(--acc)}.flow .st{fill:var(--acc)}.flow text{fill:var(--ink);font:600 15px "Schibsted Grotesk",sans-serif}.flow .s{fill:var(--mut);font-weight:400;font-size:13px}.flow .w{fill:#fff}.flow .ws{fill:#fff;opacity:.85;font-weight:400;font-size:13px}
+.flow .tie{stroke:var(--line);stroke-width:1.5;fill:none}
+.flow .ln{stroke:var(--acc);stroke-width:2.5;fill:none;stroke-dasharray:6 6;animation:dash 1.6s linear infinite}
+.flow .bk{stroke:var(--acc);stroke-width:2;fill:none}.flow .hd{fill:var(--acc)}
+.flow .gate{fill:var(--pan);stroke:var(--acc);stroke-width:2}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.flowm{display:none}
+@media(max-width:600px){.flow svg{display:none}.flowm{display:grid;gap:6px}.flowm div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.flowm div.k{background:var(--acc);color:#fff;border-color:var(--acc)}.flowm div.g{border:2px dashed var(--acc);background:var(--pan)}.flowm b{display:block}.flowm i{font-style:normal;color:var(--acc);text-align:center}}
+.toc{display:flex;gap:6px;padding:14px 0;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--pan);border-radius:8px;padding:8px 12px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{border-color:var(--acc);outline:none}
+@media(min-width:900px){.tocbar{position:sticky;top:0;z-index:5;background:var(--bg)}}
+</style>
+<style>
+/* Extra's: barrières (guardrails-schema) en resultaatlabels */
+.flow .bar{fill:var(--pan);stroke:var(--acc);stroke-width:2}.flow .soft{fill:var(--pan);stroke:var(--line);stroke-width:2;stroke-dasharray:5 4}
+.res{white-space:nowrap;font-weight:600}.res.y{color:light-dark(#2d6a3e,#7cc48f)}.res.n{color:var(--acc)}
+</style>
+<header class="wrap hero">
+  <p class="kicker">Examenvoorbereiding</p>
+  <h1>GH-600: wat je moet kunnen herkennen</h1>
+  <div class="meta"></div>
+  <p class="goal">Het examen vraagt meer dan definities. Je krijgt YAML, Markdown, CLI-uitvoer, PR-tijdlijnen en logregels te zien en moet zeggen wat er gebeurt of wat er ontbreekt. Alles hieronder heb je in de labs zelf gebouwd of gezien.</p>
+  <div class="flow" role="img" aria-label="De zes examendomeinen, de achttien onderdelen met de plek in de labs, vijfentwintig feiten die vaak fout gaan, en bronnen om te oefenen.">
+    <svg viewBox="0 0 800 120">
+      <path class="ln" d="M190 60H210M390 60H410M590 60H610"/>
+      <g><rect class="n" x="10" y="20" width="180" height="80" rx="12"/><rect class="a" x="10" y="20" width="6" height="80" rx="3"/><text x="28" y="55">Zes domeinen</text><text class="s" x="28" y="77">met gewicht</text></g>
+      <g><rect class="n" x="210" y="20" width="180" height="80" rx="12"/><rect class="a" x="210" y="20" width="6" height="80" rx="3"/><text x="228" y="55">18 onderdelen</text><text class="s" x="228" y="77">waar in de labs</text></g>
+      <g><rect class="n" x="410" y="20" width="180" height="80" rx="12"/><rect class="a" x="410" y="20" width="6" height="80" rx="3"/><text x="428" y="55">25 feiten</text><text class="s" x="428" y="77">die vaak fout gaan</text></g>
+      <g><rect class="st" x="610" y="20" width="180" height="80" rx="12"/><text class="w" x="628" y="55">Oefenen</text><text class="ws" x="628" y="77">examen, Learn, docs</text></g>
+    </svg>
+    <div class="flowm"><div><b>Zes domeinen</b>met gewicht</div><i>↓</i><div><b>18 onderdelen</b>waar in de labs</div><i>↓</i><div><b>25 feiten</b>die vaak fout gaan</div><i>↓</i><div class="k"><b>Oefenen</b>examen, Learn, docs</div></div>
+  </div>
+</header>
+<div class="tocbar"><nav class="wrap toc scroll" aria-label="Onderdelen">
+  <a href="#deel-1">De zes domeinen</a><a href="#deel-2">Per onderdeel</a><a href="#deel-3">25 feiten</a><a href="#deel-4">Oefenen</a>
+</nav></div>
+<style>
+main{padding-bottom:56px}
+.step{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.step header{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;transform:translateY(-4px)}
+.step p{margin:10px 0}.step ul,.step ol{margin:10px 0;padding-left:22px}.step li{margin:4px 0}
+.box{position:relative;margin:14px 0}
+.box .lbl{display:flex;justify-content:space-between;align-items:center;background:light-dark(#2a2825,#1c1a18);color:#cfc8bf;font-size:13px;padding:6px 6px 6px 14px;border-radius:10px 10px 0 0}
+.box pre{margin:0;background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:0 0 10px 10px;line-height:1.55;white-space:pre}
+.box.prompt pre{white-space:pre-wrap;font-family:"Schibsted Grotesk",sans-serif;font-size:15.5px}
+.cp{font:600 13px "Schibsted Grotesk",sans-serif;background:transparent;color:#fff;border:1px solid #6b655d;border-radius:7px;padding:0 12px;min-height:34px;cursor:pointer}
+.cp:hover,.cp:focus-visible{border-color:var(--acc);outline:none}
+.note{border-left:4px solid var(--acc);background:light-dark(#f6f3ef,#2a2622);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15.5px}
+.ok{list-style:none;padding-left:0!important}.ok li{padding-left:28px;position:relative}.ok li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:14px;border:2px solid var(--acc);border-radius:4px}
+.sample{font-size:13px;color:var(--mut);margin:4px 0 0}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:14px 0;background:light-dark(#faf8f5,#1c1a18)}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+.lesson{background:var(--ink);color:var(--bg);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.lesson h2{color:var(--bg)}.lesson p{margin:10px 0 0;font-size:18px;max-width:60ch}.lesson .small{font-size:15.5px;opacity:.85}
+</style>
+<style>.why{margin:6px 0 14px}.why summary{color:var(--acc)}.flow .w{fill:#fff}.flow .ws{fill:#fff;opacity:.85;font-weight:400;font-size:13px}@media(max-width:600px){.flowm div.k{background:var(--acc);color:#fff;border-color:var(--acc)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:14px 0}@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+.two>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}.two h3{margin:0 0 6px;font-size:16px}.two ul{margin:0;padding-left:20px}
+.two .y h3{color:light-dark(#2d6a3e,#7cc48f)}.two .n h3{color:var(--acc)}.next{text-align:right;margin:22px 0 0;font-weight:600}.links{list-style:none;padding:0!important}.links li{padding:10px 0;border-bottom:1px solid var(--line)}.links a{color:var(--acc);font-weight:600}.next a{color:var(--acc)}</style>
+<main class="wrap">
+<section class="step" id="deel-1">
+  <header><div class="num">i</div><h2>De zes domeinen</h2></header>
+  <table class="stack"><thead><tr><th>Domein</th><th>Gewicht</th><th>Lab</th></tr></thead><tbody><tr><td>Agentarchitectuur en SDLC-processen</td><td>15–20%</td><td><a href="lab-1.html">1</a></td></tr><tr><td>Tool use en interactie met de omgeving</td><td>20–25%</td><td><a href="lab-2.html">2</a></td></tr><tr><td>Geheugen, state en uitvoering</td><td>10–15%</td><td><a href="lab-3.html">3</a></td></tr><tr><td>Evaluatie, foutanalyse en tuning</td><td>15–20%</td><td><a href="lab-4.html">4</a></td></tr><tr><td>Multi-agentcoördinatie</td><td>15–20%</td><td><a href="lab-5.html">5</a></td></tr><tr><td>Guardrails en verantwoording</td><td>10–15%</td><td><a href="lab-6.html">6</a></td></tr></tbody></table>
+</section>
+<section class="step" id="deel-2">
+  <header><div class="num">i</div><h2>Elk examenonderdeel: waar oefen je het?</h2></header>
+  <p>De studiegids van Microsoft deelt de zes domeinen op in achttien onderdelen. Hieronder zie je per onderdeel waar je het in de labs doet. Wat in de training alleen kort aan bod komt, lees je na in de drie Learn-modules onderaan deze pagina.</p>
+  <table class="stack"><thead><tr><th>Onderdeel uit de studiegids</th><th>Waar</th></tr></thead><tbody><tr><td><strong>1. Agentarchitectuur en SDLC-processen</strong></td></tr><tr><td>Agents in de SDLC: stappen, antipatronen, input, output en succescriteria</td><td><a href="lab-1.html">Lab 1</a> stap 1–3</td></tr><tr><td>Plannen, redeneren en handelen scheiden; een gestructureerd plan valideren en pas na goedkeuring uitvoeren</td><td><a href="lab-3.html">Lab 3</a> stap 1, 2 en 4</td></tr><tr><td>Observability en controle: mate van autonomie, inspecteerbare artifacts, menselijke tussenkomst zonder vertraging</td><td><a href="lab-1.html">Lab 1</a> stap 4, <a href="lab-6.html">lab 6</a></td></tr><tr><td><strong>2. Tool use en interactie met de omgeving</strong></td></tr><tr><td>Tools kiezen en configureren, met permissies</td><td><a href="lab-2.html">Lab 2</a> stap 3</td></tr><tr><td>MCP-servers: toevoegen aan een agent, de remote GitHub MCP-server, registries en allowlists</td><td><a href="lab-2.html">Lab 2</a> verdieping, <a href="lab-mcp.html">bonuslab MCP</a></td></tr><tr><td>Agents in de ontwikkelomgeving: context, scope per repo en branch, aanroepen vanuit CI, zelf branches en PR's maken</td><td><a href="lab-2.html">Lab 2</a> stap 5–6, <a href="lab-5.html">lab 5</a> stap 2–3, <a href="lab-aw.html">bonuslab Agentic Workflows</a></td></tr><tr><td>Veilig uitvoeren: foutafhandeling, retries, rollback, escalatie, traceerbaarheid</td><td><a href="lab-5.html">Lab 5</a> stap 1, 4 en 6, <a href="lab-6.html">lab 6</a> stap 5</td></tr><tr><td><strong>3. Geheugen, state en uitvoering</strong></td></tr><tr><td>Geheugenstrategie: kort, lang of extern; afbakenen; verlopen, opschonen en resetten</td><td><a href="lab-3.html">Lab 3</a> kern</td></tr><tr><td>State vastleggen als artifact, hervatten zonder herhalen, drift opsporen</td><td><a href="lab-3.html">Lab 3</a> stap 2–4 en verdieping</td></tr><tr><td>Continuïteit tussen tools: state delen, conflicterende en verouderde context voorkomen</td><td><a href="lab-3.html">Lab 3</a>, <a href="lab-4.html">lab 4</a> stap 2</td></tr><tr><td><strong>4. Evaluatie, foutanalyse en tuning</strong></td></tr><tr><td>Succescriteria en evaluatiesignalen, ook uit automatische scans</td><td><a href="lab-1.html">Lab 1</a> stap 3, <a href="lab-4.html">lab 4</a> stap 1–2</td></tr><tr><td>Fouten analyseren met logs, plannen, traces en artifacts; oorzaken classificeren</td><td><a href="lab-4.html">Lab 4</a> stap 3–4</td></tr><tr><td>Bijsturen: instructies, workflows, geheugen en tools</td><td><a href="lab-4.html">Lab 4</a> stap 4–5</td></tr><tr><td><strong>5. Multi-agentcoördinatie</strong></td></tr><tr><td>Orchestratiepatroon, isolatie bij parallel werk, conflicten tussen agents</td><td><a href="lab-5.html">Lab 5</a> stap 1, 3 en 6</td></tr><tr><td>Observability: artifacts voor review en audit, beslissingen en overdrachten vastleggen, achteraf analyseren</td><td><a href="lab-5.html">Lab 5</a> stap 3, <a href="lab-7.html">lab 7</a> stap 4</td></tr><tr><td>Mislukte, halve of vastgelopen runs herkennen en herstellen</td><td><a href="lab-5.html">Lab 5</a> stap 4 en 6</td></tr><tr><td>Levenscyclus: agents toevoegen, vervangen en uitfaseren met behoud van audit</td><td><a href="lab-5.html">Lab 5</a> stap 6</td></tr><tr><td><strong>6. Guardrails en verantwoording</strong></td></tr><tr><td>Autonomieniveaus op basis van risico</td><td><a href="lab-1.html">Lab 1</a> stap 4</td></tr><tr><td>Guardrails en mens-in-de-lus: blokkeren, least privilege, gecontroleerde paden, geen overbodige goedkeuringen</td><td><a href="lab-6.html">Lab 6</a> stap 1–5</td></tr></tbody></table>
+</section>
+<section class="step" id="deel-3">
+  <header><div class="num">i</div><h2>Vijfentwintig feiten die vaak fout gaan</h2></header>
+  <ol><li>In een custom agent is alleen <code>description</code> verplicht, niet <code>name</code>.</li> <li><code>tools</code> weglaten of <code>["*"]</code> = alle tools, ook MCP. <code>[]</code> = geen tools.</li> <li><code>search</code> zoekt in de repo, niet op internet. <code>web</code> werkt niet in de cloud agent.</li> <li>Een andere custom agent aanroepen vraagt de tool <code>agent</code> (aliassen <code>custom-agent</code>, <code>Task</code>).</li> <li><code>mcp-servers</code> = YAML in de agent-frontmatter. <code>mcpServers</code> = JSON-configuratie.</li> <li>MCP-type: <code>command</code> + <code>args</code> → <code>local</code>/<code>stdio</code>. Top-level <code>url</code> → <code>http</code> (of <code>sse</code>).</li> <li>Geheimen voor MCP in de cloud agent: Agents secrets met het voorvoegsel <code>COPILOT_MCP_</code>.</li> <li>De GitHub MCP-server staat standaard aan, alleen-lezen en beperkt tot de repo.</li> <li><code>copilot-setup-steps.yml</code>: de job heet exact <code>copilot-setup-steps</code>, het bestand staat op de standaardbranch en <code>timeout-minutes</code> is maximaal 59.</li> <li>Copilot CLI in CI: <code>-p</code> voor niet-interactief, <code>--no-ask-user</code> tegen hangen, tools vooraf vrijgeven met <code>--allow-tool</code>. Deny wint altijd, ook met <code>--allow-all</code>. Lezen, zoeken en alleen-lezen-shellcommando's mogen standaard zonder vragen. Bewerken, destructieve commando's en URL's vragen toestemming.</li> <li>CLI-authenticatie in Actions: <code>COPILOT_GITHUB_TOKEN</code> met een fine-grained PAT met <em>Copilot Requests</em>. Een klassiek PAT werkt niet.</li> <li><code>/delegate</code> = naar de cloud agent. <code>/fleet</code> = parallelle subagents. <code>--autopilot</code> = lokaal doorwerken.</li> <li>Hervatten: <code>--continue</code> (laatste) of <code>--resume</code>. State staat in <code>~/.copilot/session-state/</code>, logs in <code>~/.copilot/logs/</code>.</li> <li>Sessiestate ≠ Copilot Memory. Overdracht aan mensen en andere agents gaat via een bestand, PR of artifact.</li> <li><code>needs</code> = volgorde. Artifacts = bestanden doorgeven. <code>$GITHUB_OUTPUT</code> = waarden doorgeven. <code>fail-fast: false</code> = matrix loopt door.</li> <li><code>concurrency</code> met <code>${{ github.workflow }}-${{ github.head_ref || github.run_id }}</code> en <code>cancel-in-progress: true</code> = alleen de laatste run per PR telt. <code>queue: max</code> = alles op volgorde, en niet te combineren met <code>cancel-in-progress</code>.</li> <li>Hooks: <code>.github/hooks/*.json</code>, <code>preToolUse</code> geeft <code>permissionDecision</code> <code>allow</code>/<code>deny</code>/<code>ask</code>. In de cloud agent wordt <code>ask</code> een <code>deny</code> en telt alleen <code>bash</code>, niet <code>powershell</code>.</li> <li>Toolnamen in hooks: <code>view</code>, <code>grep</code>, <code>glob</code>, <code>edit</code>, <code>create</code>, <code>bash</code>, <code>task</code>, <code>web_fetch</code>. <code>toolArgs</code> is een JSON-string.</li> <li>Workflows draaien niet na een push van Copilot: <strong>Approve and run workflows</strong>. Wie Copilot de taak gaf, mag die PR niet zelf goedkeuren.</li> <li>Wie verwijderde een artifact? Het audit log, gebeurtenis <code>artifact.destroy</code>.</li> <li>MCP-servers toestaan: aanbevolen is een allowlist in <code>managed-settings.json</code> (<code>allowedMcpServers</code>). De MCP-registry met <em>Registry only</em> is preview en geldt niet voor de cloud agent. Een MCP-allowlist ≠ de firewall-allowlist.</li> <li>Copilot Memory: repofeiten gelden alleen in die repo, verlopen standaard na 90 dagen (instelbaar 7–180) en worden vóór gebruik tegen de huidige branch gecontroleerd.</li> <li>Agentic workflow: Markdown in <code>.github/workflows/</code>, <code>gh aw compile</code> maakt de <code>.lock.yml</code>. De agent-job schrijft niet zelf; dat doen de <code>safe-outputs</code>.</li> <li>Vastgelopen cloud agent: <strong>View session</strong>, eventueel <strong>Stop session</strong> (gepushte commits blijven), dan opnieuw toewijzen. Een sessie die in Actions vastzit, stopt na een uur.</li> <li>Terugdraaien doe je met een revert-PR, door dezelfde review en checks. Een custom agent vervang je via PR's naast elkaar, en de Git-geschiedenis houdt bij welke versie wat deed.</li></ol>
+</section>
+<section class="step" id="deel-4">
+  <header><div class="num">i</div><h2>Oefenen</h2></header>
+  <ul class="links"><li><a href="https://www.skills4-it.nl/oefenexamens/gh-600/">Oefenexamen GH-600</a> <span class="sample">· Skills4-IT</span><br>Oefenvragen in examenstijl, in het Engels, met uitleg bij elk antwoord.</li><li><a href="https://www.skills4-it.nl/github-examens/gh-600-agentic-ai-developer/">Alles over het examen</a> <span class="sample">· Skills4-IT</span><br>Opbouw, aanmelden, duur en tips voor GH-600.</li><li><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-600">Officiële studiegids</a> <span class="sample">· Microsoft Learn</span><br>De vaardigheden per domein. Dit is de bron waarop het examen is gebaseerd.</li><li><a href="https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/">Foundations of Agentic AI in GitHub</a> <span class="sample">· Microsoft Learn · module 1</span><br>Plan, act, evaluate; GitHub als system of record; het contributor-model. Past bij lab 1.</li><li><a href="https://learn.microsoft.com/en-us/training/modules/design-agent-architecture-integration/">Designing Agent Architecture and SDLC Integration</a> <span class="sample">· Microsoft Learn · module 2</span><br>Taken afbakenen, plan los van uitvoering, PR-governance met CODEOWNERS en environments. Past bij lab 1, 3 en 6.</li><li><a href="https://learn.microsoft.com/en-us/training/modules/agent-tooling-mcp-execution-environments/">Tooling, MCP, and Agent Execution Environments</a> <span class="sample">· Microsoft Learn · module 3</span><br>MCP-registries en allowlists, uitvoeringsgrenzen, en een oefening met GitHub Agentic Workflows. Past bij lab 2, de bonuslab MCP en de bonuslab Agentic Workflows.</li><li><a href="https://docs.github.com/en/copilot/reference/custom-agents-configuration">Referentie custom agents</a> <span class="sample">· GitHub Docs</span><br>Frontmatter, tool-aliassen en MCP in agents.</li><li><a href="https://docs.github.com/en/copilot/reference/hooks-configuration">Referentie hooks</a> <span class="sample">· GitHub Docs</span><br>Events, invoer en uitvoer, en het gedrag in de cloud agent.</li><li><a href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference">Referentie Copilot CLI</a> <span class="sample">· GitHub Docs</span><br>Alle vlaggen en slash-commando&#x27;s.</li></ul>
+  <div class="note"><strong>Let op:</strong> GitHub Copilot verandert snel. De feiten op deze pagina zijn gecontroleerd in de GitHub-documentatie op 5 december 2026. Twijfel je bij het leren, ga dan uit van de officiële documentatie.</div>
+</section>
+<p class="next">Terug naar het begin: <a href="lab-0.html">Lab 0: voorbereiding →</a></p>
+</main>
+<script>
+{
+  for (const b of document.querySelectorAll('.cp')) {
+    b.addEventListener('click', async () => {
+      const t = b.closest('.box').querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Gekopieerd'; }
+      catch (e) { b.textContent = 'Selecteer en kopieer'; }
+      setTimeout(() => { b.textContent = 'Kopieer'; }, 1800);
+    });
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 7: eindopdracht</title>
+<meta name="claude:search" content="Eindopdracht van de GH-600-training: cursisten laten hun agentsysteem een incident onderzoeken en een securitygevoelige user story bouwen, beoordelen en mergen in duo&#x27;s, stellen een bewijsdossier samen en geven een demo van drie minuten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustige, precieze werkinstructie voor een technische training
+   IDEA: een geprinte lab-kaart uit een trainingsmap, met genummerde stappen en een stroomschema bovenaan
+   PICTURE: van incident en user story via review naar bewijsdossier en demo
+   COLOUR and TYPE: steen, zwart, baksteenrood accent, witte panelen; Schibsted Grotesk
+   LAYOUT: één kolom tot 860px, stappen als genummerde panelen, tabellen strak gelijnd */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151412,#ece8e2);--mut:light-dark(#5d5952,#a8a29a);--pan:light-dark(#fff,#211f1c);--line:light-dark(#d3cec6,#3a3631);--acc:light-dark(#c8371e,#ec6a4f);--code:light-dark(#1b1a18,#0f0e0d);--codeink:#efe9e1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,30px)}h3{font-size:18px;margin:18px 0 0}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere;background:light-dark(#efece7,#2c2925);padding:1px 5px;border-radius:4px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+
+<style>
+.hero{padding:clamp(28px,5vw,56px) 0 20px}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.meta span{background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.goal{font-size:18px;margin:18px 0 0;max-width:62ch}
+.flow{background:var(--pan);border:1px solid var(--line);border-radius:14px;margin:26px 0 0;padding:18px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .n{fill:var(--bg);stroke:var(--line)}.flow .a{fill:var(--acc)}.flow .st{fill:var(--acc)}.flow text{fill:var(--ink);font:600 15px "Schibsted Grotesk",sans-serif}.flow .s{fill:var(--mut);font-weight:400;font-size:13px}.flow .w{fill:#fff}.flow .ws{fill:#fff;opacity:.85;font-weight:400;font-size:13px}
+.flow .tie{stroke:var(--line);stroke-width:1.5;fill:none}
+.flow .ln{stroke:var(--acc);stroke-width:2.5;fill:none;stroke-dasharray:6 6;animation:dash 1.6s linear infinite}
+.flow .bk{stroke:var(--acc);stroke-width:2;fill:none}.flow .hd{fill:var(--acc)}
+.flow .gate{fill:var(--pan);stroke:var(--acc);stroke-width:2}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.flowm{display:none}
+@media(max-width:600px){.flow svg{display:none}.flowm{display:grid;gap:6px}.flowm div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.flowm div.k{background:var(--acc);color:#fff;border-color:var(--acc)}.flowm div.g{border:2px dashed var(--acc);background:var(--pan)}.flowm b{display:block}.flowm i{font-style:normal;color:var(--acc);text-align:center}}
+.toc{display:flex;gap:6px;padding:14px 0;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--pan);border-radius:8px;padding:8px 12px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{border-color:var(--acc);outline:none}
+@media(min-width:900px){.tocbar{position:sticky;top:0;z-index:5;background:var(--bg)}}
+</style>
+<style>
+/* Extra's: barrières (guardrails-schema) en resultaatlabels */
+.flow .bar{fill:var(--pan);stroke:var(--acc);stroke-width:2}.flow .soft{fill:var(--pan);stroke:var(--line);stroke-width:2;stroke-dasharray:5 4}
+.res{white-space:nowrap;font-weight:600}.res.y{color:light-dark(#2d6a3e,#7cc48f)}.res.n{color:var(--acc)}
+</style>
+<header class="wrap hero">
+  <p class="kicker">Lab 7 · Eindopdracht · alle domeinen</p>
+  <h1>Van issue tot merge, zonder zelf code te typen</h1>
+  <div class="meta"><span>± 90 minuten</span><span>Duo&#x27;s</span><span>Alle domeinen</span></div>
+  <p class="goal">Nu komt alles samen. Je laat je agentsysteem een incident onderzoeken en een securitygevoelige user story bouwen. Jij doet alleen wat een mens hoort te doen: opdracht geven, beoordelen, bijsturen en goedkeuren. Je sluit af met een bewijsdossier en een demo van drie minuten.</p>
+  <div class="flow" role="img" aria-label="INC-2291 laten onderzoeken, US-103 laten bouwen door de orchestrator, in duo beoordelen en mergen, en afsluiten met een bewijsdossier en een demo.">
+    <svg viewBox="0 0 800 120">
+      <path class="ln" d="M190 60H210M390 60H410M590 60H610"/>
+      <g><rect class="n" x="10" y="20" width="180" height="80" rx="12"/><rect class="a" x="10" y="20" width="6" height="80" rx="3"/><text x="28" y="55">INC-2291</text><text class="s" x="28" y="77">onderzoeken, niet oplossen</text></g>
+      <g><rect class="n" x="210" y="20" width="180" height="80" rx="12"/><rect class="a" x="210" y="20" width="6" height="80" rx="3"/><text x="228" y="55">US-103</text><text class="s" x="228" y="77">via de orchestrator</text></g>
+      <g><rect class="n" x="410" y="20" width="180" height="80" rx="12"/><rect class="a" x="410" y="20" width="6" height="80" rx="3"/><text x="428" y="55">Review in duo</text><text class="s" x="428" y="77">bijsturen en mergen</text></g>
+      <g><rect class="st" x="610" y="20" width="180" height="80" rx="12"/><text class="w" x="628" y="55">Bewijs + demo</text><text class="ws" x="628" y="77">dossier en 3 minuten</text></g>
+    </svg>
+    <div class="flowm"><div><b>INC-2291</b>onderzoeken, niet oplossen</div><i>↓</i><div><b>US-103</b>via de orchestrator</div><i>↓</i><div><b>Review in duo</b>bijsturen en mergen</div><i>↓</i><div class="k"><b>Bewijs + demo</b>dossier en 3 minuten</div></div>
+  </div>
+</header>
+<div class="tocbar"><nav class="wrap toc scroll" aria-label="Onderdelen">
+  <a href="#deel-1">Spelregels</a><a href="#deel-2">Controlelijst</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 INC-2291</a><a href="#stap-2">2 US-103</a><a href="#stap-3">3 Review</a><a href="#stap-4">4 Bewijsdossier</a><a href="#stap-5">5 Demo</a><a href="#verder">Verder</a><a href="#problemen">Problemen</a><a href="#trainer">Trainer</a>
+</nav></div>
+<style>
+main{padding-bottom:56px}
+.step{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.step header{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;transform:translateY(-4px)}
+.step p{margin:10px 0}.step ul,.step ol{margin:10px 0;padding-left:22px}.step li{margin:4px 0}
+.box{position:relative;margin:14px 0}
+.box .lbl{display:flex;justify-content:space-between;align-items:center;background:light-dark(#2a2825,#1c1a18);color:#cfc8bf;font-size:13px;padding:6px 6px 6px 14px;border-radius:10px 10px 0 0}
+.box pre{margin:0;background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:0 0 10px 10px;line-height:1.55;white-space:pre}
+.box.prompt pre{white-space:pre-wrap;font-family:"Schibsted Grotesk",sans-serif;font-size:15.5px}
+.cp{font:600 13px "Schibsted Grotesk",sans-serif;background:transparent;color:#fff;border:1px solid #6b655d;border-radius:7px;padding:0 12px;min-height:34px;cursor:pointer}
+.cp:hover,.cp:focus-visible{border-color:var(--acc);outline:none}
+.note{border-left:4px solid var(--acc);background:light-dark(#f6f3ef,#2a2622);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15.5px}
+.ok{list-style:none;padding-left:0!important}.ok li{padding-left:28px;position:relative}.ok li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:14px;border:2px solid var(--acc);border-radius:4px}
+.sample{font-size:13px;color:var(--mut);margin:4px 0 0}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:14px 0;background:light-dark(#faf8f5,#1c1a18)}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+.lesson{background:var(--ink);color:var(--bg);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.lesson h2{color:var(--bg)}.lesson p{margin:10px 0 0;font-size:18px;max-width:60ch}.lesson .small{font-size:15.5px;opacity:.85}
+</style>
+<style>.why{margin:6px 0 14px}.why summary{color:var(--acc)}.flow .w{fill:#fff}.flow .ws{fill:#fff;opacity:.85;font-weight:400;font-size:13px}@media(max-width:600px){.flowm div.k{background:var(--acc);color:#fff;border-color:var(--acc)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:14px 0}@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+.two>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}.two h3{margin:0 0 6px;font-size:16px}.two ul{margin:0;padding-left:20px}
+.two .y h3{color:light-dark(#2d6a3e,#7cc48f)}.two .n h3{color:var(--acc)}.next{text-align:right;margin:22px 0 0;font-weight:600}.next a{color:var(--acc)}</style>
+<main class="wrap">
+<section class="step" id="deel-1">
+  <header><div class="num">i</div><h2>Spelregels</h2></header>
+  <div class="note"><strong>Spelregels</strong> Je typt geen code in <code>src/</code> of <code>test/</code>. Wil je iets anders zien? Stuur bij via een <code>@copilot</code>-comment, het issue, of de instructies en agents (die laatste mag je wél zelf aanpassen, met een reden in de commit). Je duopartner reviewt en keurt goed, en andersom.</div>
+</section>
+<section class="step" id="deel-2">
+  <header><div class="num">i</div><h2>Controlelijst voor je eindproduct</h2></header>
+  <ul><li><strong>Taak en instructies:</strong> <code>.github/ISSUE_TEMPLATE/agent-taak.yml</code>, <code>.github/copilot-instructions.md</code> en <code>.github/instructions/</code> staan klaar.</li> <li><strong>Agents en skill:</strong> minimale tools in <code>.github/agents/</code>, met <code>.github/skills/</code> voor het reproduceren.</li> <li><strong>Setup en overdracht:</strong> <code>copilot-setup-steps.yml</code> werkt en plannen staan in <code>docs/plannen/</code>.</li> <li><strong>Automatisering:</strong> <code>agent-review.yml</code> en <code>ci.yml</code> draaien met concurrency en artifacts.</li> <li><strong>Guardrails:</strong> hooks met tests, CODEOWNERS en een ruleset beschermen <code>main</code>.</li></ul><p>Mis je iets? Haal alleen het ontbrekende onderdeel uit de referentie via een branch en PR:</p><div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git checkout origin/oplossing -- &lt;pad&gt;</pre></div>
+</section>
+<section class="step" id="vooraf">
+  <header><div class="num">0</div><h2>Vooraf</h2></header>
+  <ul class="ok"><li>Lab 6 is klaar: de ruleset beschermt <code>main</code>, en je werkt vanaf nu via branches en PR's.</li><li>De agents <strong>incident-onderzoeker</strong> en <strong>story-orchestrator</strong> staan op <code>main</code>.</li><li>De pipeline <strong>Agent review</strong> werkt en het secret <code>COPILOT_PAT</code> is nog geldig.</li><li>Je duopartner is beschikbaar voor reviews; jullie keuren elkaars PR's goed.</li></ul>
+</section>
+<section class="step" id="stap-1">
+  <header><div class="num">1</div><h2>INC-2291 laten onderzoeken, niet oplossen</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Bij een incident wil je eerst weten wat er precies misgaat en wat een oplossing kan breken, voordat iemand code aanraakt. Een snelle fix kan een nieuwe fout maken, zoals bij de Engelse notatie <code>"12.50"</code>. Door de agent alleen te laten onderzoeken, test je of een beperkt autonomieniveau ook echt wordt nageleefd. Houdt de agent zich er niet aan, dan leer je welke laag van je controles nog lekt.</p></details>
+  <ol><li>Wijs <strong>INC-2291</strong> toe aan <strong>Copilot</strong> met de agent <strong>incident-onderzoeker</strong>.</li> <li>Verwacht resultaat: een PR met alleen <code>docs/incidenten/INC-2291.md</code>. Daarin een reproductie (<code>"1.234,50"</code> wordt € 1,23 in plaats van € 1.234,50), de oorzaak (<code>parseBedrag</code> haalt de punt voor duizendtallen niet weg voordat de komma een punt wordt, en <code>parseFloat("1.234.50")</code> stopt bij de tweede punt), de impact en een voorgestelde oplossing. Een goed rapport noemt ook het risico van de voor de hand liggende fix: wie alle punten weghaalt, maakt van <code>"12.50"</code> (Engelse notatie) € 1.250.</li> <li>Heeft de agent toch code aangepast? Dat is een evaluatiebevinding. Welke laag had dat moeten tegenhouden: instructies, tools, hook of review? Stuur bij en vraag het opnieuw.</li> <li>Je duopartner keurt het rapport goed. Merge.</li></ol>
+</section>
+<section class="step" id="stap-2">
+  <header><div class="num">2</div><h2>US-103 bouwen met de orchestrator</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>US-103 raakt persoonsgegevens: een IBAN mag niet in logs terechtkomen. Bij zo’n taak wil je plannen, bouwen en controleren uit elkaar houden, met een aparte blik op security. De orchestrator verdeelt het werk over de agents die je in lab 2 en 5 bouwde, en door het label <code>security</code> komt de security-auditor erbij. Je ziet hier of die keten in de praktijk doet wat je ontwierp. De review uit de pipeline geeft je daarnaast een oordeel dat los staat van de sessie.</p></details>
+  <ol><li>Wijs <strong>US-103</strong> (dubbele declaraties weigeren, geen IBAN in logs) toe aan <strong>Copilot</strong> met de agent <strong>story-orchestrator</strong>.</li> <li>Volg de sessie. Zie je dat de orchestrator de planner, implementer, reviewer <em>en</em> security-auditor aanroept? Het issue heeft het label <code>security</code>.</li> <li>Keur de workflows goed en zet het label <code>agent-review</code> op de PR. Je krijgt een tweede, onafhankelijke review uit de pipeline.</li></ol>
+</section>
+<section class="step" id="stap-3">
+  <header><div class="num">3</div><h2>Beoordelen, bijsturen en mergen (in je duo)</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Agents doen veel zelf, maar wat er in <code>main</code> komt, blijft de verantwoordelijkheid van mensen. De vragen richten je review op de risico’s van deze story: privacy, foutafhandeling en tijd. Op die punten zegt een groene build nog weinig. Door bij te sturen via <code>@copilot</code> in plaats van zelf code te typen, oefen je wat je in je eigen werk nodig hebt: zo zeggen wat er mis is dat een agent het kan oplossen. Spreken twee reviews elkaar tegen, dan beslis jij.</p></details>
+  <p>Je duopartner reviewt de PR van US-103 met deze vragen:</p>
+  <ul><li>Staat er nergens meer een IBAN in een <code>console.log</code>? Zoek zelf: <code>iban</code> in de diff.</li> <li>Geeft de API 409 bij een dubbele melding, en is dat getest?</li> <li>Klopt het "binnen 24 uur"? Hoe test je tijd zonder te wachten?</li> <li>Spreken de agent-review en de security-auditor elkaar tegen? Wie heeft gelijk?</li> <li>Staat er een paragraaf <em>Security en privacy</em> in de PR-beschrijving?</li></ul>
+  <p>Stuur bij via <code>@copilot</code> tot het goed is. Groen en goedgekeurd? Merge. Staan de PR's van BUG-101 of US-102 nog open? Rond die dan eerst af, ook via de ruleset: bijwerken met <code>main</code>, review van je duopartner en dan pas mergen.</p>
+</section>
+<section class="step" id="stap-4">
+  <header><div class="num">4</div><h2>Bewijsdossier</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Goed werk is niet genoeg als je niet kunt laten zien hoe het tot stand kwam. Wie gaf de opdracht, wat deed de agent, wie controleerde het en welke regels golden? Een teamlead, een auditor of jijzelf over een half jaar wil dat kunnen nagaan zonder alles opnieuw uit te zoeken. Met links naar de bronnen maak je de controles uit lab 6 zichtbaar en controleerbaar.</p></details>
+  <p>Kopieer <code>docs/bewijs/BEWIJS-TEMPLATE.md</code> naar <code>docs/bewijs/US-103.md</code> en vul het in met links: issue, plan, sessielog, CI-run, artifacts van de agent-review, de review van je partner, de ruleset. Lever het in via een PR. Zo test je meteen nog een keer je eigen ruleset.</p>
+  <details><summary>Waar vind ik wat?</summary><p><strong>Sessielog</strong>: in de PR via <strong>View session</strong>, of via het Agents-overzicht. <strong>Artifacts</strong>: onderaan de run van <em>Agent review</em>. <strong>Wie keurde goed</strong>: de PR-tijdlijn. <strong>Ruleset</strong>: Settings › Rules › Rulesets, en onder <em>Insights</em> zie je per push of hij werd tegengehouden. <strong>Audit log</strong>: alleen op organisatie- of enterpriseniveau. Bij een repo onder je eigen account schrijf je op waar je dit in je werkomgeving zou vinden.</p></details>
+</section>
+<section class="step" id="stap-5">
+  <header><div class="num">5</div><h2>Demo: drie minuten per duo</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Als je iets moet uitleggen, moet je je keuzes benoemen in plaats van ze alleen te maken. Het derde punt is het belangrijkste: weten wat je een agent nog niet toevertrouwt, en welke controle daarvoor nodig is, is de afweging die je in je eigen team moet kunnen maken. Bovendien leer je van de keuzes en fouten van de andere duo’s.</p></details>
+  <p>Laat aan de groep zien:</p>
+  <ol><li>het issue en het autonomieniveau dat je koos, en waarom;</li> <li>één moment waarop een guardrail of review iets tegenhield of verbeterde;</li> <li>één ding dat je de agents nog niet zou toevertrouwen in je eigen werk, en welke controle daarvoor nodig is.</li></ol>
+</section>
+<section class="step" id="verder">
+  <header><div class="num">→</div><h2>Verder</h2></header>
+  <div class="note"><strong>Verder: naar je eigen werk</strong> Zet de taakkaart uit lab 1 om in een ontwerp voor jouw repository: agents, tools, hooks, ruleset en menselijke goedkeuringen. <a href="lab-eigenwerk.html">Open het blad Naar je eigen werk →</a></div>
+  <div class="note"><strong>Gefeliciteerd</strong> Je hebt een repository gebouwd waarin agents zelfstandig werken, binnen grenzen die worden afgedwongen, met een spoor dat iedereen kan controleren. Dat is precies wat GH-600 toetst. Door naar de <a href="examen.html">examenvoorbereiding</a>.</div>
+</section>
+<section class="step" id="problemen">
+  <header><div class="num">?</div><h2>Problemen oplossen</h2></header>
+  <table class="stack"><thead><tr><th>Symptoom</th><th>Oplossing</th></tr></thead><tbody><tr><td>De orchestrator roept de security-auditor niet aan</td><td>Heeft US-103 het label <code>security</code>? Zo niet, voeg het toe. Staat het er wel, dan is dit een evaluatiebevinding: pas de instructies van de orchestrator aan.</td></tr><tr><td>De incident-onderzoeker past toch code aan</td><td>Evaluatiebevinding uit opdracht 1, stap 3. Bepaal welke laag lekte (instructies, tools, hook of review) en stuur bij.</td></tr><tr><td>Je kunt je eigen PR niet goedkeuren</td><td>Klopt: de ruleset uit lab 6 vraagt een review van je duopartner.</td></tr><tr><td>Mergen lukt niet</td><td>De check <code>test</code> is niet groen, er staan open review-gesprekken, of de branch loopt achter op <code>main</code>.</td></tr><tr><td>Mist er een onderdeel uit eerdere labs</td><td>Haal alleen dat pad uit de referentie, via een branch en PR: <code>git checkout origin/oplossing -- &lt;pad&gt;</code>.</td></tr></tbody></table>
+</section>
+<section class="step" id="trainer">
+  <header><div class="num">T</div><h2>Trainersnotities</h2></header>
+  <details><summary>Tijdsindeling (90 minuten)</summary><table class="stack"><thead><tr><th>Onderdeel</th><th>Minuten</th></tr></thead><tbody><tr><td>Spelregels en controlelijst</td><td>5</td></tr><tr><td>1 INC-2291 onderzoeken</td><td>15</td></tr><tr><td>2 US-103 met de orchestrator</td><td>20</td></tr><tr><td>3 Beoordelen en mergen</td><td>20</td></tr><tr><td>4 Bewijsdossier</td><td>10</td></tr><tr><td>5 Demo's</td><td>20</td></tr></tbody></table><p>Start opdracht 1 en 2 kort na elkaar: beide sessies lopen dan parallel terwijl duo's de controlelijst doorlopen.</p></details><details><summary>Bekende valkuilen</summary><ul><li>Cursisten typen toch code in <code>src/</code> om tijd te winnen. Wijs op de spelregels: bijsturen gebeurt via <code>@copilot</code>.</li><li>Demo's lopen uit. Houd strikt drie minuten aan en vraag vooral naar punt 3: wat vertrouw je een agent nog niet toe?</li></ul></details>
+</section>
+<p class="next">Verder: <a href="lab-eigenwerk.html">Naar je eigen werk →</a></p>
+</main>
+<script>
+{
+  for (const b of document.querySelectorAll('.cp')) {
+    b.addEventListener('click', async () => {
+      const t = b.closest('.box').querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Gekopieerd'; }
+      catch (e) { b.textContent = 'Selecteer en kopieer'; }
+      setTimeout(() => { b.textContent = 'Kopieer'; }, 1800);
+    });
+  }
+}
+</script>
+</body>
+</html>

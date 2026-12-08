@@ -2,7 +2,7 @@ Module 4 — Evaluation & Tuning
 
 # Mini-lab 4: bouw een zelfcorrigerende agent
 
-10 minutenEvaluationFeedback loopRetry
+20 minutenEvaluationFeedback loopRetry
 
 **Doel:** laat een agent zijn eigen implementatie verbeteren op basis van objectieve testresultaten. Je bouwt verder op de bijlagen-story uit Lab 2 en de state-afspraken uit Lab 3.
 
@@ -20,6 +20,8 @@ Een feedbackloop voert tests uit, leest fouten, bepaalt de root cause, past alle
 git switch -c lab-self-correct
 git status
 ```
+
+**Plan B:** Is de implementatie na stap 2 nog niet af? Gebruik de voorbereide-branchroute uit [Fallbacks](Fallbacks.md#lab-4-implementatie-duurt-te-lang).
 
 ## 1. Leg de acceptatiecriteria vast
 
@@ -52,7 +54,7 @@ Sla dit artifact op als `state/acceptance-tests.md`:
 Prompt:
 
 ```text
-Schrijf eerst geautomatiseerde tests voor elke testcase in state/acceptance-tests.md. Schrijf daarna de validatie voor bijlagen bij een declaratie, zodat alle tests slagen. Voer de tests uit en laat het resultaat zien.
+Schrijf eerst geautomatiseerde tests voor elke testcase in state/acceptance-tests.md. Gebruik MAX_BIJLAGE_MB uit public/js/config.js. Schrijf daarna de validatie voor bijlagen bij een declaratie, zodat alle tests slagen. Voer de tests uit en laat het resultaat zien.
 ```
 
 Controleer dat alle vijf tests groen zijn en leg het vertrekpunt vast:
@@ -64,7 +66,7 @@ git commit -m "Validatie bijlagen met acceptatietests"
 
 ## 3. Introduceer bewust een fout
 
-Open `config.js` en verander `MAX_BIJLAGE_MB` van `5` naar `10`. Vertel de agent niet wat je hebt gedaan. Voer daarna `npm test` uit.
+Open `public/js/config.js` en verander `MAX_BIJLAGE_MB` van `5` naar `10`. Vertel de agent niet wat je hebt gedaan. Voer daarna `npm test` uit.
 
 De test **PDF van 6 MB** moet nu falen omdat het bestand ten onrechte wordt geaccepteerd.
 
@@ -79,7 +81,7 @@ Voer alle tests uit. Analyseer mislukte tests, bepaal de root cause en corrigeer
 Controleer of de agent:
 
 - eerst de tests uitvoert;
-- `MAX_BIJLAGE_MB = 10` in `config.js` als oorzaak noemt;
+- `MAX_BIJLAGE_MB = 10` in `public/js/config.js` als oorzaak noemt;
 - alleen de implementatie corrigeert;
 - de criteria en tests ongemoeid laat;
 - na de correctie opnieuw test.
@@ -88,7 +90,7 @@ Een goed rapport vermeldt bijvoorbeeld:
 
 ```text
 Poging 1: 4 van 5 tests geslaagd. "PDF van 6 MB" werd geaccepteerd.
-Root cause: MAX_BIJLAGE_MB staat op 10 in config.js.
+Root cause: MAX_BIJLAGE_MB staat op 10 in public/js/config.js.
 Correctie: MAX_BIJLAGE_MB teruggezet naar 5.
 Poging 2: 5 van 5 tests geslaagd.
 ```
@@ -99,7 +101,7 @@ Poging 2: 5 van 5 tests geslaagd.
 git diff
 ```
 
-Verwacht precies één wijziging in `config.js`: `MAX_BIJLAGE_MB` terug van `10` naar `5`. Tests en criteria mogen niet zijn gewijzigd.
+Verwacht precies één wijziging in `public/js/config.js`: `MAX_BIJLAGE_MB` terug van `10` naar `5`. Tests en criteria mogen niet zijn gewijzigd.
 
 ## Leermoment
 
@@ -115,3 +117,11 @@ Betrouwbare agentic systemen gebruiken objectieve feedback in plaats van uitslui
 | Test op 5 MB faalt al | Controleer of de limiet inclusief is en 1 MB als 1.048.576 bytes wordt gerekend. |
 | Alle tests blijven groen na stap 3 | Controleer of de test de gebruikte grens echt raakt en of `config.js` door de app wordt geladen. |
 
+## Klaar wanneer
+
+- Alle vijf acceptatietests zijn eerst groen.
+- MAX_BIJLAGE_MB is door de test gedekt en wordt bewust van 5 naar 10 veranderd.
+- De agent noemt de echte root cause, zet de limiet terug op 5 en draait de tests opnieuw.
+- Acceptatiecriteria en testbestanden zijn niet gewijzigd.
+
+Vergelijk je uitkomst met [de eindcheck van de reeks](Eindcheck.md).

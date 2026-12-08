@@ -2,7 +2,7 @@ Module 2 — Tools & Environment
 
 # Mini-lab 2: verbind je agent met Azure DevOps
 
-10–15 minutenMCPToolsAgent SkillsAuthorization
+20 minutenMCPToolsAgent SkillsAuthorization
 
 **Doel:** laat een agent zelfstandig een User Story ophalen, analyseren en vertalen naar technische requirements en acceptatiecriteria.
 
@@ -20,7 +20,7 @@ Module 2 — Tools & Environment
 
 **Requirements**& Acceptance Criteria
 
-[Vooraf](#vooraf)[1 User Story](#stap-1)[2 MCP-server](#stap-2)[3 Test](#stap-3)[4 Analyse](#stap-4)[5 Agent Skill](#stap-5)[6 Autorisatie](#stap-6)[Problemen](#problemen)[Trainer](Trainersnotities.md#mini-lab-2-azure-devops-mcp)
+[Vooraf](#vooraf)[1 User Story](#stap-1)[2 MCP-server](#stap-2)[3 Test](#stap-3)[4 Analyse](#stap-4)[5 Agent Skill](#stap-5)[6 Autorisatie](#stap-6)[Problemen](#problemen)[Klaar?](#klaar)[Trainer](Trainersnotities.md#mini-lab-2-azure-devops-mcp)
 
 0
 
@@ -30,6 +30,8 @@ Module 2 — Tools & Environment
 - Copilot Chat staat in **Agent**-modus (niet Ask of Edit). De Azure DevOps MCP-server werkt alleen in agent-modus.
 - Je cursistaccount in de Skills4-IT-tenant (Microsoft Entra ID) heeft toegang tot organisatie `skills4-it-training` en project `Declaratiedesk`.
 - Een lege map of je lab-repository geopend in VS Code.
+
+**Plan B:** gebruik bij een onbeschikbare MCP-verbinding de offline story en route uit [Fallbacks](Fallbacks.md#lab-2-azure-devops-of-mcp-niet-beschikbaar).
 
 1
 
@@ -222,3 +224,11 @@ Drie lagen bepalen samen wat de agent kan:
 
 T
 
+## Klaar wanneer
+
+- De User Story is via MCP opgehaald en elk technisch requirement is herleidbaar tot een criterium.
+- De herbruikbare skill levert dezelfde vaste opbouw in een nieuwe chat.
+- Schrijven faalt in read-only modus en is alleen mogelijk nadat tools én eigen rechten dat toestaan.
+- Onzekerheden en ontbrekende randgevallen zijn open vragen, geen verzonnen eisen.
+
+Vergelijk je uitkomst met [de eindcheck van de reeks](Eindcheck.md).

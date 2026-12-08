@@ -28,16 +28,19 @@ De gebruiker levert meestal: module, titel, duur, tags, doel, een paar stappen m
 | 0 | Vooraf | Checklist: omgeving, bestanden uit eerdere labs, rechten, en een eigen branch met `git status` |
 | 1…n | Stappen | Titel = werkwoord + onderwerp. Per stap: wat en waar, code- of promptblok, "Kijk mee"-vragen, "Verwacht resultaat", ingeklapt voorbeeld |
 | n+1 | Controleer | Objectief nagaan wat er gebeurde (`git status`, `git diff`, testen), plus één "Bespreek kort"-vraag die naar de eigen praktijk vertaalt |
+| ✓ | Klaar wanneer | Drie tot vijf toetsbare criteria met bestanden, tests, commando's of zichtbaar gedrag die moeten kloppen |
 | – | Leermoment | Donker blok met de kernzin van de gebruiker, optioneel één verduidelijkende zin |
 | H | Handmatige route | Alleen als een functie niet overal werkt: dezelfde uitkomst met handmatige stappen |
 | ? | Problemen oplossen | Tabel Symptoom / Oplossing, 4 tot 6 rijen met de echte valkuilen |
-| T | Trainersnotities | Ingeklapt: Voorbereiding, Tijdsindeling (optellend tot de duur, met plan B bij tijdgebrek), Bekende valkuilen en verdieping |
+| T | Trainersnotities | Niet in de cursistenhandout. Plaats voorbereiding, realistische tijdsindeling, valkuilen en verdieping per lab in `docs/Trainersnotities.md` |
 
 ## Schrijfregels
 
 - **Nederlands**, korte zinnen, actieve vorm, je-vorm naar de cursist. Engelse vaktermen mogen (pull request, hook, prompt) als ze in het vak gangbaar zijn.
 - **Behoud de inhoud van de gebruiker** letterlijk: prompts, codeblokken, het verwacht resultaat en het leermoment.
 - **Maak stappen controleerbaar.** Elke stap eindigt met iets wat de cursist kan zien: een bestand, een testresultaat, een melding.
+- **Maak de uitkomst meetbaar.** Sluit af met "Klaar wanneer" en benoem concrete bewijsstukken; vermijd alleen een gevoel of mondelinge bevestiging.
+- **Plan een fallback.** Geef voor externe services, previewfuncties en beheerdersrechten een lokale of handmatige route waarmee hetzelfde concept blijft oefenbaar.
 - **Laat het verschil zien.** Waar het lab een concept demonstreert, voeg een vergelijking of tegenproef toe (bijv. dezelfde opdracht aan een generieke agent, een laag tegelijk uitschakelen, een bewuste fout).
 - **Afspraak versus grens.** Benoem het verschil tussen instructies (tekst die het model probeert te volgen) en technische grenzen (tools, rechten, hooks, rulesets) waar het speelt.
 - **Leg ontwerpkeuzes uit** in een `.note`: waarom iets zo is ingericht en wat de keerzijde is.

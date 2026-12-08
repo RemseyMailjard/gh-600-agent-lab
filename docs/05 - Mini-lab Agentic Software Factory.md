@@ -2,7 +2,7 @@ Module 5 — Multi-Agent Orchestration
 
 # Mini-lab 5: bouw je eerste Agentic Software Factory
 
-15 minutenOrchestrationSubagentsHandoffs
+25 minutenOrchestrationSubagentsHandoffs
 
 **Doel:** laat meerdere gespecialiseerde agents samenwerken aan één opdracht. Alles uit de vorige labs komt samen: de Researcher (Lab 1), de bijlagen-story (Lab 2), de state-afspraken (Lab 3) en de testloop (Lab 4).
 
@@ -32,7 +32,7 @@ Module 5 — Multi-Agent Orchestration
 
 **Gevalideerde pull request**klaar voor menselijke beoordeling
 
-[Waarom orchestratie?](#waarom)[Vooraf](#vooraf)[1 Agents](#stap-1)[2 Orchestrator](#stap-2)[3 Delegatie](#stap-3)[4 Start](#stap-4)[5 Controleer](#stap-5)[Handmatige route](#handmatig)[Problemen](#problemen)[Trainer](Trainersnotities.md#mini-lab-5-agentic-software-factory)
+[Waarom orchestratie?](#waarom)[Vooraf](#vooraf)[1 Agents](#stap-1)[2 Orchestrator](#stap-2)[3 Delegatie](#stap-3)[4 Start](#stap-4)[5 Controleer](#stap-5)[Handmatige route](#handmatig)[Problemen](#problemen)[Klaar?](#klaar)[Trainer](Trainersnotities.md#mini-lab-5-agentic-software-factory)
 
 i
 
@@ -61,6 +61,8 @@ Twee momenten blijven bewust bij de mens: het plan goedkeuren voordat er gebouwd
 - De **Copilot**-harness is geselecteerd in de chat.
 - Voor de pull request: de GitHub CLI is aangemeld (`gh auth status`). Zonder `gh` stopt de factory bij een gevalideerde branch; die zet je zelf om in een PR.
 - Een eigen branch en een schone werkmap:
+
+**Plan B:** zijn subagents niet beschikbaar, gebruik dan de handmatige route uit dit lab. Zie ook [Fallbacks](Fallbacks.md#lab-5-subagents-niet-beschikbaar).
 
 Terminal
 
@@ -341,3 +343,11 @@ Merk het verschil: nu ben jíj degene die onthoudt waar het proces staat, plakt 
 
 T
 
+## Klaar wanneer
+
+- Researcher, Planner, Developer en Reviewer leveren hun afgesproken artefact of oordeel op.
+- De orchestrator stopt voor menselijke goedkeuring van state/plan.md.
+- Een afkeuring gaat als gerichte feedback terug naar de Developer en retryCount blijft begrensd.
+- Na goedkeuring bestaat een gevalideerde branch of pull request en is de execution state consistent.
+
+Vergelijk je uitkomst met [de eindcheck van de reeks](Eindcheck.md).

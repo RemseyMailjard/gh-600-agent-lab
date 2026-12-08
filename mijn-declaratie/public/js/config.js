@@ -17,6 +17,9 @@ export const MAX_OMSCHRIJVING = 200;
 /** Hoe oud een uitgave maximaal mag zijn, in dagen. */
 export const MAX_OUDERDOM_DAGEN = 90;
 
+/** Maximale grootte van één bijlage, in MiB. */
+export const MAX_BIJLAGE_MB = 5;
+
 /** Sleutel waaronder declaraties in localStorage worden bewaard. */
 export const OPSLAG_SLEUTEL = 'mijn-declaratie.declaraties';
 

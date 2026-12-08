@@ -56,7 +56,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
 <header class="wrap hero">
   <p class="kicker">Module 5 — Multi-Agent Orchestration</p>
   <h1>Mini-lab 5: bouw je eerste Agentic Software Factory</h1>
-  <div class="meta"><span>15 minuten</span><span>Orchestration</span><span>Subagents</span><span>Handoffs</span></div>
+  <div class="meta"><span>25 minuten</span><span>Orchestration</span><span>Subagents</span><span>Handoffs</span></div>
   <p class="goal"><strong>Doel:</strong> laat meerdere gespecialiseerde agents samenwerken aan één opdracht. Alles uit de vorige labs komt samen: de Researcher (Lab 1), de bijlagen-story (Lab 2), de state-afspraken (Lab 3) en de testloop (Lab 4).</p>
   <div class="flow" role="img" aria-label="De orchestrator delegeert naar Researcher, Planner, Developer en Reviewer. Tussen Planner en Developer keurt een mens het plan goed. Faalt de review, dan gaat het werk terug naar de Developer, maximaal drie keer. Het eindresultaat is een gevalideerde pull request.">
     <svg viewBox="0 0 800 300">
@@ -78,7 +78,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
   </div>
 </header>
 <div class="tocbar"><nav class="wrap toc scroll" aria-label="Stappen">
-  <a href="#waarom">Waarom orchestratie?</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 Agents</a><a href="#stap-2">2 Orchestrator</a><a href="#stap-3">3 Delegatie</a><a href="#stap-4">4 Start</a><a href="#stap-5">5 Controleer</a><a href="#handmatig">Handmatige route</a><a href="#problemen">Problemen</a><a href="docs/Trainersnotities.md#mini-lab-5-agentic-software-factory">Trainer</a>
+  <a href="#waarom">Waarom orchestratie?</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 Agents</a><a href="#stap-2">2 Orchestrator</a><a href="#stap-3">3 Delegatie</a><a href="#stap-4">4 Start</a><a href="#stap-5">5 Controleer</a><a href="#handmatig">Handmatige route</a><a href="#problemen">Problemen</a><a href="#klaar">Klaar?</a><a href="docs/Trainersnotities.md#mini-lab-5-agentic-software-factory">Trainer</a>
 </nav></div>
 
 <style>
@@ -133,6 +133,8 @@ summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
 git switch -c factory/issue-2
 git status</pre></div>
 </section>
+
+<div class="note"><strong>Plan B:</strong> Zijn subagents niet beschikbaar? Gebruik de handmatige route in dit lab; leg iedere overdracht op in state. Zie ook <a href="docs/Fallbacks.md#lab-5-subagents-niet-beschikbaar">Fallbacks</a>.</div>
 
 <section class="step" id="stap-1">
   <header><div class="num">1</div><h2>Zet de gespecialiseerde agents klaar</h2></header>
@@ -363,6 +365,16 @@ gh pr view --web</pre></div>
   </table>
 </section>
 
+<section class="step" id="klaar">
+  <header><div class="num">✓</div><h2>Klaar wanneer</h2></header>
+  <ul class="ok">
+    <li>Researcher, Planner, Developer en Reviewer leveren hun afgesproken artefact of oordeel op.</li>
+    <li>De orchestrator stopt voor menselijke goedkeuring van state/plan.md.</li>
+    <li>Een afkeuring gaat als gerichte feedback terug naar de Developer en retryCount blijft begrensd.</li>
+    <li>Na goedkeuring bestaat een gevalideerde branch of pull request en is de execution state consistent.</li>
+  </ul>
+  <p>Vergelijk je uitkomst met <a href="docs/Eindcheck.md">de eindcheck van de reeks</a>.</p>
+</section>
 </main>
 
 <script>

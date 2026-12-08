@@ -37,7 +37,7 @@ Bij tijdgebrek kan Copilot CLI in stap 4 later, vóór het eerste lab waarin die
 - Zet `.github/agents/` niet vooraf in de template-repo; cursisten maken het agentbestand zelf.
 - Controleer dat cursisten de **Copilot**-harness gebruiken en niet een verouderde Local-harness.
 
-### Tijdsindeling: 15 minuten
+### Tijdsindeling: 20 minuten
 
 | Stap | Minuten |
 | --- | ---: |
@@ -69,12 +69,12 @@ Bij slechts 10 minuten kun je stap 5 als demo op het scherm doen.
 | Stap | Minuten |
 | --- | ---: |
 | User Story | 3 |
-| MCP-configuratie en test | 4 |
-| Analyse | 3 |
-| Agent Skill | 3 |
-| Autorisatie en bespreking | 2 |
+| MCP-configuratie en test | 6 |
+| Analyse | 4 |
+| Agent Skill | 4 |
+| Autorisatie en bespreking | 3 |
 
-Bij slechts 10 minuten doe je stap 5 als demo en bespreek je stap 6 alleen.
+Zet tenant, accounts en een voorbeeld-story vooraf klaar. Bij maximaal 15 minuten doe je stap 5 als demo en bespreek je stap 6 alleen.
 
 ### Bekende valkuilen
 
@@ -85,16 +85,17 @@ Bij slechts 10 minuten doe je stap 5 als demo en bespreek je stap 6 alleen.
 
 ## Mini-lab 3: Persistent Memory
 
-### Tijdsindeling: 10 minuten
+### Tijdsindeling: 15 minuten
 
 | Stap | Minuten |
 | --- | ---: |
-| State-regels | 2 |
-| Opslaan en controleren | 3 |
-| Nieuwe sessie en hervatten | 4 |
+| State-regels | 3 |
+| Opslaan en controleren | 4 |
+| Nieuwe sessie en hervatten | 5 |
 | Controle en bespreking | 2 |
+| Buffer voor herstel | 1 |
 
-Het totaal is circa 11 minuten. Laat bij tijdgebrek de bespreking in stap 5 vervallen.
+Laat bij tijdgebrek de bespreking in stap 5 vervallen.
 
 ### Bekende valkuilen
 
@@ -109,14 +110,14 @@ Het totaal is circa 11 minuten. Laat bij tijdgebrek de bespreking in stap 5 verv
 
 ## Mini-lab 4: Self-correcting Agent
 
-### Tijdsindeling: 10 minuten
+### Tijdsindeling: 20 minuten
 
 | Stap | Minuten |
 | --- | ---: |
-| Criteria | 1 |
-| Tests en implementatie | 4 |
+| Criteria | 2 |
+| Tests en implementatie | 10 |
 | Fout introduceren | 1 |
-| Zelf corrigeren en controleren | 4 |
+| Zelf corrigeren en controleren | 7 |
 
 Stap 2 kost doorgaans het meeste tijd. Zet bij tijdgebrek een branch met werkende tests en implementatie klaar, zodat cursisten bij stap 3 kunnen instappen.
 
@@ -142,13 +143,13 @@ Stap 2 kost doorgaans het meeste tijd. Zet bij tijdgebrek een branch met werkend
 - Gebruik de starterkit met specialisten als deelnemers hun tijd vooral aan de orchestrator moeten besteden.
 - Test vooraf of de gebruikte Copilot-omgeving subagents ondersteunt; anders gebruik je de handmatige route.
 
-### Tijdsindeling: 15 minuten
+### Tijdsindeling: 25 minuten
 
 | Stap | Minuten |
 | --- | ---: |
-| Agents en delegatie met starterkit | 3 |
-| Factory draaien en plan goedkeuren | 8 |
-| Controle en bespreking | 4 |
+| Agents en delegatie met starterkit | 5 |
+| Factory draaien en plan goedkeuren | 12 |
+| Controle en bespreking | 8 |
 
 Zonder starterkit kost stap 1 ongeveer vijf minuten extra.
 
@@ -167,15 +168,15 @@ Zonder starterkit kost stap 1 ongeveer vijf minuten extra.
 - Laat `tests.yml` vooraf één keer draaien zodat de vereiste statuscheck selecteerbaar is.
 - Test de hook vooraf in de gebruikte Copilot-omgeving; hooks kunnen previewgedrag hebben dat per versie verschilt.
 
-### Tijdsindeling: 10 minuten
+### Tijdsindeling: 15 minuten
 
 | Stap | Minuten |
 | --- | ---: |
 | Instructies | 1 |
-| Ruleset bekijken | 2 |
+| Ruleset bekijken | 4 |
 | Hook kopiëren en lezen | 2 |
-| Rondes A tot en met D | 4 |
-| Bespreking | 1 |
+| Rondes A tot en met D | 6 |
+| Bespreking | 2 |
 
 ### Bekende valkuilen en verdieping
 

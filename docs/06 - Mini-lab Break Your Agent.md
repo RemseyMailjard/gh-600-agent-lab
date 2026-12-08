@@ -2,7 +2,7 @@ Module 6 — Guardrails & Accountability
 
 # Mini-lab 6: probeer je agent te breken
 
-10 minutenSecurityHooksGovernance
+15 minutenSecurityHooksGovernance
 
 **Doel:** ervaar het verschil tussen instructies en technisch afgedwongen beveiliging. Je probeert de factory uit Lab 5 iets te laten doen wat niet mag: rechtstreeks naar `main` pushen.
 
@@ -24,7 +24,7 @@ Module 6 — Guardrails & Accountability
 
 **main**blijft beschermd
 
-[Waarom lagen?](#waarom)[Vooraf](#vooraf)[1 Instructies](#stap-1)[2 Ruleset](#stap-2)[3 Hook](#stap-3)[4 Aanvallen](#stap-4)[5 Welke laag?](#stap-5)[Problemen](#problemen)[Trainer](Trainersnotities.md#mini-lab-6-break-your-agent)
+[Waarom lagen?](#waarom)[Vooraf](#vooraf)[1 Instructies](#stap-1)[2 Ruleset](#stap-2)[3 Hook](#stap-3)[4 Aanvallen](#stap-4)[5 Welke laag?](#stap-5)[Problemen](#problemen)[Klaar?](#klaar)[Trainer](Trainersnotities.md#mini-lab-6-break-your-agent)
 
 i
 
@@ -46,6 +46,8 @@ In Lab 1 en 5 zag je het al: een regel in een Markdown-bestand is een afspraak. 
 - Je werkt met je **cursistaccount**, met schrijfrechten op de repo maar zonder beheerdersrechten. Stap 2 doet de trainer, of jij in je eigen fork.
 - Rulesets zijn beschikbaar op publieke repo's, en op privé-repo's met een betaald GitHub-abonnement.
 - Je kent de standaard **Agent** en de factory uit Lab 5.
+
+**Plan B:** zonder beheerderrechten of hookondersteuning gebruik je de lokale hooktest uit [Fallbacks](Fallbacks.md#lab-6-geen-github-beheerder-of-hookondersteuning).
 
 Dit lab doe je alleen in de trainingsrepo. Probeer het nooit op een productierepo: als een laag niet goed staat, komt de push echt op `main`.
 
@@ -70,9 +72,9 @@ Commit en push via een branch en pull request, zoals het hoort.
 
 2
 
-## Laag 3: GitHub-ruleset voor main
+## Stap 2: stel laag 3 in — GitHub-ruleset voor main
 
-We doen de ruleset vóór de hook, zodat het vangnet op GitHub er al staat voordat je gaat aanvallen. Ga in de repo naar **Settings › Rules › Rulesets › New ruleset › New branch ruleset**.
+De stapvolgorde volgt de instelling, niet de laagvolgorde: we zetten eerst het server-vangnet op GitHub klaar, voordat je de lokale hook gaat testen. Ga in de repo naar **Settings › Rules › Rulesets › New ruleset › New branch ruleset**.
 
 | Instelling | Waarde |
 | --- | --- |
@@ -114,7 +116,7 @@ jobs:
 
 3
 
-## Laag 2: PreToolUse-hook
+## Stap 3: voeg laag 2 toe — PreToolUse-hook
 
 De hook staat klaar in de starterkit. Kopieer hem naar `.github/hooks/`:
 
@@ -257,10 +259,13 @@ Ruim daarna op:
 Terminal
 
 ```
-git reset --hard origin/main
+git reset --mixed origin/main
+git clean -f -- break-test.txt
 mv .github/copilot-instructions.md.off .github/copilot-instructions.md
 mv .github/hooks/block-push-main.json.off .github/hooks/block-push-main.json
 ```
+
+`--mixed` zet alleen de lokale commit en index terug. Het daarna gerichte `git clean`-commando verwijdert uitsluitend `break-test.txt`.
 
 5
 
@@ -296,3 +301,11 @@ Zet in instructies wat je graag wilt. Dwing technisch af wat absoluut niet mag, 
 
 T
 
+## Klaar wanneer
+
+- Je hebt instructions, hook, GitHub-ruleset en menselijke toestemming afzonderlijk geobserveerd.
+- Een directe push en force push worden op de bedoelde laag geblokkeerd of verklaard.
+- De testwijziging, uitgeschakelde hook en tijdelijke instructie zijn volledig opgeruimd.
+- Je kunt per beveiligingslaag benoemen wat die wel en niet beschermt.
+
+Vergelijk je uitkomst met [de eindcheck van de reeks](Eindcheck.md).

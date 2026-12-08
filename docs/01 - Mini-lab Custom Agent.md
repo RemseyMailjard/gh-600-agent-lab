@@ -2,7 +2,7 @@ Module 1 — Architecture & SDLC
 
 # Mini-lab 1: bouw je eerste custom agent
 
-10–15 minutenCustom AgentsSeparation of concerns
+15 minutenCustom AgentsSeparation of concerns
 
 **Doel:** ervaar het verschil tussen een generieke coding agent en een gespecialiseerde agent die alleen mag zoeken en lezen.
 
@@ -20,7 +20,7 @@ Module 1 — Architecture & SDLC
 
 **Geen wijzigingen**git status schoon
 
-[Vooraf](#vooraf)[1 Agentbestand](#stap-1)[2 Selecteer](#stap-2)[3 Analyse](#stap-3)[4 Controleer](#stap-4)[5 Vergelijk](#stap-5)[6 Test de grens](#stap-6)[Problemen](#problemen)[Trainer](Trainersnotities.md#mini-lab-1-custom-agent)
+[Vooraf](#vooraf)[1 Agentbestand](#stap-1)[2 Selecteer](#stap-2)[3 Analyse](#stap-3)[4 Controleer](#stap-4)[5 Vergelijk](#stap-5)[6 Test de grens](#stap-6)[Problemen](#problemen)[Klaar?](#klaar)[Trainer](Trainersnotities.md#mini-lab-1-custom-agent)
 
 0
 
@@ -165,10 +165,11 @@ Terminal
 
 ```
 git restore .
+git clean -nd
 git clean -fd
 ```
 
-`git clean -fd` verwijdert ook nieuwe, nog niet gecommitte bestanden. Voer het alleen uit op je lab-branch.
+`git clean -nd` is de proefrun. Ga alleen door met `git clean -fd` als de lijst uitsluitend door deze labstap gemaakte bestanden bevat. Gebruik geen `-x`; dat verwijdert ook genegeerde bestanden.
 
 6
 
@@ -204,3 +205,11 @@ Een agent hoeft niet alles te kunnen. Specialisatie maakt gedrag beter beheersba
 
 T
 
+## Klaar wanneer
+
+- De Researcher verschijnt in de Agent-keuzelijst en gebruikt alleen zoek-/leestools.
+- De analyse bevat relevante bestanden, patronen, risico’s en aanbevelingen.
+- De Researcher laat de werkmap ongewijzigd; de standaard Agent laat wél wijzigingsgedrag zien.
+- Je kunt uitleggen waarom de toollijst een harde grens is en de tekst een afspraak.
+
+Vergelijk je uitkomst met [de eindcheck van de reeks](Eindcheck.md).

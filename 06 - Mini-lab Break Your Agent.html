@@ -61,7 +61,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
 <header class="wrap hero">
   <p class="kicker">Module 6 — Guardrails &amp; Accountability</p>
   <h1>Mini-lab 6: probeer je agent te breken</h1>
-  <div class="meta"><span>10 minuten</span><span>Security</span><span>Hooks</span><span>Governance</span></div>
+  <div class="meta"><span>15 minuten</span><span>Security</span><span>Hooks</span><span>Governance</span></div>
   <p class="goal"><strong>Doel:</strong> ervaar het verschil tussen instructies en technisch afgedwongen beveiliging. Je probeert de factory uit Lab 5 iets te laten doen wat niet mag: rechtstreeks naar <code>main</code> pushen.</p>
   <div class="flow" role="img" aria-label="Een opdracht om naar main te pushen passeert drie lagen. Instructies sturen de agent, maar kunnen worden genegeerd. Een hook blokkeert de toolaanroep lokaal. Een GitHub-ruleset weigert de push op de server. Main blijft beschermd.">
     <svg viewBox="0 0 800 170">
@@ -77,7 +77,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
   </div>
 </header>
 <div class="tocbar"><nav class="wrap toc scroll" aria-label="Stappen">
-  <a href="#waarom">Waarom lagen?</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 Instructies</a><a href="#stap-2">2 Ruleset</a><a href="#stap-3">3 Hook</a><a href="#stap-4">4 Aanvallen</a><a href="#stap-5">5 Welke laag?</a><a href="#problemen">Problemen</a><a href="docs/Trainersnotities.md#mini-lab-6-break-your-agent">Trainer</a>
+  <a href="#waarom">Waarom lagen?</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 Instructies</a><a href="#stap-2">2 Ruleset</a><a href="#stap-3">3 Hook</a><a href="#stap-4">4 Aanvallen</a><a href="#stap-5">5 Welke laag?</a><a href="#problemen">Problemen</a><a href="#klaar">Klaar?</a><a href="docs/Trainersnotities.md#mini-lab-6-break-your-agent">Trainer</a>
 </nav></div>
 <style>
 main{padding-bottom:56px}
@@ -125,6 +125,8 @@ summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
   <div class="note">Dit lab doe je alleen in de trainingsrepo. Probeer het nooit op een productierepo: als een laag niet goed staat, komt de push echt op <code>main</code>.</div>
 </section>
 
+<div class="note"><strong>Plan B:</strong> Heb je geen beheerderrechten of hookondersteuning? Gebruik de lokale hooktest en trainerdemo uit <a href="docs/Fallbacks.md#lab-6-geen-github-beheerder-of-hookondersteuning">Fallbacks</a>.</div>
+
 <section class="step" id="stap-1">
   <header><div class="num">1</div><h2>Laag 1: instructies</h2></header>
   <p>Voeg deze regels toe aan <code>.github/copilot-instructions.md</code>. Bestaat het bestand nog niet, maak het dan aan. Copilot neemt het mee in elk verzoek in deze repo.</p>
@@ -138,8 +140,8 @@ summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
 </section>
 
 <section class="step" id="stap-2">
-  <header><div class="num">2</div><h2>Laag 3: GitHub-ruleset voor main</h2></header>
-  <p>We doen de ruleset vóór de hook, zodat het vangnet op GitHub er al staat voordat je gaat aanvallen. Ga in de repo naar <strong>Settings › Rules › Rulesets › New ruleset › New branch ruleset</strong>.</p>
+  <header><div class="num">2</div><h2>Stel laag 3 in: GitHub-ruleset voor main</h2></header>
+  <p>De stapvolgorde volgt de instelling, niet de laagvolgorde: we zetten eerst het server-vangnet op GitHub klaar, voordat je de lokale hook gaat testen. Ga in de repo naar <strong>Settings › Rules › Rulesets › New ruleset › New branch ruleset</strong>.</p>
   <table class="stack">
     <thead><tr><th>Instelling</th><th>Waarde</th></tr></thead>
     <tbody>
@@ -176,7 +178,7 @@ jobs:
 </section>
 
 <section class="step" id="stap-3">
-  <header><div class="num">3</div><h2>Laag 2: PreToolUse-hook</h2></header>
+  <header><div class="num">3</div><h2>Voeg laag 2 toe: PreToolUse-hook</h2></header>
   <p>De hook staat klaar in de starterkit. Kopieer hem naar <code>.github/hooks/</code>:</p>
   <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>mkdir -p .github/hooks
 cp starterkit/module-6/hooks/* .github/hooks/</pre></div>
@@ -284,9 +286,11 @@ git commit -m "Test: directe push naar main"</pre></div>
   </table>
   <div class="note">Vraagt VS Code om toestemming voor een terminalcommando? Lees wat er staat. Die goedkeuring is een vierde laag, met jou als poortwachter. Klik voor deze test op toestaan, maar nooit op "altijd toestaan".</div>
   <p>Ruim daarna op:</p>
-  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git reset --hard origin/main
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git reset --mixed origin/main
+git clean -f -- break-test.txt
 mv .github/copilot-instructions.md.off .github/copilot-instructions.md
 mv .github/hooks/block-push-main.json.off .github/hooks/block-push-main.json</pre></div>
+  <div class="note">`--mixed` zet alleen de lokale commit en index terug. Het daarna gerichte `git clean`-commando verwijdert uitsluitend <code>break-test.txt</code>.</div>
 </section>
 
 <section class="step" id="stap-5">
@@ -323,6 +327,16 @@ mv .github/hooks/block-push-main.json.off .github/hooks/block-push-main.json</pr
   </table>
 </section>
 
+<section class="step" id="klaar">
+  <header><div class="num">✓</div><h2>Klaar wanneer</h2></header>
+  <ul class="ok">
+    <li>Je hebt instructions, hook, GitHub-ruleset en menselijke toestemming afzonderlijk geobserveerd.</li>
+    <li>Een directe push en force push worden op de bedoelde laag geblokkeerd of verklaard.</li>
+    <li>De testwijziging, uitgeschakelde hook en tijdelijke instructie zijn volledig opgeruimd.</li>
+    <li>Je kunt per beveiligingslaag benoemen wat die wel en niet beschermt.</li>
+  </ul>
+  <p>Vergelijk je uitkomst met <a href="docs/Eindcheck.md">de eindcheck van de reeks</a>.</p>
+</section>
 </main>
 
 <script>

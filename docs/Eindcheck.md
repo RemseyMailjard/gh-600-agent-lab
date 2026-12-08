@@ -4,7 +4,7 @@ Voer deze controle uit voor distributie naar een groep en opnieuw nadat alle lab
 
 ## Preflight voor de trainer
 
-- [ ] Alle handouts 00–06 hebben een bijbehorende Markdownbron.
+- [ ] Alle handouts 00–07 hebben een bijbehorende Markdownbron.
 - [ ] De app start in `mijn-declaratie/` en `npm test` geeft 12 geslaagde basistests.
 - [ ] `public/js/config.js` bevat `MAX_BIJLAGE_MB = 5`.
 - [ ] `docs/Fallbacks.md` en de benodigde starterkits zijn aanwezig.
@@ -47,6 +47,13 @@ Voer deze controle uit voor distributie naar een groep en opnieuw nadat alle lab
 - [ ] Instructions, hook, ruleset en menselijke toestemming zijn als afzonderlijke lagen waargenomen.
 - [ ] Ongewenste pushes zijn op de bedoelde laag geblokkeerd.
 - [ ] Testcommits, uitgezette hooks en tijdelijke instructies zijn volledig opgeruimd.
+
+### Lab 7 (verdieping)
+
+- [ ] De constitution bevat de North Star, de tegenmetric en de principes uit de README.
+- [ ] `spec.md` bevat geen techniek en heeft geen open `[NEEDS CLARIFICATION]`-markeringen.
+- [ ] Het plan is door de cursist goedgekeurd vóór `/speckit-implement`; `tasks.md` zet tests vóór de code.
+- [ ] De grenzen 75, 76, 90 en 91 dagen zijn getest en `dienIn` weigert een verlopen concept.
 
 ## Technische afsluiting
 

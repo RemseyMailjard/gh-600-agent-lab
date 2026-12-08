@@ -56,3 +56,12 @@ Gebruik de hook in een lokale repository:
 3. Loop door een vooraf gegeven ruleset-screenshot of trainerdemo om het server-vangnet uit te leggen.
 
 Voer geen echte ongeautoriseerde push uit. Als ook de hook-harness niet beschikbaar is, voer de hook handmatig uit met JSON op stdin en bespreek daarna welke systeemlaag de technische grens zou afdwingen.
+
+## Lab 7: Spec Kit niet beschikbaar
+
+Gebruik de handmatige route uit Lab 7 wanneer Python 3.11+, uv of de `specify`-CLI niet te installeren is, of wanneer de `/speckit`-commando's niet in Copilot Chat verschijnen. De cursist schrijft dezelfde artifacts met de standaard Agent:
+
+- `.github/instructions/constitution.instructions.md` in plaats van `.specify/memory/constitution.md`;
+- `specs/001-verloopwaarschuwing/spec.md`, `plan.md` en `tasks.md`.
+
+Behoud de volgorde: eerst constitution en spec, dan clarify met de antwoordkaart, dan plan en menselijke goedkeuring, en pas daarna implementatie. Sla clarify niet over: daar ontdekt de cursist dat `dienIn` verlopen concepten niet weigert.
